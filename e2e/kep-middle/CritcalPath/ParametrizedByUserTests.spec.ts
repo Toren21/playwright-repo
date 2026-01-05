@@ -5,6 +5,7 @@ import { loginWithPage, addObjectToJson } from "../service";
 import fs from 'fs';
 import path from 'path';
 import { time } from "console";
+import exp from "constants";
 
 const baseUrl = 'https://sg.staging.kep.kg/';
 var letterBarecode = '';
@@ -158,19 +159,19 @@ testdata.forEach((el: {
               .click();
           }
 
-            console.log("New dispatch codes: ", newCodes);
-            // await page.reload();
-            // await page.waitForTimeout(2000);
-            //await expect(page.locator('#dispatchTbody > tr:nth-child(1)  [data-dispatch-code]')).toBeVisible();
-            //await page.click('#dispatchTbody > tr:nth-child(1)  [data-dispatch-code]');
+          console.log("New dispatch codes: ", newCodes);
+          // await page.reload();
+          // await page.waitForTimeout(2000);
+          //await expect(page.locator('#dispatchTbody > tr:nth-child(1)  [data-dispatch-code]')).toBeVisible();
+          //await page.click('#dispatchTbody > tr:nth-child(1)  [data-dispatch-code]');
 
 
-            Dispatchcode = await page.locator('div.col-md-4.dividedRows.inp_form > div.form-group.text-bold > p').innerText();
-            Dispatchcode = Dispatchcode.replace(/\s+/g, '').trim();
-            temp.dispatchID = Dispatchcode;
-            console.log("Created dispatch code: ", temp);
+          Dispatchcode = await page.locator('div.col-md-4.dividedRows.inp_form > div.form-group.text-bold > p').innerText();
+          Dispatchcode = Dispatchcode.replace(/\s+/g, '').trim();
+          temp.dispatchID = Dispatchcode;
+          console.log("Created dispatch code: ", temp);
 
-          });
+        });
 
 
       });
@@ -278,7 +279,7 @@ testdata.forEach((el: {
 
 
 
-          if(ell.recepitCountry == 'USA'){
+          if (ell.recepitCountry == 'USA') {
             await expect(page.locator('#list-of-mail-formats > li:nth-child(4)')).toBeVisible();
             await page.click('#list-of-mail-formats > li:nth-child(4) label');
           }
@@ -312,8 +313,115 @@ testdata.forEach((el: {
         });
 
       });
+
+
     });
   });
 
+  test("@KepCritical Close all Bags", async ({ page }) => {
+    await loginWithPage(
+      page,
+      process.env.BASE_URL || el.baseUrl,
+      process.env.USERNAME || el.username,
+      process.env.PASSWORD || el.password,
+    );
+
+    await allure.step("Go to bags page", async () => {
+
+      await page.goto(`${baseUrl}/bags`);
+      await expect(page.locator('#content  h2')).toBeVisible();
+
+
+    });
+
+    await allure.step("Close all opened bags", async () => {
+      const editButtons = page.locator('#bagsTbody a > span');
+      const count = await editButtons.count();
+      expect(count).toBeGreaterThan(0);
+
+      for (let i = 0; i < count; i++) {
+        const button = editButtons.nth(i);
+        await expect(button).toBeVisible();
+        await button.click();
+
+        await expect(page.locator('#bagsForm div:nth-child(1) > div.col-md-4.dividedRows.form_group button')).toHaveClass('btn dropdown-toggle disabled btn-default');
+
+        await expect(page.locator('#bagsForm  div:nth-child(1) > div:nth-child(2) > div > label')).toBeVisible();
+        await page.click('#bagsForm  div:nth-child(1) > div:nth-child(2) > div > label');
+        const toggleDiv = page.locator('#bagsForm div:nth-child(1) > div:nth-child(2) label > div');
+        await toggleDiv.waitFor({ state: 'attached' });
+        await expect(toggleDiv).toHaveClass(/btn-primary/);
+
+
+        await page.click('#saveBag');
+      }
+
+      await expect(page.locator('#bagsTbody')).toBeVisible();
+
+      const closeButtons = page.locator('#bagsTbody button');
+
+      while (await closeButtons.count() > 0) {
+        const button = closeButtons.first();
+
+        await expect(button).toBeVisible();
+        await button.click();
+
+        await expect(page.locator('#btnConfirm')).toBeVisible();
+        await page.click('#btnConfirm');
+
+
+        await expect(button).toBeHidden();
+      }
+
+
+
+
+    });
+
+  });
+
+
+
+
+test("@KepCritical Close all Dispatches", async ({ page }) => {
+   await loginWithPage(
+      page,
+      process.env.BASE_URL || el.baseUrl,
+      process.env.USERNAME || el.username,
+      process.env.PASSWORD || el.password,
+    );
+
+  await allure.step("Close dispatches", async () => {
+    await page.goto(`${baseUrl}dispatches`);
+    await expect(page.locator('#content  h2')).toBeVisible();
+    await expect(page.locator('#content > div > div > div > ul > li:nth-child(1) > a')).toBeVisible();
+
+    const closeButtons = page.locator('#dispatchTbody button');
+
+    while (await closeButtons.count() > 0) {
+      await expect(page.locator('#content > div > div > div > ul > li:nth-child(1) > a')).toBeVisible();
+      //await page.click('#content > div > div > div > ul > li:nth-child(1) > a');
+      const button = closeButtons.first();
+
+      await expect(button).toBeVisible();
+      await button.click();
+
+      await expect(page.locator('#btnConfirm')).toBeVisible();
+      await page.click('#btnConfirm');
+
+      await expect(page.locator('#flashMessage')).toBeVisible();
+      console.log(closeButtons.count());
+
+      await page.click('#content > div > div > div > ul > li:nth-child(1) > a');
+
+    }
+
+  });
 });
+
+});
+
+
+
+
 
