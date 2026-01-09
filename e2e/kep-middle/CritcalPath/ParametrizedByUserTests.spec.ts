@@ -6,6 +6,7 @@ import fs from 'fs';
 import path from 'path';
 import { time } from "console";
 import exp from "constants";
+import { getFips } from "crypto";
 
 const baseUrl = 'https://sg.staging.kep.kg/';
 var letterBarecode = '';
