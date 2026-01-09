@@ -380,47 +380,69 @@ testdata.forEach((el: {
 
   });
 
-
-
-
-test("@KepCritical Close all Dispatches", async ({ page }) => {
-   await loginWithPage(
+  test("@KepCritical Close all Dispatches", async ({ page }) => {
+    await loginWithPage(
       page,
       process.env.BASE_URL || el.baseUrl,
       process.env.USERNAME || el.username,
       process.env.PASSWORD || el.password,
     );
 
-  await allure.step("Close dispatches", async () => {
-    await page.goto(`${baseUrl}dispatches`);
-    await expect(page.locator('#content  h2')).toBeVisible();
-    await expect(page.locator('#content > div > div > div > ul > li:nth-child(1) > a')).toBeVisible();
-
-    const closeButtons = page.locator('#dispatchTbody button');
-
-    while (await closeButtons.count() > 0) {
+    await allure.step("Close dispatches", async () => {
+      await page.goto(`${baseUrl}dispatches`);
+      await expect(page.locator('#content  h2')).toBeVisible();
       await expect(page.locator('#content > div > div > div > ul > li:nth-child(1) > a')).toBeVisible();
-      //await page.click('#content > div > div > div > ul > li:nth-child(1) > a');
-      const button = closeButtons.first();
 
-      await expect(button).toBeVisible();
-      await button.click();
+      const closeButtons = page.locator('#dispatchTbody button');
 
-      await expect(page.locator('#btnConfirm')).toBeVisible();
-      await page.click('#btnConfirm');
+      while (await closeButtons.count() > 0) {
+        await expect(page.locator('#content > div > div > div > ul > li:nth-child(1) > a')).toBeVisible();
+        //await page.click('#content > div > div > div > ul > li:nth-child(1) > a');
+        const button = closeButtons.first();
 
-      await expect(page.locator('#flashMessage')).toBeVisible();
-      console.log(closeButtons.count());
+        await expect(button).toBeVisible();
+        await button.click();
 
-      await page.click('#content > div > div > div > ul > li:nth-child(1) > a');
+        await expect(page.locator('#btnConfirm')).toBeVisible();
+        await page.click('#btnConfirm');
 
-    }
+        await expect(page.locator('#flashMessage')).toBeVisible();
+        console.log(closeButtons.count());
+
+        await page.click('#content > div > div > div > ul > li:nth-child(1) > a');
+
+      }
+
+
+      // check dispatch documents
+      await expect(page.locator('#content > div > div > div > ul > li:nth-child(2) > a')).toBeVisible();
+      await page.click('#content > div > div > div > ul > li:nth-child(2) > a');
+
+      const docOpenButtons = page.locator('#dispatchPackedTbody  div:nth-child(2) > input');
+
+      let i = 0;
+      while (i < await docOpenButtons.count()) {
+        const button = docOpenButtons.nth(i++);
+        
+        await expect(button).toBeVisible();
+        await button.click();
+
+        // await expect(page.locator('a[data-document=CN31]')).toBeVisible();
+        // await expect(page.locator('a[data-document=CN33]')).toBeVisible();
+        // await expect(page.locator('a[data-document=CN35]')).toBeVisible();
+        // await expect(page.locator('a[data-document=CN38]')).toBeVisible();
+        // await expect(page.locator('a[data-document=XCARGOMANIFEST]')).toBeVisible();
+        // await expect(page.locator('a[data-document=CN45]')).toBeVisible();
+
+        await expect(page.locator('#closeModal')).toBeVisible();
+        await page.click('#closeModal');
+      }
 
   });
-});
 
 });
 
+});
 
 
 

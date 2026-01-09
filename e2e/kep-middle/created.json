@@ -516,5 +516,26 @@
     "dispatchID": "KGFRUEAUSYDAAUN60001",
     "bagID": "KEPSGBAG29446666625004366",
     "letterBarecode": "IU900011232KG"
+  },
+  {
+    "user": "test-agent",
+    "mailType": "UN",
+    "dispatchID": "KGFRUEAUSYDAAUN60001",
+    "bagID": "KEPSGBAG29446666625004400",
+    "letterBarecode": "IU900011250KG"
+  },
+  {
+    "user": "test-agent",
+    "mailType": "UR",
+    "dispatchID": "KGFRUEFRROIAAUR60001",
+    "bagID": "KEPSGBAG29446666625105705",
+    "letterBarecode": "RU900011475KG"
+  },
+  {
+    "user": "test-agent",
+    "mailType": "UX",
+    "dispatchID": "KGFRUEUSLAXAAUX60006",
+    "bagID": "KEPSGBAG29446666625105744",
+    "letterBarecode": "LP900012017KG"
   }
 ]
