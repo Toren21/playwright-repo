@@ -18,6 +18,11 @@
     "allure-playwright": "^3.4.3",
     "csv-parse": "^5.5.3",
     "dotenv": "^16.4.1",
-    "luxon": "^3.4.4"
+    "fs": "^0.0.1-security",
+    "luxon": "^3.4.4",
+    "node-fetch": "^3.3.2",
+    "pdf-parse": "^2.4.5",
+    "playwright": "^1.57.0",
+    "tesseract.js": "^7.0.0"
   }
 }

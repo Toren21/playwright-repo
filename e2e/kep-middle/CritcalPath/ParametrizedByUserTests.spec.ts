@@ -4,9 +4,7 @@ import { test } from "@playwright/test";
 import { loginWithPage, addObjectToJson } from "../service";
 import fs from 'fs';
 import path from 'path';
-import { time } from "console";
-import exp from "constants";
-import { getFips } from "crypto";
+
 
 const baseUrl = 'https://sg.staging.kep.kg/';
 var letterBarecode = '';
@@ -381,7 +379,17 @@ testdata.forEach((el: {
 
   });
 
-  test("@KepCritical Close all Dispatches", async ({ page }) => {
+  test("@KepCritical Close all Dispatches", async ({ browser }) => {
+    const context = await browser.newContext();
+    await context.addCookies([
+    {
+      name: "selenium",
+      value: "1",
+      url: baseUrl
+    }
+  ]);
+    const page = await context.newPage();
+
     await loginWithPage(
       page,
       process.env.BASE_URL || el.baseUrl,
@@ -424,26 +432,38 @@ testdata.forEach((el: {
       let i = 0;
       while (i < await docOpenButtons.count()) {
         const button = docOpenButtons.nth(i++);
-        
+
         await expect(button).toBeVisible();
         await button.click();
+        await expect(page.locator('a[data-document]').first()).toBeVisible();
 
-        // await expect(page.locator('a[data-document=CN31]')).toBeVisible();
-        // await expect(page.locator('a[data-document=CN33]')).toBeVisible();
-        // await expect(page.locator('a[data-document=CN35]')).toBeVisible();
-        // await expect(page.locator('a[data-document=CN38]')).toBeVisible();
-        // await expect(page.locator('a[data-document=XCARGOMANIFEST]')).toBeVisible();
-        // await expect(page.locator('a[data-document=CN45]')).toBeVisible();
+        const pdfNodes = await page
+          .locator('a[data-document]')
+          .elementHandles();
+
+        console.log('PDF count:', pdfNodes.length);
+
+        for (const pdfNode of pdfNodes) {
+          const [newPage] = await Promise.all([
+            page.context().waitForEvent('page'),
+            pdfNode.click(),
+          ]);
+
+          await newPage.waitForLoadState('load');
+          console.log('New page opened:', newPage.url());
+
+          await newPage.close();
+        }
+
 
         await expect(page.locator('#closeModal')).toBeVisible();
         await page.click('#closeModal');
       }
 
+    });
   });
-
 });
 
-});
 
 
 

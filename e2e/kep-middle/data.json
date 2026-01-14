@@ -7,7 +7,7 @@
             {
                 "recepitCountry": "France",
                 "receptionCenter": "ROISSY CDG",
-                "dispatchCategory": "A",
+                "dispatchCategory": "B",
                 "typeMail": "UX",
                 "sendClass": "U",
                 "corrtype": 1
@@ -23,7 +23,7 @@
             {
                 "recepitCountry": "USA",
                 "receptionCenter": "USLAXA",
-                "dispatchCategory": "A",
+                "dispatchCategory": "C",
                 "typeMail": "UX",
                 "sendClass": "U",
                 "corrtype": 2
