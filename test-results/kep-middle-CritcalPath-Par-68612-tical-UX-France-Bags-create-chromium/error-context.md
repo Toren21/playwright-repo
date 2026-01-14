@@ -1,0 +1,91 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - navigation [ref=e8]:
+    - 'link "version: 2.251230 2.251230"':
+      - /url: /
+      - generic [ref=e9] [cursor=pointer]: "version: 2.251230"
+      - img "2.251230" [ref=e10] [cursor=pointer]
+    - list [ref=e11]:
+      - listitem [ref=e12] [cursor=pointer]:
+        - link "Исходящая почта" [ref=e13]:
+          - /url: /correspondence/index
+      - listitem [ref=e14] [cursor=pointer]:
+        - link "История" [ref=e15]:
+          - /url: /correspondences_history/view
+      - listitem [ref=e16] [cursor=pointer]:
+        - link "Страна" [ref=e17]:
+          - /url: /country/view
+      - listitem [ref=e18] [cursor=pointer]:
+        - link "Выход" [ref=e19]:
+          - /url: /logout
+      - listitem [ref=e20] [cursor=pointer]:
+        - link "AUTO-TEST‣test-agent" [ref=e21]:
+          - /url: "#"
+          - generic [ref=e22]: 
+          - text: AUTO-TEST‣test-agent
+  - generic [ref=e26]:
+    - generic [ref=e29]:
+      - heading "Мешки" [level=2] [ref=e30]
+      - button "+ Добавить мешок" [ref=e32] [cursor=pointer]
+    - list [ref=e33]:
+      - listitem [ref=e34]:
+        - link "В работе 1" [ref=e35] [cursor=pointer]:
+          - /url: "#"
+          - text: В работе
+          - generic [ref=e36]: "1"
+      - listitem [ref=e37]:
+        - link "Закрытые" [ref=e38] [cursor=pointer]:
+          - /url: "#"
+    - table [ref=e42]:
+      - rowgroup [ref=e43]:
+        - row "Порядковый номер Дата формирования Пункт назначения Откр. транзит Вес (кг)" [ref=e44]:
+          - columnheader [ref=e45]
+          - columnheader "Порядковый номер" [ref=e46]
+          - columnheader "Дата формирования" [ref=e47]
+          - columnheader "Пункт назначения" [ref=e48]
+          - columnheader [ref=e49]
+          - columnheader "Откр. транзит" [ref=e50]
+          - columnheader "Вес (кг)" [ref=e51]
+          - columnheader [ref=e52]
+      - rowgroup [ref=e53]:
+        - row "1 2026-01-14 ROISSY CDG (FRROIA) - France KGFRUE FRROIA A UX 6 0001 UX 0.1 " [ref=e54]:
+          - cell [ref=e55]:
+            - checkbox [ref=e56]
+          - cell "1" [ref=e57]:
+            - link "1" [ref=e58] [cursor=pointer]:
+              - /url: "#"
+          - cell "2026-01-14" [ref=e59]
+          - cell "ROISSY CDG (FRROIA) - France KGFRUE FRROIA A UX 6 0001" [ref=e60]:
+            - generic [ref=e61]:
+              - text: ROISSY CDG (FRROIA) - France
+              - link "KGFRUE FRROIA A UX 6 0001" [ref=e62] [cursor=pointer]:
+                - /url: "#"
+          - cell "UX" [ref=e63]
+          - cell [ref=e64]
+          - cell "0.1" [ref=e65]
+          - cell "" [ref=e66]:
+            - button "" [ref=e68] [cursor=pointer]:
+              - generic [ref=e69]: 
+            - generic [ref=e70]:
+              - link:
+                - /url: /bags/edit/KEPSGBAG29446666625106671
+      - rowgroup [ref=e74]:
+        - row "Выбрать действие Выбрать действие " [ref=e75]:
+          - cell [ref=e76]:
+            - checkbox [ref=e77]
+          - cell "Выбрать действие Выбрать действие " [ref=e78]:
+            - generic [ref=e79]:
+              - generic [ref=e80]:
+                - button "Выбрать действие" [ref=e81] [cursor=pointer]:
+                  - generic [ref=e82]: Выбрать действие
+                - text:   
+                - combobox "Выбрать действие" [ref=e84]:
+                  - option "Выбрать действие" [selected]
+                  - option "Выбрать действие"
+                  - option "Закрыть"
+                  - option "Удалить"
+              - generic [ref=e86] [cursor=pointer]: 
+          - cell [ref=e87]
+```

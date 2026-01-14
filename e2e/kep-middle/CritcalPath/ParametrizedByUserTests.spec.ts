@@ -310,7 +310,7 @@ testdata.forEach((el: {
           temp.bagID = Bagcode || '';
 
           console.log(temp);
-          await addObjectToJson(filePath, temp);
+          //await addObjectToJson(filePath, temp);
         });
 
       });
