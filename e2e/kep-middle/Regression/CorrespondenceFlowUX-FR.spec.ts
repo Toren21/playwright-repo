@@ -2,9 +2,17 @@ import { expect } from "@playwright/test";
 import { allure } from "allure-playwright";
 import { test } from "@playwright/test";
 import { loginWithPage } from "../service";
+import exp from "constants";
 
 const baseUrl = 'https://sg.staging.kep.kg/';
+
+
+var temp = {
+  letterBarecode: '',
+};
 var letterBarecode = '';
+
+
 
 test.describe("@KepRegression Add correspondece UX FR", () => {
   test.beforeEach(async ({ page }) => {
@@ -95,12 +103,64 @@ test.describe("@KepRegression Add correspondece UX FR", () => {
       //await page.fill('[name="data[weight]"]', '50');
       //await page.click('#buttonEditCorrspondece');
 
-      // await page.fill('[name="data[length]"]', '7');
-      // await page.fill('[name="data[width]"]', '7');
-      // await page.fill('[name="data[height]"]', '7');
+      await page.fill('[name="data[length]"]', '7');
+      await page.fill('[name="data[width]"]', '7');
+      await page.fill('[name="data[height]"]', '7');
+      await page.click('#buttonEditCorrspondece');
+
+      await expect(page.locator('#correspondenceOutgoingTable')).toBeVisible();
+      letterBarecode = await page.locator('tr:nth-last-child(2) > td:first-child').innerText();
+      letterBarecode = letterBarecode.trim().replace(/\n/g, '');
+      temp.letterBarecode = letterBarecode;
+
 
     });
 
   });
 
+
+  test("Search created correspondence FR UX by bare core", async ({ page }) => {
+    await allure.step("Search correspondence by barcode", async () => {
+      await page.goto(`${baseUrl}correspondence`);
+      console.log("Searching for letter with barcode: " + temp.letterBarecode);
+
+      await expect(page.locator("input[name='barcode']")).toBeVisible();
+      await page.fill("input[name='barcode']", temp.letterBarecode);
+      await page.locator("input[name='barcode']").press('Enter');
+      await expect(page.locator('tr:nth-child(1) > td:nth-child(1)')).toBeVisible();
+      const foundBarcode = await page.locator('tr:nth-child(1) > td:nth-child(1)').innerText();
+      expect(foundBarcode.trim()).toBe(temp.letterBarecode);
+      console.log("Found letter with barcode: " + foundBarcode.trim());
+
+    });
+  });
+
+  test("Search created correspondence FR UX by country", async ({ page }) => {
+    await allure.step("Search correspondence by country", async () => {
+      await page.goto(`${baseUrl}correspondence`);
+      console.log("Searching for letter to country: France");
+
+      const countryFilter = page.locator('#filter-form > div > div:nth-child(2) > div');
+      await expect(countryFilter).toBeVisible();
+      await countryFilter.evaluate(node => node.classList.add('open'));
+      await expect(page.locator('#filter-form > div > div:nth-child(2)  ul')).toBeVisible();
+
+      await page.locator('#filter-form > div > div:nth-child(2) input').fill('France');
+      await page.locator('#filter-form > div > div:nth-child(2) ul > li.active').click();
+
+      await page.locator("input[name='barcode']").press('Enter');
+
+     
+      const filteredCorrespondence = await page.locator('#correspondenceOutgoingTbody > tr > td:nth-child(2)').allInnerTexts();
+      for (const country of filteredCorrespondence) {
+        expect(country).toBe('France');
+      }
+      console.log("All found letters are to France: " + filteredCorrespondence.length + " items.");
+    });
+  });
+
+
 });
+
+
+

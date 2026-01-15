@@ -46,7 +46,7 @@ module.exports = defineConfig({
     testIdAttribute: 'autocomplete',
 
     // Collect trace when retrying the failed test
-    trace: 'on',
+    trace: 'off',
   },
 
   /* Configure projects for major browsers */
