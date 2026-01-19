@@ -74,9 +74,6 @@ testdata.forEach((el: {
         });
 
 
-
-
-
         await allure.step('Create dispatch', async () => {
           await page.click('#addDispatch');
 
@@ -382,12 +379,12 @@ testdata.forEach((el: {
   test("@KepCritical Close all Dispatches", async ({ browser }) => {
     const context = await browser.newContext();
     await context.addCookies([
-    {
-      name: "selenium",
-      value: "1",
-      url: baseUrl
-    }
-  ]);
+      {
+        name: "selenium",
+        value: "1",
+        url: baseUrl
+      }
+    ]);
     const page = await context.newPage();
 
     await loginWithPage(

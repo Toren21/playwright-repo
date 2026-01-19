@@ -3,15 +3,13 @@ import { allure } from "allure-playwright";
 import { test } from "@playwright/test";
 import { loginWithPage } from "../service";
 import exp from "constants";
-
+import { temp } from "../Regression/constatns.ts";
 const baseUrl = 'https://sg.staging.kep.kg/';
 
 
-var temp = {
-  letterBarecode: '',
-};
-var letterBarecode = '';
 
+var letterBarecode = '';
+var letterCode = '';
 
 
 test.describe("@KepRegression Add correspondece UX FR", () => {
@@ -26,7 +24,7 @@ test.describe("@KepRegression Add correspondece UX FR", () => {
     );
   })
 
-  test("UX FR Correspondence create", async ({ page }) => {
+  test("@KepRegression UX FR Correspondence create", async ({ page }) => {
     await allure.step("Fill up correspondence", async () => {
       await page.goto(`${baseUrl}/correspondence/add`);
       await expect(page.locator('#registration')).toBeVisible();
@@ -110,8 +108,16 @@ test.describe("@KepRegression Add correspondece UX FR", () => {
 
       await expect(page.locator('#correspondenceOutgoingTable')).toBeVisible();
       letterBarecode = await page.locator('tr:nth-last-child(2) > td:first-child').innerText();
+      letterCode = (
+        await page
+          .locator('#correspondenceOutgoingTbody > tr:nth-last-child(2) > td:nth-child(6) [data-correspondence-code]')
+          .getAttribute('data-correspondence-code')
+      )!;
+      console.log(letterCode);
+      letterCode = letterCode.trim().replace(/\n/g, '');
       letterBarecode = letterBarecode.trim().replace(/\n/g, '');
       temp.letterBarecode = letterBarecode;
+      temp.letterCode = letterCode;
 
 
     });
@@ -119,7 +125,7 @@ test.describe("@KepRegression Add correspondece UX FR", () => {
   });
 
 
-  test("Search created correspondence FR UX by bare core", async ({ page }) => {
+  test("Search created correspondence FR UX by bare code", async ({ page }) => {
     await allure.step("Search correspondence by barcode", async () => {
       await page.goto(`${baseUrl}correspondence`);
       console.log("Searching for letter with barcode: " + temp.letterBarecode);
@@ -150,7 +156,7 @@ test.describe("@KepRegression Add correspondece UX FR", () => {
 
       await page.locator("input[name='barcode']").press('Enter');
 
-     
+
       const filteredCorrespondence = await page.locator('#correspondenceOutgoingTbody > tr > td:nth-child(2)').allInnerTexts();
       for (const country of filteredCorrespondence) {
         expect(country).toBe('France');
@@ -159,8 +165,26 @@ test.describe("@KepRegression Add correspondece UX FR", () => {
     });
   });
 
+  test("Search created correspondence FR UX by Correspondence code", async ({ page }) => {
+    await allure.step("Search correspondence by barcode", async () => {
+      await page.goto(`${baseUrl}correspondence`);
+      console.log("Searching for letter with barcode: " + temp.letterBarecode);
+
+      await expect(page.locator("input[name='correspondence_code']")).toBeVisible();
+      await page.fill("input[name='correspondence_code']", temp.letterCode);
+      await page.locator("input[name='barcode']").press('Enter');
+      await expect(page.locator('tr:nth-child(1) > td:nth-child(1)')).toBeVisible();
+      const foundBarcode = await page.locator('tr:nth-child(1) > td:nth-child(1)').innerText();
+      expect(foundBarcode.trim()).toBe(temp.letterBarecode);
+      console.log("Found letter with barcode: " + foundBarcode.trim());
+
+    });
+  });
+
+
 
 });
+
 
 
 
