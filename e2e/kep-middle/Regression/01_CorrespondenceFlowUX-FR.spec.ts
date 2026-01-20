@@ -1,9 +1,9 @@
 import { expect } from "@playwright/test";
 import { allure } from "allure-playwright";
 import { test } from "@playwright/test";
-import { loginWithPage } from "../service";
-import exp from "constants";
-import { temp } from "../Regression/constatns.ts";
+import { loginWithPage } from "../service.ts";
+
+import { temp } from "./constatns.ts";
 const baseUrl = 'https://sg.staging.kep.kg/';
 
 

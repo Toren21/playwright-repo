@@ -21,7 +21,7 @@ export interface BagData {
 export interface TempData {
     dispatchID: string;
     letterBarecode: string;
-    username: string;
+ 
 }
 
 interface DispatchData {
@@ -55,26 +55,21 @@ export async function createBag(page: any, data: BagData, temp: TempData, baseUr
 
     await allure.step("Select dispatch and fill bag details", async () => {
         // Выбор депеши
-        const dispatchSelector = page.locator('#bagsForm div:nth-child(1) > div.col-md-4.dividedRows.form_group > div > div');
-        await expect(dispatchSelector).toBeVisible();
-        await dispatchSelector.evaluate((node: { classList: { add: (arg0: string) => any; }; }) => node.classList.add('open'));
+         const Dispatchselector = page.locator('#bagsForm  div:nth-child(1) > div.col-md-4.dividedRows.form_group > div > div');
+               await expect(Dispatchselector).toBeVisible();
+               await Dispatchselector.evaluate((node: { classList: { add: (arg0: string) => any; }; }) => node.classList.add('open'));
+               await expect(page.locator('#bagsForm  div:nth-child(1) > div.col-md-4.dividedRows.form_group > div > div > div > ul')).toBeVisible();
+               await page.fill('div:nth-child(1) > div.col-md-4.dividedRows.form_group  input', temp.dispatchID);  
+               await page.locator('div:nth-child(1) > div.col-md-4.dividedRows.form_group  input').press('Enter');
 
-        const dropdownList = page.locator('#bagsForm div:nth-child(1) > div.col-md-4.dividedRows.form_group > div > div > div > ul');
-        await expect(dropdownList).toBeVisible();
-
-        // Вводим ID депеши, полученный из функции createDispatch
-        const dispatchInput = page.locator('div:nth-child(1) > div.col-md-4.dividedRows.form_group input');
-        await dispatchInput.fill(temp.dispatchID);
-        await dispatchInput.press('Enter');
-
-        // Специфический выбор для USA
+   
         if (data.recepitCountry === 'USA') {
             const usaFormat = page.locator('#list-of-mail-formats > li:nth-child(4)');
             await expect(usaFormat).toBeVisible();
             await usaFormat.locator('label').click();
         }
 
-        // Включение мануального режима (Toggle)
+
         const manualToggle = page.locator('#onOffManual label.btn.btn-default.active.toggle-off');
         if (await manualToggle.isVisible()) {
             await manualToggle.click();
@@ -84,15 +79,15 @@ export async function createBag(page: any, data: BagData, temp: TempData, baseUr
         await toggleDiv.waitFor({ state: 'attached' });
         await expect(toggleDiv).toHaveClass(/btn-primary/);
 
-        // Добавление письма в мешок по штрихкоду
+
         await page.fill('#tmp_barcode', temp.letterBarecode);
         await page.locator('#tmp_barcode').press('Enter');
 
-        // Вес мешка
+ 
         await page.fill('#bagWeight', '50');
 
-        // Сохранение
-        await page.waitForTimeout(1000); // Ожидание для стабилизации данных в UI
+        
+        await page.waitForTimeout(1000);
         await page.click('#saveBag');
     });
 
@@ -264,7 +259,7 @@ export async function createDispatch(page: any, data: DispatchData, baseUrl: str
 
         dispatchCodes = {
             dispatchS8: rawCode.replace(/\s+/g, '').trim(),
-            dipatchCode: newCode,
+            dispatchCode: newCode,
 
         }
     });

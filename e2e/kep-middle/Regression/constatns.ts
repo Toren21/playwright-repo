@@ -4,5 +4,6 @@ export const temp = {
   dispatchCodes: {
     dispatchCode: '',
     dispatchS8: ''
-  }
+  },
+  bagCode: ''
 };

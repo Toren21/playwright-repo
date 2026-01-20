@@ -1,9 +1,9 @@
 import { expect } from "@playwright/test";
 import { allure } from "allure-playwright";
 import { test } from "@playwright/test";
-import { loginWithPage } from "../service";
-import { createDispatch } from "../service";
-import { temp } from "../Regression/constatns.ts";
+import { loginWithPage } from "../service.ts";
+import { createDispatch } from "../service.ts";
+import { temp } from "./constatns.ts";
 
 const baseUrl = 'https://sg.staging.kep.kg/';
 
@@ -35,11 +35,12 @@ test.describe("Dispatch flow UX FR", () => {
                 "typeMail": "UX",
                 "sendClass": "U",
             }, baseUrl);
-
-
+            console.log(temp.dispatchCodes);
+            await page.goto(`${baseUrl}/dispatches`);
             await expect(page.locator(`#${temp.dispatchCodes.dispatchCode}.edit`)).toBeVisible();
             await page.locator(`#${temp.dispatchCodes.dispatchCode}.edit`).click();
-            await expect(page.locator('#dispatch > input[type=hidden]')).toHaveValue(temp.dispatchCodes.dispatchCode);
+            await expect(page.locator('#dispatch > input[name="data[dispatch_code]"]')).toBeHidden();
+            await expect(page.locator('#dispatch > input[name="data[dispatch_code]"]')).toHaveValue(temp.dispatchCodes.dispatchCode);
 
             await expect(page.locator('#dispatchPopup div.close')).toBeVisible();
             await page.locator('#dispatchPopup div.close').click();
@@ -51,6 +52,21 @@ test.describe("Dispatch flow UX FR", () => {
 
 
             console.log('Dispatch created with codes:', temp.dispatchCodes);
+        });
+        await allure.step('Check dispatch for validation', async () => {
+            await expect(page.locator('#addDispatch')).toBeVisible();
+            await page.click('#addDispatch');
+
+            await expect(page.locator('#submit_dispatch')).toBeVisible();
+            await page.click('#submit_dispatch');
+
+            // Check all errors
+
+            await expect(page.locator('#dispatch > div > div.col-md-8 > div:nth-child(2) > div > label')).toBeVisible();
+            await expect(page.locator('#dispatch > div > div.col-md-8 > div:nth-child(3) > div > label.error')).toBeVisible();
+            await expect(page.locator('#dispatch > div > div.col-md-8 > div.col-md-12.dividedRows.inp_form > div > label')).toBeVisible();
+            console.log(temp)
+
         });
 
 
