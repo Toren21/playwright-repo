@@ -47,29 +47,27 @@ export async function assertHasFields(
 }
 
 /**
- * Проверяет конкретное значение поля в ответе
- */
-export async function assertFieldValue(
-    response: APIResponse,
-    path: string,
-    expectedValue: any
-) {
-    const body = await response.json();
-    const actualValue = getByPath(body, path);
-    
-    expect(
-        actualValue,
-        `Field "${path}" should be ${expectedValue}, but got ${actualValue}`
-    ).toBe(expectedValue);
-}
-
-/**
  * Возвращает тело ответа в виде объекта заданного типа
  */
 export async function getResponseBody<T>(response: APIResponse): Promise<T> {
     return (await response.json()) as T;
 }
+export async function assertFieldValues(
+    responseBody: any,
+    expectedValues: Record<string, any>
+) {
+    for (const [path, expectedValue] of Object.entries(expectedValues)) {
+        let actualValue = getByPath(responseBody, path);
+        if (typeof expectedValue === 'number' && typeof actualValue === 'string') {
+            actualValue = parseFloat(actualValue);
+        }
 
+        expect(
+            actualValue,
+            `Value mismatch at path: "${path}". Expected ${typeof expectedValue} ${expectedValue}, but got ${typeof actualValue} ${actualValue}`
+        ).toEqual(expectedValue);
+    }
+}
 /**
  * Вспомогательная функция для получения значения из объекта по строковому пути
  */

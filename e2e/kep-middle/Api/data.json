@@ -4,28 +4,49 @@
       "name": "Success - Get item details",
       "endpoint": "/v1/item/get",
       "params": {
-        "item_uuid": "ISLLIVKSOPS8AFXIMZ1TGZDKEPUS"
+        "item_uuid": "ITEM6MOIDTCHKQBYC4RDKXIEFF1M"
       },
       "expectedStatus": 200,
       "haveFields": [
         "item_uuid",
         "batch_uuid",
         "tracking_number",
-        "arrival_date",
-        "attachments"
+        "created_at",
+        "is_gift",
+        "attachments",
+        "attachments.0.description",
+        "attachments.0.declared_value",
+        "attachments.0.hs_code",
+        "attachments.0.country_of_origin",
+        "attachments.0.quantity",
+        "attachments.0.weight"
+      ],
+      "expectedValues": {}
+    },
+    {
+      "name": "Error - Unauthorized access",
+      "endpoint": "/v1/item/get",
+      "params": {
+        "item_uuid": "..."
+      },
+      "expectedStatus": 401,
+      "isAuthRequired": false,
+      "haveFields": [
+        "message"
       ]
     },
     {
       "name": "Error - Item not found",
       "endpoint": "/v1/item/get",
       "params": {
-        "item_uuid": "NONEXISTENT0000000000000001"
+        "item_uuid": "ITEM6MOIDTCHKQBYC4RDKXIEROCK"
       },
       "expectedStatus": 404,
       "haveFields": [
         "message",
         "request_id"
-      ]
+      ],
+      "expectedValues": {}
     },
     {
       "name": "Error - Invalid UUID format",
@@ -37,10 +58,85 @@
       "haveFields": [
         "message",
         "errors"
-      ]
+      ],
+      "expectedValues": {}
     }
   ],
   "postTests": [
+    {
+      "name": "Success - Create New Item",
+      "endpoint": "/v1/item/create",
+      "body": {
+        "batch_uuid": "BATCHCCN1ELF4BO958OISVZYQXUS",
+        "tracking_number": "1Z999AA10123456784",
+        "bag_label": "LB1234567890",
+        "is_gift": false,
+        "attachments": [
+          {
+            "description": "Attachment description",
+            "declared_value": 15.2,
+            "quantity": 1,
+            "weight": 100,
+            "hs_code": "84713000",
+            "country_of_origin": "US"
+          }
+        ]
+      },
+      "expectedStatus": 201,
+      "haveFields": [
+        "item_uuid"
+      ],
+      "isAuthRequired": true
+    },
+    {
+      "name": "Error - Create Item Missing Tracking Number",
+      "endpoint": "/v1/item/create",
+      "body": {
+        "batch_uuid": "BATCHCCN1ELF4BO958OISVZYQXUS",
+        "bag_label": "LB1234567890"
+      },
+      "expectedStatus": 422,
+      "haveFields": [
+        "message",
+        "errors"
+      ],
+      "isAuthRequired": true
+    },
+    {
+      "name": "Error - Create Batch Unsupported Airport",
+      "endpoint": "/v1/batch/create",
+      "body": {
+        "country_code": "US",
+        "airline_code": "FR",
+        "airport_code": "SFO",
+        "flight_number": "AA123",
+        "arrival_date": "2026-12-31"
+      },
+      "expectedStatus": 422,
+      "haveFields": [
+        "message",
+        "errors"
+      ],
+      "expectedValues": {
+        "message": "Validation Failed"
+      }
+    },
+    {
+      "name": "Error - Create Batch Unsupported Country",
+      "endpoint": "/v1/batch/create",
+      "body": {
+        "country_code": "DE",
+        "airline_code": "LH",
+        "airport_code": "JFK",
+        "flight_number": "LH400",
+        "arrival_date": "2026-12-31"
+      },
+      "expectedStatus": 422,
+      "haveFields": [
+        "message",
+        "errors"
+      ]
+    },
     {
       "name": "Success - Create New Batch",
       "endpoint": "/v1/batch/create",
@@ -52,7 +148,10 @@
         "arrival_date": "2026-12-31"
       },
       "expectedStatus": 201,
-      "haveFields": ["batch_uuid"]
+      "haveFields": [
+        "batch_uuid"
+      ],
+      "expectedValues": {}
     },
     {
       "name": "Error - Create Batch Invalid Country",
@@ -65,7 +164,11 @@
         "arrival_date": "2026-12-31"
       },
       "expectedStatus": 422,
-      "haveFields": ["message", "errors"]
+      "haveFields": [
+        "message",
+        "errors"
+      ],
+      "expectedValues": {}
     },
     {
       "name": "Success - Calculate Item Duty",
@@ -85,12 +188,16 @@
         ]
       },
       "expectedStatus": 200,
-      "haveFields": ["amount", "currency"]
+      "haveFields": [
+        "amount",
+        "currency"
+      ],
+      "expectedValues": {}
     }
   ],
   "authData": {
-    "username": "test_user",
-    "password": "secure_password",
-    "endpoint": ""
+    "username": "test",
+    "password": "4vvDU3jI7})h",
+    "endpoint": "http://broker.staging.kep.kg/v1/auth/login"
   }
 }
