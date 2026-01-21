@@ -1,41 +1,66 @@
-[
+{
+  "getItemTests": [
     {
-        "username": "test-agent",
-        "password": "FJ94jaahsf34",
-        "baseUrl": "https://sg.staging.kep.kg/",
-        "testData": [
-            {
-                "recepitCountry": "France",
-                "receptionCenter": "ROISSY CDG",
-                "dispatchCategory": "B",
-                "typeMail": "UX",
-                "sendClass": "U",
-                "corrtype": 1
-            },
-            {
-                "recepitCountry": "France",
-                "receptionCenter": "ROISSY CDG",
-                "dispatchCategory": "A",
-                "typeMail": "UR",
-                "sendClass": "U",
-                "corrtype": 2
-            },
-            {
-                "recepitCountry": "USA",
-                "receptionCenter": "USLAXA",
-                "dispatchCategory": "C",
-                "typeMail": "UX",
-                "sendClass": "U",
-                "corrtype": 2
-            },
-            {
-                "recepitCountry": "Australia",
-                "receptionCenter": "SYDNEY",
-                "dispatchCategory": "A",
-                "typeMail": "UN",
-                "sendClass": "U",
-                "corrtype": 1
-            }
-        ]
+      "name": "Success - Get item details",
+      "endpoint": "/v1/item/get",
+      "params": {
+        "item_uuid": "550e8400-e29b-41d4-a716-446655440000"
+      },
+      "expectedStatus": 200,
+      "haveFields": [
+        "item_uuid",
+        "batch_uuid",
+        "tracking_number",
+        "arrival_date",
+        "attachments"
+      ]
+    },
+    {
+      "name": "Error - Item not found",
+      "endpoint": "/v1/item/get",
+      "params": {
+        "item_uuid": "00000000-0000-0000-0000-000000000000"
+      },
+      "expectedStatus": 404,
+      "haveFields": ["message", "request_id"]
+    },
+    {
+      "name": "Error - Invalid UUID format (string instead of GUID)",
+      "endpoint": "/v1/item/get",
+      "params": {
+        "item_uuid": "not-a-valid-guid-format"
+      },
+      "expectedStatus": 422,
+      "haveFields": ["message", "errors"]
+    },
+    {
+      "name": "Error - Missing item_uuid parameter",
+      "endpoint": "/v1/item/get",
+      "params": {},
+      "expectedStatus": 422,
+      "haveFields": ["message", "errors"]
+    },
+    {
+      "name": "Error - Unauthorized (no token)",
+      "endpoint": "/v1/item/get",
+      "params": {
+        "item_uuid": "550e8400-e29b-41d4-a716-446655440000"
+      },
+      "expectedStatus": 401,
+      "haveFields": ["message"]
+    },
+    {
+      "name": "Error - Empty item_uuid",
+      "endpoint": "/v1/item/get",
+      "params": {
+        "item_uuid": ""
+      },
+      "expectedStatus": 422,
+      "haveFields": ["message", "errors"]
     }
-]
+  ],
+  "authData": {
+    "username": "test_user",
+    "password": "secure_password"
+  }
+}

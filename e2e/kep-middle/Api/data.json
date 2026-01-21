@@ -1,0 +1,96 @@
+{
+  "getItemTests": [
+    {
+      "name": "Success - Get item details",
+      "endpoint": "/v1/item/get",
+      "params": {
+        "item_uuid": "ISLLIVKSOPS8AFXIMZ1TGZDKEPUS"
+      },
+      "expectedStatus": 200,
+      "haveFields": [
+        "item_uuid",
+        "batch_uuid",
+        "tracking_number",
+        "arrival_date",
+        "attachments"
+      ]
+    },
+    {
+      "name": "Error - Item not found",
+      "endpoint": "/v1/item/get",
+      "params": {
+        "item_uuid": "NONEXISTENT0000000000000001"
+      },
+      "expectedStatus": 404,
+      "haveFields": [
+        "message",
+        "request_id"
+      ]
+    },
+    {
+      "name": "Error - Invalid UUID format",
+      "endpoint": "/v1/item/get",
+      "params": {
+        "item_uuid": "short-id"
+      },
+      "expectedStatus": 422,
+      "haveFields": [
+        "message",
+        "errors"
+      ]
+    }
+  ],
+  "postTests": [
+    {
+      "name": "Success - Create New Batch",
+      "endpoint": "/v1/batch/create",
+      "body": {
+        "country_code": "US",
+        "airline_code": "FR",
+        "airport_code": "JFK",
+        "flight_number": "AA123",
+        "arrival_date": "2026-12-31"
+      },
+      "expectedStatus": 201,
+      "haveFields": ["batch_uuid"]
+    },
+    {
+      "name": "Error - Create Batch Invalid Country",
+      "endpoint": "/v1/batch/create",
+      "body": {
+        "country_code": "INVALID",
+        "airline_code": "FR",
+        "airport_code": "JFK",
+        "flight_number": "AA123",
+        "arrival_date": "2026-12-31"
+      },
+      "expectedStatus": 422,
+      "haveFields": ["message", "errors"]
+    },
+    {
+      "name": "Success - Calculate Item Duty",
+      "endpoint": "/v1/item/calculate-duty",
+      "body": {
+        "tracking_number": "1Z999AA10123456784",
+        "country_code": "US",
+        "attachments": [
+          {
+            "description": "Laptop",
+            "declared_value": 1200.50,
+            "quantity": 1,
+            "weight": 1500,
+            "hs_code": "84713000",
+            "country_of_origin": "CN"
+          }
+        ]
+      },
+      "expectedStatus": 200,
+      "haveFields": ["amount", "currency"]
+    }
+  ],
+  "authData": {
+    "username": "test_user",
+    "password": "secure_password",
+    "endpoint": ""
+  }
+}

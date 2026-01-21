@@ -7,6 +7,27 @@ import fs from 'fs';
 
 // test-agent
 // 834yhPGHf923
+
+export async function login(request: APIRequestContext, authData: any, endpoint: any): Promise<string> {
+    const response = await request.post(endpoint, {
+        data: {
+            username: authData.username,
+            password: authData.password
+        }
+    });
+
+    expect(response.status(), 'Login failed').toBe(200);
+
+    const body = await response.json();
+
+    if (!body.access_token) {
+        throw new Error('Access token not found in login response');
+    }
+
+    return body.access_token;
+}
+
+
 export interface CorrespondenceData {
     recepitCountry: string;
     corrtype: number;
@@ -21,7 +42,7 @@ export interface BagData {
 export interface TempData {
     dispatchID: string;
     letterBarecode: string;
- 
+
 }
 
 interface DispatchData {
@@ -55,14 +76,14 @@ export async function createBag(page: any, data: BagData, temp: TempData, baseUr
 
     await allure.step("Select dispatch and fill bag details", async () => {
         // Выбор депеши
-         const Dispatchselector = page.locator('#bagsForm  div:nth-child(1) > div.col-md-4.dividedRows.form_group > div > div');
-               await expect(Dispatchselector).toBeVisible();
-               await Dispatchselector.evaluate((node: { classList: { add: (arg0: string) => any; }; }) => node.classList.add('open'));
-               await expect(page.locator('#bagsForm  div:nth-child(1) > div.col-md-4.dividedRows.form_group > div > div > div > ul')).toBeVisible();
-               await page.fill('div:nth-child(1) > div.col-md-4.dividedRows.form_group  input', temp.dispatchID);  
-               await page.locator('div:nth-child(1) > div.col-md-4.dividedRows.form_group  input').press('Enter');
+        const Dispatchselector = page.locator('#bagsForm  div:nth-child(1) > div.col-md-4.dividedRows.form_group > div > div');
+        await expect(Dispatchselector).toBeVisible();
+        await Dispatchselector.evaluate((node: { classList: { add: (arg0: string) => any; }; }) => node.classList.add('open'));
+        await expect(page.locator('#bagsForm  div:nth-child(1) > div.col-md-4.dividedRows.form_group > div > div > div > ul')).toBeVisible();
+        await page.fill('div:nth-child(1) > div.col-md-4.dividedRows.form_group  input', temp.dispatchID);
+        await page.locator('div:nth-child(1) > div.col-md-4.dividedRows.form_group  input').press('Enter');
 
-   
+
         if (data.recepitCountry === 'USA') {
             const usaFormat = page.locator('#list-of-mail-formats > li:nth-child(4)');
             await expect(usaFormat).toBeVisible();
@@ -83,10 +104,10 @@ export async function createBag(page: any, data: BagData, temp: TempData, baseUr
         await page.fill('#tmp_barcode', temp.letterBarecode);
         await page.locator('#tmp_barcode').press('Enter');
 
- 
+
         await page.fill('#bagWeight', '50');
 
-        
+
         await page.waitForTimeout(1000);
         await page.click('#saveBag');
     });
