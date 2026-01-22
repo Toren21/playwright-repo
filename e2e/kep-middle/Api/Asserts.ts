@@ -46,31 +46,39 @@ export async function assertHasFields(
     }
 }
 
-/**
- * Возвращает тело ответа в виде объекта заданного типа
- */
+
 export async function getResponseBody<T>(response: APIResponse): Promise<T> {
     return (await response.json()) as T;
 }
 export async function assertFieldValues(
-    responseBody: any,
+    response: APIResponse | any,
     expectedValues: Record<string, any>
 ) {
+
+    const body = typeof response.json === 'function'
+        ? await response.json()
+        : response;
+
     for (const [path, expectedValue] of Object.entries(expectedValues)) {
-        let actualValue = getByPath(responseBody, path);
+        let actualValue = getByPath(body, path);
         if (typeof expectedValue === 'number' && typeof actualValue === 'string') {
-            actualValue = parseFloat(actualValue);
+            const parsed = parseFloat(actualValue);
+            if (!isNaN(parsed)) actualValue = parsed;
         }
 
-        expect(
-            actualValue,
-            `Value mismatch at path: "${path}". Expected ${typeof expectedValue} ${expectedValue}, but got ${typeof actualValue} ${actualValue}`
-        ).toEqual(expectedValue);
+        const errorMessage = `
+            Value mismatch at path: "${path}"
+            Expected: [${typeof expectedValue}] ${expectedValue}
+            Actual:   [${typeof actualValue}] ${actualValue}
+        `;
+
+        expect(actualValue, errorMessage).toEqual(expectedValue);
     }
 }
-/**
- * Вспомогательная функция для получения значения из объекта по строковому пути
- */
-function getByPath(obj: any, path: string): any {
-    return path.split('.').reduce((acc, key) => acc?.[key], obj);
+
+
+function getByPath(obj: any, path: string) {
+    return path.split(/[.[\]]+/).filter(Boolean).reduce((prev, curr) => {
+        return prev ? prev[curr] : undefined;
+    }, obj);
 }

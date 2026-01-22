@@ -8,6 +8,17 @@ import fs from 'fs';
 // test-agent
 // 834yhPGHf923
 
+
+const AIRPORTS = ["DFW", "JFK", "LAX", "MIA", "ORD"];
+const COUNTRIES = ["US", "CN", "GB", "DE", "FR"];
+const HS_CODES = ["84713000", "85171300", "95030010"]; 
+
+
+export function getRandomElement<T>(array: T[]): T {
+    const randomIndex = Math.floor(Math.random() * array.length);
+    return array[randomIndex];
+}
+
 export async function login(request: APIRequestContext, authData: any, endpoint: any): Promise<string> {
     const response = await request.post(endpoint, {
         data: {

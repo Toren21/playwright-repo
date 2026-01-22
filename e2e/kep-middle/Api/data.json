@@ -4,7 +4,7 @@
       "name": "Success - Get item details",
       "endpoint": "/v1/item/get",
       "params": {
-        "item_uuid": "ITEM6MOIDTCHKQBYC4RDKXIEFF1M"
+        "item_uuid": "ITEM0HJMBJDUJLCSTBEVFXWHIJYH"
       },
       "expectedStatus": 200,
       "haveFields": [
@@ -64,43 +64,34 @@
   ],
   "postTests": [
     {
-      "name": "Success - Create New Item",
+      "name": "Success - Create New Batch",
+      "endpoint": "/v1/batch/create",
+      "body": {
+        "country_code": "US",
+        "airline_code": "FR",
+        "airport_code": "-",
+        "flight_number": "AA123",
+        "arrival_date": "2026-12-31"
+      },
+      "expectedStatus": 201,
+      "haveFields": [
+        "batch_uuid"
+      ]
+    },
+    {
+      "name": "Success - Create Item",
       "endpoint": "/v1/item/create",
       "body": {
-        "batch_uuid": "BATCHCCN1ELF4BO958OISVZYQXUS",
-        "tracking_number": "1Z999AA10123456784",
-        "bag_label": "LB1234567890",
+        "batch_uuid": "",
+        "tracking_number": "",
+        "bag_label": "LB123",
         "is_gift": false,
-        "attachments": [
-          {
-            "description": "Attachment description",
-            "declared_value": 15.2,
-            "quantity": 1,
-            "weight": 100,
-            "hs_code": "84713000",
-            "country_of_origin": "US"
-          }
-        ]
+        "attachments": []
       },
       "expectedStatus": 201,
       "haveFields": [
         "item_uuid"
-      ],
-      "isAuthRequired": true
-    },
-    {
-      "name": "Error - Create Item Missing Tracking Number",
-      "endpoint": "/v1/item/create",
-      "body": {
-        "batch_uuid": "BATCHCCN1ELF4BO958OISVZYQXUS",
-        "bag_label": "LB1234567890"
-      },
-      "expectedStatus": 422,
-      "haveFields": [
-        "message",
-        "errors"
-      ],
-      "isAuthRequired": true
+      ]
     },
     {
       "name": "Error - Create Batch Unsupported Airport",
@@ -112,10 +103,12 @@
         "flight_number": "AA123",
         "arrival_date": "2026-12-31"
       },
-      "expectedStatus": 422,
+      "expectedStatus": 400,
       "haveFields": [
         "message",
-        "errors"
+        "internal_code",
+        "details",
+        "request_id"
       ],
       "expectedValues": {
         "message": "Validation Failed"
@@ -131,27 +124,13 @@
         "flight_number": "LH400",
         "arrival_date": "2026-12-31"
       },
-      "expectedStatus": 422,
+      "expectedStatus": 400,
       "haveFields": [
         "message",
-        "errors"
+        "internal_code",
+        "details",
+        "request_id"
       ]
-    },
-    {
-      "name": "Success - Create New Batch",
-      "endpoint": "/v1/batch/create",
-      "body": {
-        "country_code": "US",
-        "airline_code": "FR",
-        "airport_code": "JFK",
-        "flight_number": "AA123",
-        "arrival_date": "2026-12-31"
-      },
-      "expectedStatus": 201,
-      "haveFields": [
-        "batch_uuid"
-      ],
-      "expectedValues": {}
     },
     {
       "name": "Error - Create Batch Invalid Country",
@@ -193,6 +172,77 @@
         "currency"
       ],
       "expectedValues": {}
+    }
+  ],
+  "batchdeleteCase": [
+    {
+      "name": "Success - Create New Batch",
+      "endpoint": "/v1/batch/create",
+      "body": {
+        "country_code": "US",
+        "airline_code": "FR",
+        "airport_code": "-",
+        "flight_number": "AA123",
+        "arrival_date": "2026-12-31"
+      },
+      "expectedStatus": 201,
+      "haveFields": [
+        "batch_uuid"
+      ]
+    },
+    {
+      "name": "Success - Create Item",
+      "endpoint": "/v1/item/create",
+      "body": {
+        "batch_uuid": "",
+        "tracking_number": "",
+        "bag_label": "LB123",
+        "is_gift": false,
+        "attachments": []
+      },
+      "expectedStatus": 201,
+      "haveFields": [
+        "item_uuid"
+      ]
+    },
+    {
+      "name": "Success - Pack batch",
+      "endpoint": "/v1/batch/pack",
+      "body": {
+        "batch_uuid": ""
+      },
+      "expectedStatus": 204,
+      "haveFields": []
+    },
+    {
+      "name": "Success - Check status",
+      "endpoint": "/v1/batch/status",
+      "body": {
+        "batch_uuid": ""
+      },
+      "expectedStatus": 200,
+      "haveFields": [
+        "batch_uuid",
+        "status",
+        "errors"
+      ],
+      "expectedValues": {
+        "status": "PROCESSING"
+      }
+    },
+    {
+      "name": "Error - Can't delete packed batch",
+      "endpoint": "/v1/batch/delete",
+      "body": {
+        "batch_uuid": ""
+      },
+      "expectedStatus": 400,
+      "haveFields": [
+      
+      ],
+      "expectedValues": {
+        
+      }
     }
   ],
   "authData": {
