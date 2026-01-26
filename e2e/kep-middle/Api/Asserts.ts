@@ -35,7 +35,12 @@ export async function assertHasFields(
     response: APIResponse,
     fields: string[]
 ) {
-    const body = await response.json();
+    const text = await response.text();
+    if (!text || text.trim().length === 0) {
+        throw new Error(`Cannot check fields ${fields.join(', ')} because the response body is empty.`);
+    }
+
+    const body = JSON.parse(text);
 
     for (const field of fields) {
         const value = getByPath(body, field);

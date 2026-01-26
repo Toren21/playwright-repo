@@ -1,0 +1,14 @@
+{
+    "authData": {
+        "username": "test",
+        "password": "4vvDU3jI7})h",
+        "endpoint": "http://broker.staging.kep.kg/v1/auth/login"
+    },
+    "testTree": [
+        {
+            "type": "suite",
+            "name": "New Suite",
+            "children": []
+        }
+    ]
+}

@@ -1,0 +1,602 @@
+{
+    "authData": {
+        "username": "test",
+        "password": "4vvDU3jI7})h",
+        "endpoint": "http://broker.staging.kep.kg/v1/auth/login"
+    },
+    "testTree": [
+        {
+            "type": "suite",
+            "name": "Independent GET Operations",
+            "children": [
+                {
+                    "type": "suite",
+                    "name": "Success Cases",
+                    "children": [
+                        {
+                            "type": "test",
+                            "name": "Success - Get item details (Static UUID)",
+                            "action": "GET_STATIC",
+                            "method": "GET",
+                            "endpoint": "/v1/item/view",
+                            "params": {
+                                "item_uuid": "ITEM0HJMBJDUJLCSTBEVFXWHIJYH"
+                            },
+                            "expectedStatus": 200,
+                            "haveFields": [
+                                "item_uuid",
+                                "batch_uuid",
+                                "tracking_number",
+                                "created_at",
+                                "attachments"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "suite",
+                    "name": "Error Cases",
+                    "children": [
+                        {
+                            "type": "test",
+                            "name": "Error - Validation for characters",
+                            "action": "GET_STATIC",
+                            "method": "GET",
+                            "endpoint": "/v1/item/view",
+                            "params": {
+                                "item_uuid": "long-uuid-with-invalid-characters-!@#$%^&*()fefhshfhesf"
+                            },
+                            "expectedStatus": 422,
+                            "isAuthRequired": false,
+                            "haveFields": [
+                                "message"
+                            ]
+                        },
+                        {
+                            "type": "test",
+                            "name": "Error - Item not found",
+                            "action": "GET_STATIC",
+                            "method": "GET",
+                            "endpoint": "/v1/item/view",
+                            "params": {
+                                "item_uuid": "ITEM6MOIDTCHKQBYC4RDKXIEROCK"
+                            },
+                            "expectedStatus": 404,
+                            "haveFields": [
+                                "message",
+                                "request_id"
+                            ]
+                        },
+                        {
+                            "type": "test",
+                            "name": "Error - Invalid UUID format",
+                            "action": "GET_STATIC",
+                            "method": "GET",
+                            "endpoint": "/v1/item/view",
+                            "params": {
+                                "item_uuid": "short-id"
+                            },
+                            "expectedStatus": 422,
+                            "haveFields": [
+                                "message",
+                                "errors"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "suite",
+            "name": "Independent POST Operations",
+            "children": [
+                {
+                    "type": "suite",
+                    "name": "Error POST requests",
+                    "children": [
+                        {
+                            "type": "test",
+                            "name": "Error - Create Batch Unsupported Airport",
+                            "action": "STATIC_POST",
+                            "method": "POST",
+                            "endpoint": "/v1/batch/create",
+                            "body": {
+                                "country_code": "US",
+                                "airline_code": "FR",
+                                "airport_code": "SFO",
+                                "flight_number": "AA123",
+                                "arrival_date": "2026-12-31"
+                            },
+                            "expectedStatus": 400,
+                            "haveFields": [
+                                "message",
+                                "internal_code"
+                            ],
+                            "expectedValues": {
+                                "message": "Airport is not supported. Please contact support."
+                            }
+                        },
+                        {
+                            "type": "test",
+                            "name": "Error - Create Batch Invalid Country",
+                            "action": "STATIC_POST",
+                            "method": "POST",
+                            "endpoint": "/v1/batch/create",
+                            "body": {
+                                "country_code": "INVALID",
+                                "airline_code": "FR",
+                                "airport_code": "JFK",
+                                "flight_number": "AA123",
+                                "arrival_date": "2026-12-31"
+                            },
+                            "expectedStatus": 422,
+                            "haveFields": [
+                                "message",
+                                "errors"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "suite",
+                    "name": "Success POST requests",
+                    "children": [
+                        {
+                            "type": "test",
+                            "name": "Success - Calculate Item Duty",
+                            "action": "CALCULATE_DUTY",
+                            "method": "POST",
+                            "endpoint": "/v1/item/calculate-duty",
+                            "body": {
+                                "tracking_number": "1ZG0CTVWBNRSN2FHG4",
+                                "country_code": "US",
+                                "attachments": [
+                                    {
+                                        "description": "Modern Cotton Gloves",
+                                        "declared_value": 117.000,
+                                        "quantity": 2,
+                                        "weight": 1098,
+                                        "hs_code": "85171300",
+                                        "country_of_origin": "US"
+                                    }
+                                ]
+                            },
+                            "expectedStatus": 200,
+                            "haveFields": [
+                                "duty_value",
+                                "additional_fee",
+                                "currency"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "suite",
+            "isSerial": true,
+            "name": "TESTCASE: Create -> Pack -> Delete (Negative Batch)",
+            "children": [
+                {
+                    "type": "test",
+                    "name": "1. Create New Batch",
+                    "action": "CREATE_BATCH",
+                    "method": "POST",
+                    "endpoint": "/v1/batch/create",
+                    "body": {
+                        "country_code": "US",
+                        "airline_code": "FR",
+                        "airport_code": "-",
+                        "flight_number": "-",
+                        "arrival_date": "2026-02-27"
+                    },
+                    "expectedStatus": 201,
+                    "haveFields": [
+                        "batch_uuid"
+                    ]
+                },
+                {
+                    "type": "test",
+                    "name": "2. Add Items to Batch",
+                    "action": "CREATE_ITEM",
+                    "method": "POST",
+                    "endpoint": "/v1/item/create",
+                    "iterations": 3,
+                    "body": {
+                        "batch_uuid": "",
+                        "tracking_number": "",
+                        "bag_label": "LB123",
+                        "is_gift": false,
+                        "attachments": []
+                    },
+                    "expectedStatus": 201,
+                    "haveFields": [
+                        "item_uuid"
+                    ]
+                },
+                {
+                    "type": "test",
+                    "name": "3. Pack Batch",
+                    "action": "PACK_BATCH",
+                    "method": "POST",
+                    "endpoint": "/v1/batch/pack",
+                    "body": {
+                        "batch_uuid": ""
+                    },
+                    "expectedStatus": 204
+                },
+                {
+                    "type": "test",
+                    "name": "4. Check Batch Status",
+                    "action": "CHECK_STATUS",
+                    "method": "GET",
+                    "endpoint": "/v1/batch/view",
+                    "params": {
+                        "batch_uuid": ""
+                    },
+                    "expectedStatus": 200,
+                    "haveFields": [
+                        "batch_uuid",
+                        "status"
+                    ],
+                    "expectedValues": {
+                        "status": "PROCESSING"
+                    }
+                },
+                {
+                    "type": "test",
+                    "isSerial": true,
+                    "name": "5. Error - Delete Packed Batch",
+                    "action": "DELETE_BATCH",
+                    "method": "DELETE",
+                    "endpoint": "/v1/batch/delete",
+                    "body": {
+                        "batch_uuid": ""
+                    },
+                    "expectedStatus": 400,
+                    "haveFields": [],
+                    "expectedValues": {}
+                }
+            ]
+        },
+        {
+            "type": "suite",
+            "isSerial": true,
+            "name": "TESTCASE: Create -> Add items -> Delete (Positive Batch)",
+            "children": [
+                {
+                    "type": "test",
+                    "name": "1. Create New Batch",
+                    "action": "CREATE_BATCH",
+                    "method": "POST",
+                    "endpoint": "/v1/batch/create",
+                    "body": {
+                        "country_code": "US",
+                        "airline_code": "FR",
+                        "airport_code": "-",
+                        "flight_number": "-",
+                        "arrival_date": "2026-02-27"
+                    },
+                    "expectedStatus": 201,
+                    "haveFields": [
+                        "batch_uuid"
+                    ]
+                },
+                {
+                    "type": "test",
+                    "name": "2. Add Items to Batch",
+                    "action": "CREATE_ITEM",
+                    "method": "POST",
+                    "endpoint": "/v1/item/create",
+                    "iterations": 2,
+                    "body": {
+                        "batch_uuid": "",
+                        "tracking_number": "",
+                        "bag_label": "LB123",
+                        "is_gift": false,
+                        "attachments": []
+                    },
+                    "expectedStatus": 201,
+                    "haveFields": [
+                        "item_uuid"
+                    ]
+                },
+                {
+                    "type": "test",
+                    "name": "3. Delete Batch",
+                    "action": "DELETE_BATCH",
+                    "method": "DELETE",
+                    "endpoint": "/v1/batch/delete",
+                    "body": {
+                        "batch_uuid": ""
+                    },
+                    "expectedStatus": 204
+                },
+                {
+                    "type": "test",
+                    "name": "4. Verify Batch Deletion",
+                    "action": "CHECK_STATUS",
+                    "method": "GET",
+                    "endpoint": "/v1/batch/view",
+                    "params": {
+                        "batch_uuid": ""
+                    },
+                    "expectedStatus": 404,
+                    "haveFields": [
+                        "message",
+                        "request_id"
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "suite",
+            "name": "TESTCASE: Create -> Pack (Negative Batch)",
+            "children": [
+                {
+                    "type": "test",
+                    "name": "1. Create New Batch",
+                    "action": "CREATE_BATCH",
+                    "method": "POST",
+                    "endpoint": "/v1/batch/create",
+                    "body": {
+                        "country_code": "US",
+                        "airline_code": "FR",
+                        "airport_code": "-",
+                        "flight_number": "-",
+                        "arrival_date": "2026-02-26"
+                    },
+                    "expectedStatus": 201,
+                    "haveFields": [],
+                    "expectedValues": {}
+                },
+                {
+                    "type": "test",
+                    "name": "2. Pack Batch",
+                    "action": "PACK_BATCH",
+                    "method": "POST",
+                    "endpoint": "/v1/batch/pack",
+                    "body": {
+                        "batch_uuid": ""
+                    },
+                    "expectedStatus": 400,
+                    "haveFields": [
+                        "message",
+                        "internal_code",
+                        "details",
+                        "request_id"
+                    ],
+                    "expectedValues": {
+                        "message": "Cannot pack an empty batch"
+                    }
+                }
+            ]
+        },
+        {
+            "type": "suite",
+            "name": "TESTCASE: Create (Negative Batch)",
+            "action": "CREATE_EMPTY_BATCH",
+            "children": [
+                {
+                    "type": "",
+                    "name": "1. Create New Batch",
+                    "action": "",
+                    "method": "",
+                    "endpoint": "/v1/batch/create",
+                    "body": {
+                        "country_code": "",
+                        "airline_code": "",
+                        "airport_code": "",
+                        "flight_number": "",
+                        "arrival_date": ""
+                    },
+                    "expectedStatus": 422,
+                    "haveFields": [
+                        "message",
+                        "errors",
+                        "errors.0.field",
+                        "errors.0.message",
+                        "errors.1.field",
+                        "errors.2.field",
+                        "errors.3.field",
+                        "errors.4.field"
+                    ],
+                    "expectedValues": {
+                        "message": "validation error"
+                    }
+                }
+            ]
+        },
+        {
+            "type": "suite",
+            "isSerial": true,
+            "name": "TESTCASE: Detailed Item Validation Cycle (Context: Active Batch)",
+            "children": [
+                {
+                    "type": "test",
+                    "name": "1. Setup: Create Parent Batch",
+                    "action": "CREATE_BATCH",
+                    "method": "POST",
+                    "endpoint": "/v1/batch/create",
+                    "body": {
+                        "country_code": "US",
+                        "airline_code": "FR",
+                        "airport_code": "-",
+                        "flight_number": "-",
+                        "arrival_date": "2026-03-15"
+                    },
+                    "expectedStatus": 201,
+                    "haveFields": [
+                        "batch_uuid"
+                    ]
+                },
+                {
+                    "type": "test",
+                    "name": "2. Success (201) - Create Valid Item",
+                    "action": "CREATE_ITEM",
+                    "method": "POST",
+                    "endpoint": "/v1/item/create",
+                    "body": {
+                        "batch_uuid": "",
+                        "tracking_number": "",
+                        "bag_label": "VALID_BAG_01",
+                        "is_gift": false,
+                        "attachments": [
+                            {
+                                "description": "Valid Item",
+                                "quantity": 1,
+                                "weight": 500,
+                                "hs_code": "123456",
+                                "country_of_origin": "US",
+                                "declared_value": 10
+                            }
+                        ]
+                    },
+                    "expectedStatus": 201,
+                    "haveFields": [
+                        "item_uuid"
+                    ]
+                },
+                {
+                    "type": "test",
+                    "name": "3. Error (422) - Invalid HS Code (Pattern Mismatch)",
+                    "action": "CREATE_ITEM_STATIC_CONTEXT",
+                    "method": "POST",
+                    "endpoint": "/v1/item/create",
+                    "body": {
+                        "batch_uuid": "",
+                        "tracking_number": "1ZINVALIDHSCODE",
+                        "bag_label": "ERR_BAG",
+                        "attachments": {
+                            "description": "Bad HS",
+                            "quantity": 1,
+                            "weight": 100,
+                            "hs_code": "INVALID_TEXT",
+                            "country_of_origin": "US",
+                            "declared_value": 10
+                        }
+                    },
+                    "expectedStatus": 422,
+                    "haveFields": [
+                        "message",
+                        "errors"
+                    ]
+                },
+                {
+                    "type": "test",
+                    "name": "4. Error (422) - Invalid Country Code (Length)",
+                    "action": "CREATE_ITEM_STATIC",
+                    "method": "POST",
+                    "endpoint": "/v1/item/create",
+                    "body": {
+                        "batch_uuid": "",
+                        "tracking_number": "1ZBADCOUNTRY",
+                        "bag_label": "ERR_BAG",
+                        "attachments": [
+                            {
+                                "description": "Bad Country",
+                                "quantity": 1,
+                                "weight": 100,
+                                "hs_code": "123456",
+                                "country_of_origin": "USA_TOO_LONG",
+                                "declared_value": 10
+                            }
+                        ]
+                    },
+                    "expectedStatus": 422,
+                    "haveFields": [
+                        "message",
+                        "errors"
+                    ]
+                },
+                {
+                    "type": "test",
+                    "name": "5. Error (404) - Create Item in Non-existent Batch",
+                    "action": "CREATE_ITEM_NOBATCH",
+                    "method": "POST",
+                    "endpoint": "/v1/item/create",
+                    "body": {
+                        "batch_uuid": "BSLLIVKSOPS8AFXIMZ1TGZDKEPU0",
+                        "tracking_number": "",
+                        "bag_label": "LB123",
+                        "is_gift": false,
+                        "attachments": []
+                    },
+                    "expectedStatus": 404,
+                    "haveFields": [
+                        "message"
+                    ]
+                },
+                {
+                    "type": "test",
+                    "name": "6. Success (200) - Get Created Item",
+                    "action": "GET_CREATED_ITEM",
+                    "method": "GET",
+                    "endpoint": "/v1/item/view",
+                    "params": {
+                        "item_uuid": ""
+                    },
+                    "expectedStatus": 200,
+                    "haveFields": [
+                        "item_uuid",
+                        "tracking_number",
+                        "batch_uuid",
+                        "attachments"
+                    ]
+                },
+                {
+                    "type": "test",
+                    "name": "7. Error (404) - Get Non-existent Item",
+                    "method": "GET",
+                    "endpoint": "/v1/item/view",
+                    "params": {
+                        "item_uuid": "ISLLIVKSOPS8AFXIMZ1TGZDKEPU0"
+                    },
+                    "expectedStatus": 404,
+                    "haveFields": [
+                        "message"
+                    ],
+                    "expectedValues": {
+                        "message": "Item not found"
+                    }
+                },
+                {
+                    "type": "test",
+                    "name": "8. Cleanup: Delete Batch",
+                    "action": "DELETE_BATCH",
+                    "method": "DELETE",
+                    "endpoint": "/v1/batch/delete",
+                    "body": {
+                        "batch_uuid": ""
+                    },
+                    "expectedStatus": 204
+                }
+            ]
+        },
+        {
+            "type": "suite",
+            "name": "TEST DATA TEMPLATE",
+            "children": [
+                {
+                    "type": "",
+                    "name": "",
+                    "action": "",
+                    "method": "",
+                    "endpoint": "",
+                    "body": {
+                        "country_code": "US",
+                        "airline_code": "FR",
+                        "airport_code": "-",
+                        "flight_number": "",
+                        "arrival_date": "2026-12-31"
+                    },
+                    "expectedStatus": 201,
+                    "haveFields": [
+                        "batch_uuid"
+                    ],
+                    "expectedValues": {}
+                }
+            ]
+        }
+    ]
+}

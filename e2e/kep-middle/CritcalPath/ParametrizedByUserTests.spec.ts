@@ -20,9 +20,10 @@ var temp = {
   bagID: '',
   letterBarecode: ''
 }
+
 const testdata = JSON.parse(
   fs.readFileSync(
-    path.resolve(__dirname, '../data.json'),
+    path.resolve(__dirname, '../CritcalPath/data.json'),
     'utf8'
   )
 );
@@ -459,6 +460,8 @@ testdata.forEach((el: {
 
     });
   });
+
+  
 });
 
 
