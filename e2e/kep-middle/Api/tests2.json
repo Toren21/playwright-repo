@@ -1,14 +1,698 @@
 {
     "authData": {
-        "username": "test",
-        "password": "4vvDU3jI7})h",
-        "endpoint": "http://broker.staging.kep.kg/v1/auth/login"
+        "password": "qutkFLet2gJv",
+        "endpoint": "https://sg.staging.kep.kg/API/user/login",
+        "loginKey": "login",
+        "loginValue": "sg-staging-api",
+        "baseUrl": "https://sg.staging.kep.kg"
     },
     "testTree": [
         {
             "type": "suite",
-            "name": "New Suite",
-            "children": []
+            "name": "UX Correspondence ",
+            "children": [
+                {
+                    "type": "suite",
+                    "name": "UX Correspondence -> UX Bag",
+                    "children": [
+                        {
+                            "type": "test",
+                            "name": "Create UX Correspondence",
+                            "method": "POST",
+                            "endpoint": "/API/correspondence",
+                            "expectedStatus": 200,
+                            "haveFields": [
+                                "resultCode",
+                                "barcode",
+                                "correspondence_code"
+                            ],
+                            "action": "CREATE_CORR",
+                            "body": {
+                                "sender_country_code": "SG",
+                                "destination_country_code": "RU",
+                                "registration_type_code": "KEPBKREGT25527049405857794",
+                                "attachments_currency_code": "RUB",
+                                "mail_format": "X",
+                                "attachments": [
+                                    {
+                                        "country_of_origin": "CN"
+                                    }
+                                ],
+                                "attachments_type": 1,
+                                "aliases": [],
+                                "services": {
+                                    "KEPBKSVC25994159311552538": "KEPBKSVCI25994159311552559"
+                                }
+                            }
+                        },
+                        {
+                            "type": "test",
+                            "name": "Create UX Dispatch",
+                            "method": "POST",
+                            "endpoint": "/API/dispatch",
+                            "expectedStatus": 201,
+                            "haveFields": [
+                                "resultCode",
+                                "dispatch_code"
+                            ],
+                            "body": {
+                                "country_code": "RU",
+                                "category_code": "A",
+                                "subclass_code": "UX",
+                                "impc_to_code": "RUMOWV",
+                                "logistic_code": "KEPBKLGT000951",
+                                "sent_date": "2026-02-25"
+                            },
+                            "action": "CREATE_DISPATCH"
+                        },
+                        {
+                            "type": "test",
+                            "name": "Bag UX Create",
+                            "method": "POST",
+                            "endpoint": "/API/bag",
+                            "expectedStatus": 201,
+                            "haveFields": [],
+                            "action": "CREATE_BAG",
+                            "body": {
+                                "dispatch_code": "",
+                                "stamp_number": "bag123",
+                                "is_final": 1,
+                                "weight": 0,
+                                "weight_net": 0,
+                                "unregistered_items_count": 0,
+                                "mail_format": "X",
+                                "correspondence": []
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "suite",
+                    "name": "UX Correspondence -> UR Bag",
+                    "children": [
+                        {
+                            "type": "test",
+                            "name": "Create UX Correspondence",
+                            "method": "POST",
+                            "endpoint": "/API/correspondence",
+                            "expectedStatus": 200,
+                            "haveFields": [
+                                "resultCode",
+                                "barcode",
+                                "correspondence_code"
+                            ],
+                            "action": "CREATE_CORR",
+                            "body": {
+                                "sender_country_code": "SG",
+                                "destination_country_code": "RU",
+                                "registration_type_code": "KEPBKREGT25527049405857792",
+                                "attachments_currency_code": "RUB",
+                                "mail_format": "X",
+                                "attachments": [
+                                    {
+                                        "country_of_origin": "CN"
+                                    }
+                                ],
+                                "attachments_type": 1,
+                                "aliases": [],
+                                "services": {
+                                    "KEPBKSVC25994159311552516": "KEPBKSVCI25994159311552532"
+                                }
+                            }
+                        },
+                        {
+                            "type": "test",
+                            "name": "Create UX Dispatch",
+                            "method": "POST",
+                            "endpoint": "/API/dispatch",
+                            "expectedStatus": 201,
+                            "haveFields": [
+                                "resultCode",
+                                "dispatch_code"
+                            ],
+                            "body": {
+                                "country_code": "RU",
+                                "category_code": "A",
+                                "subclass_code": "UR",
+                                "impc_to_code": "RUMOWV",
+                                "logistic_code": "KEPBKLGT000951",
+                                "sent_date": "2026-02-25"
+                            },
+                            "action": "CREATE_DISPATCH"
+                        },
+                        {
+                            "type": "test",
+                            "name": "Bag UX Create",
+                            "method": "POST",
+                            "endpoint": "/API/bag",
+                            "expectedStatus": 422,
+                            "haveFields": [],
+                            "action": "CREATE_BAG",
+                            "body": {
+                                "dispatch_code": "",
+                                "stamp_number": "bag123",
+                                "is_final": 1,
+                                "weight": 0,
+                                "weight_net": 0,
+                                "unregistered_items_count": 0,
+                                "mail_format": "X",
+                                "correspondence": []
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "suite",
+                    "name": "UX Correspondence -> UN Bag",
+                    "children": [
+                        {
+                            "type": "test",
+                            "name": "Create UX Correspondence",
+                            "method": "POST",
+                            "endpoint": "/API/correspondence",
+                            "expectedStatus": 200,
+                            "haveFields": [
+                                "resultCode",
+                                "barcode",
+                                "correspondence_code"
+                            ],
+                            "action": "CREATE_CORR",
+                            "body": {
+                                "sender_country_code": "SG",
+                                "destination_country_code": "RU",
+                                "registration_type_code": "KEPBKREGT25527049405857792",
+                                "attachments_currency_code": "RUB",
+                                "mail_format": "X",
+                                "attachments": [
+                                    {
+                                        "country_of_origin": "CN"
+                                    }
+                                ],
+                                "attachments_type": 1,
+                                "aliases": [],
+                                "services": {
+                                    "KEPBKSVC25994159311552516": "KEPBKSVCI25994159311552532"
+                                }
+                            }
+                        },
+                        {
+                            "type": "test",
+                            "name": "Create UX Dispatch",
+                            "method": "POST",
+                            "endpoint": "/API/dispatch",
+                            "expectedStatus": 201,
+                            "haveFields": [
+                                "resultCode",
+                                "dispatch_code"
+                            ],
+                            "body": {
+                                "country_code": "RU",
+                                "category_code": "A",
+                                "subclass_code": "UN",
+                                "impc_to_code": "RUMOWV",
+                                "logistic_code": "KEPBKLGT000951",
+                                "sent_date": "2026-02-25"
+                            },
+                            "action": "CREATE_DISPATCH"
+                        },
+                        {
+                            "type": "test",
+                            "name": "Bag UX Create",
+                            "method": "POST",
+                            "endpoint": "/API/bag",
+                            "expectedStatus": 422,
+                            "haveFields": [],
+                            "action": "CREATE_BAG",
+                            "body": {
+                                "dispatch_code": "",
+                                "stamp_number": "bag123",
+                                "is_final": 1,
+                                "weight": 0,
+                                "weight_net": 0,
+                                "unregistered_items_count": 0,
+                                "mail_format": "X",
+                                "correspondence": []
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "suite",
+            "name": "UR Correspondence ",
+            "children": [
+                {
+                    "type": "suite",
+                    "name": "UR Correspondence -> UX Bag",
+                    "children": [
+                        {
+                            "type": "test",
+                            "name": "Create UR Correspondence",
+                            "method": "POST",
+                            "endpoint": "/API/correspondence",
+                            "expectedStatus": 200,
+                            "haveFields": [
+                                "resultCode",
+                                "barcode",
+                                "correspondence_code"
+                            ],
+                            "action": "CREATE_CORR",
+                            "body": {
+                                "sender_country_code": "SG",
+                                "destination_country_code": "RU",
+                                "registration_type_code": "KEPBKREGT25527049405857794",
+                                "attachments_currency_code": "RUB",
+                                "mail_format": "X",
+                                "attachments": [
+                                    {
+                                        "country_of_origin": "CN"
+                                    }
+                                ],
+                                "attachments_type": 1,
+                                "aliases": [],
+                                "services": {
+                                    "KEPBKSVC25994159311552537": "KEPBKSVCI25994159311552558"
+                                }
+                            }
+                        },
+                        {
+                            "type": "test",
+                            "name": "Create UX Dispatch",
+                            "method": "POST",
+                            "endpoint": "/API/dispatch",
+                            "expectedStatus": 201,
+                            "haveFields": [
+                                "resultCode",
+                                "dispatch_code"
+                            ],
+                            "body": {
+                                "country_code": "RU",
+                                "category_code": "A",
+                                "subclass_code": "UX",
+                                "impc_to_code": "RUMOWV",
+                                "logistic_code": "KEPBKLGT000951",
+                                "sent_date": "2026-02-25"
+                            },
+                            "action": "CREATE_DISPATCH"
+                        },
+                        {
+                            "type": "test",
+                            "name": "Bag UX Create",
+                            "method": "POST",
+                            "endpoint": "/API/bag",
+                            "expectedStatus": 422,
+                            "haveFields": [],
+                            "action": "CREATE_BAG",
+                            "body": {
+                                "dispatch_code": "",
+                                "stamp_number": "bag123",
+                                "is_final": 1,
+                                "weight": 0,
+                                "weight_net": 0,
+                                "unregistered_items_count": 0,
+                                "mail_format": "X",
+                                "correspondence": []
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "suite",
+                    "name": "UR Correspondence -> UR Bag",
+                    "children": [
+                        {
+                            "type": "test",
+                            "name": "Create UR Correspondence",
+                            "method": "POST",
+                            "endpoint": "/API/correspondence",
+                            "expectedStatus": 200,
+                            "haveFields": [
+                                "resultCode",
+                                "barcode",
+                                "correspondence_code"
+                            ],
+                            "action": "CREATE_CORR",
+                            "body": {
+                                "sender_country_code": "SG",
+                                "destination_country_code": "RU",
+                                "registration_type_code": "KEPBKREGT25527049405857794",
+                                "attachments_currency_code": "RUB",
+                                "mail_format": "X",
+                                "attachments": [
+                                    {
+                                        "country_of_origin": "CN"
+                                    }
+                                ],
+                                "attachments_type": 1,
+                                "aliases": [],
+                                "services": {
+                                    "KEPBKSVC25994159311552537": "KEPBKSVCI25994159311552558"
+                                }
+                            }
+                        },
+                        {
+                            "type": "test",
+                            "name": "Create UR Dispatch",
+                            "method": "POST",
+                            "endpoint": "/API/dispatch",
+                            "expectedStatus": 201,
+                            "haveFields": [
+                                "resultCode",
+                                "dispatch_code"
+                            ],
+                            "body": {
+                                "country_code": "RU",
+                                "category_code": "A",
+                                "subclass_code": "UR",
+                                "impc_to_code": "RUMOWV",
+                                "logistic_code": "KEPBKLGT000951",
+                                "sent_date": "2026-02-25"
+                            },
+                            "action": "CREATE_DISPATCH"
+                        },
+                        {
+                            "type": "test",
+                            "name": "Bag UR Create",
+                            "method": "POST",
+                            "endpoint": "/API/bag",
+                            "expectedStatus": 201,
+                            "haveFields": [],
+                            "action": "CREATE_BAG",
+                            "body": {
+                                "dispatch_code": "",
+                                "stamp_number": "bag123",
+                                "is_final": 1,
+                                "weight": 0,
+                                "weight_net": 0,
+                                "unregistered_items_count": 0,
+                                "mail_format": "X",
+                                "correspondence": []
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "suite",
+                    "name": "UR Correspondence -> UN Bag",
+                    "children": [
+                        {
+                            "type": "test",
+                            "name": "Create UR Correspondence",
+                            "method": "POST",
+                            "endpoint": "/API/correspondence",
+                            "expectedStatus": 200,
+                            "haveFields": [
+                                "resultCode",
+                                "barcode",
+                                "correspondence_code"
+                            ],
+                            "action": "CREATE_CORR",
+                            "body": {
+                                "sender_country_code": "SG",
+                                "destination_country_code": "RU",
+                                "registration_type_code": "KEPBKREGT25527049405857794",
+                                "attachments_currency_code": "RUB",
+                                "mail_format": "X",
+                                "attachments": [
+                                    {
+                                        "country_of_origin": "CN"
+                                    }
+                                ],
+                                "attachments_type": 1,
+                                "aliases": [],
+                                "services": {
+                                    "KEPBKSVC25994159311552537": "KEPBKSVCI25994159311552558"
+                                }
+                            }
+                        },
+                        {
+                            "type": "test",
+                            "name": "Create UN Dispatch",
+                            "method": "POST",
+                            "endpoint": "/API/dispatch",
+                            "expectedStatus": 201,
+                            "haveFields": [
+                                "resultCode",
+                                "dispatch_code"
+                            ],
+                            "body": {
+                                "country_code": "RU",
+                                "category_code": "A",
+                                "subclass_code": "UN",
+                                "impc_to_code": "RUMOWV",
+                                "logistic_code": "KEPBKLGT000951",
+                                "sent_date": "2026-02-25"
+                            },
+                            "action": "CREATE_DISPATCH"
+                        },
+                        {
+                            "type": "test",
+                            "name": "Bag UN Create",
+                            "method": "POST",
+                            "endpoint": "/API/bag",
+                            "expectedStatus": 422,
+                            "haveFields": [],
+                            "action": "CREATE_BAG",
+                            "body": {
+                                "dispatch_code": "",
+                                "stamp_number": "bag123",
+                                "is_final": 1,
+                                "weight": 0,
+                                "weight_net": 0,
+                                "unregistered_items_count": 0,
+                                "mail_format": "X",
+                                "correspondence": []
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "suite",
+            "name": "UN Correspondence ",
+            "children": [
+                {
+                    "type": "suite",
+                    "name": "UN Correspondence -> UX Bag",
+                    "children": [
+                        {
+                            "type": "test",
+                            "name": "Create UN Correspondence",
+                            "method": "POST",
+                            "endpoint": "/API/correspondence",
+                            "expectedStatus": 200,
+                            "haveFields": [
+                                "resultCode",
+                                "barcode",
+                                "correspondence_code"
+                            ],
+                            "action": "CREATE_CORR",
+                            "body": {
+                                "sender_country_code": "SG",
+                                "destination_country_code": "RU",
+                                "registration_type_code": "KEPBKREGT25527049405857794",
+                                "attachments_currency_code": "RUB",
+                                "mail_format": "X",
+                                "attachments": [
+                                    {
+                                        "country_of_origin": "CN"
+                                    }
+                                ],
+                                "attachments_type": 1,
+                                "aliases": [],
+                                "services": {}
+                            }
+                        },
+                        {
+                            "type": "test",
+                            "name": "Create UX Dispatch",
+                            "method": "POST",
+                            "endpoint": "/API/dispatch",
+                            "expectedStatus": 201,
+                            "haveFields": [
+                                "resultCode",
+                                "dispatch_code"
+                            ],
+                            "body": {
+                                "country_code": "RU",
+                                "category_code": "A",
+                                "subclass_code": "UX",
+                                "impc_to_code": "RUMOWV",
+                                "logistic_code": "KEPBKLGT000951",
+                                "sent_date": "2026-02-25"
+                            },
+                            "action": "CREATE_DISPATCH"
+                        },
+                        {
+                            "type": "test",
+                            "name": "Bag UX Create",
+                            "method": "POST",
+                            "endpoint": "/API/bag",
+                            "expectedStatus": 422,
+                            "haveFields": [],
+                            "action": "CREATE_BAG",
+                            "body": {
+                                "dispatch_code": "",
+                                "stamp_number": "bag123",
+                                "is_final": 1,
+                                "weight": 0,
+                                "weight_net": 0,
+                                "unregistered_items_count": 0,
+                                "mail_format": "X",
+                                "correspondence": []
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "suite",
+                    "name": "UN Correspondence -> UR Bag",
+                    "children": [
+                        {
+                            "type": "test",
+                            "name": "Create UN Correspondence",
+                            "method": "POST",
+                            "endpoint": "/API/correspondence",
+                            "expectedStatus": 200,
+                            "haveFields": [
+                                "resultCode",
+                                "barcode",
+                                "correspondence_code"
+                            ],
+                            "action": "CREATE_CORR",
+                            "body": {
+                                "sender_country_code": "SG",
+                                "destination_country_code": "RU",
+                                "registration_type_code": "KEPBKREGT25527049405857794",
+                                "attachments_currency_code": "RUB",
+                                "mail_format": "X",
+                                "attachments": [
+                                    {
+                                        "country_of_origin": "CN"
+                                    }
+                                ],
+                                "attachments_type": 1,
+                                "aliases": [],
+                                "services": {}
+                            }
+                        },
+                        {
+                            "type": "test",
+                            "name": "Create UR Dispatch",
+                            "method": "POST",
+                            "endpoint": "/API/dispatch",
+                            "expectedStatus": 201,
+                            "haveFields": [
+                                "resultCode",
+                                "dispatch_code"
+                            ],
+                            "body": {
+                                "country_code": "RU",
+                                "category_code": "A",
+                                "subclass_code": "UR",
+                                "impc_to_code": "RUMOWV",
+                                "logistic_code": "KEPBKLGT000951",
+                                "sent_date": "2026-02-25"
+                            },
+                            "action": "CREATE_DISPATCH"
+                        },
+                        {
+                            "type": "test",
+                            "name": "Bag UR Create",
+                            "method": "POST",
+                            "endpoint": "/API/bag",
+                            "expectedStatus": 422,
+                            "haveFields": [],
+                            "action": "CREATE_BAG",
+                            "body": {
+                                "dispatch_code": "",
+                                "stamp_number": "bag123",
+                                "is_final": 1,
+                                "weight": 0,
+                                "weight_net": 0,
+                                "unregistered_items_count": 0,
+                                "mail_format": "X",
+                                "correspondence": []
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "suite",
+                    "name": "UN Correspondence -> UN Bag",
+                    "children": [
+                        {
+                            "type": "test",
+                            "name": "Create UN Correspondence",
+                            "method": "POST",
+                            "endpoint": "/API/correspondence",
+                            "expectedStatus": 200,
+                            "haveFields": [
+                                "resultCode",
+                                "barcode",
+                                "correspondence_code"
+                            ],
+                            "action": "CREATE_CORR",
+                            "body": {
+                                "sender_country_code": "SG",
+                                "destination_country_code": "RU",
+                                "registration_type_code": "KEPBKREGT25527049405857794",
+                                "attachments_currency_code": "RUB",
+                                "mail_format": "X",
+                                "attachments": [
+                                    {
+                                        "country_of_origin": "CN"
+                                    }
+                                ],
+                                "attachments_type": 1,
+                                "aliases": [],
+                                "services": {}
+                            }
+                        },
+                        {
+                            "type": "test",
+                            "name": "Create UN Dispatch",
+                            "method": "POST",
+                            "endpoint": "/API/dispatch",
+                            "expectedStatus": 201,
+                            "haveFields": [
+                                "resultCode",
+                                "dispatch_code"
+                            ],
+                            "body": {
+                                "country_code": "RU",
+                                "category_code": "A",
+                                "subclass_code": "UN",
+                                "impc_to_code": "RUMOWV",
+                                "logistic_code": "KEPBKLGT000951",
+                                "sent_date": "2026-02-25"
+                            },
+                            "action": "CREATE_DISPATCH"
+                        },
+                        {
+                            "type": "test",
+                            "name": "Bag UN Create",
+                            "method": "POST",
+                            "endpoint": "/API/bag",
+                            "expectedStatus": 201,
+                            "haveFields": [],
+                            "action": "CREATE_BAG",
+                            "body": {
+                                "dispatch_code": "",
+                                "stamp_number": "bag123",
+                                "is_final": 1,
+                                "weight": 0,
+                                "weight_net": 0,
+                                "unregistered_items_count": 0,
+                                "mail_format": "X",
+                                "correspondence": []
+                            }
+                        }
+                    ]
+                }
+            ]
         }
     ]
 }

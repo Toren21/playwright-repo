@@ -20,9 +20,11 @@ export function getRandomElement<T>(array: T[]): T {
 }
 
 export async function login(request: APIRequestContext, authData: any, endpoint: any): Promise<string> {
+
     const response = await request.post(endpoint, {
         data: {
-            username: authData.username,
+          
+            [authData.loginKey] : authData.loginValue,
             password: authData.password
         }
     });

@@ -2,11 +2,15 @@ import { test } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { assertStatus, assertHasFields, assertFieldValues } from './Asserts';
 import { login } from '../service';
-import testData from './tests.json';
+import testData from './tests2.json';
 
 const tempStorage = {
     batch_uuid: "",
-    item_uuids: [] as string[]
+    item_uuids: [] as string[],
+    barcodes: [] as string[],
+    dispatch_codes: [] as string[],
+    bag_codes: [] as string[],
+    correspondence_codes: [] as string[]
 };
 
 const generateRandomAttachment = () => ({
@@ -17,6 +21,80 @@ const generateRandomAttachment = () => ({
     hs_code: faker.helpers.arrayElement(["84713000", "85171300", "95030010"]),
     country_of_origin: "US"
 });
+
+export const fillCorrespondence = (input: any = {}) => {
+  
+  const isEmpty = (val: any) => 
+    val === undefined || 
+    val === null || 
+    (typeof val === 'string' && val.trim() === '') ||
+    (Array.isArray(val) && val.length === 0) ||
+    (typeof val === 'object' && Object.keys(val).length === 0);
+
+  const getVal = (val: any, fallback: any) => (isEmpty(val) ? fallback : val);
+
+
+  const processedAttachments = (input.attachments || [{}]).map((att: any) => ({
+    description: getVal(att.description, faker.commerce.productName()),
+    quantity: getVal(att.quantity, faker.number.int({ min: 1, max: 5 })),
+    weight: getVal(att.weight, faker.number.int({ min: 100, max: 2000 })),
+    price: getVal(att.price, parseFloat(faker.commerce.price({ min: 10, max: 500 }))),
+    tn_ved_group_code: getVal(att.tn_ved_group_code, faker.string.numeric(6)),
+    country_of_origin: getVal(att.country_of_origin, "US")
+  }));
+
+  return {
+   
+    sender_country_code: getVal(input.sender_country_code, "US"),
+    destination_country_code: getVal(input.destination_country_code, "US"),
+    registration_type_code: getVal(input.registration_type_code, "KEPBKREGT25527049405857792"),
+    
+ 
+    sender_fname: getVal(input.sender_fname, faker.person.firstName()),
+    sender_lname: getVal(input.sender_lname, faker.person.lastName()),
+    sender_city: getVal(input.sender_city, faker.location.city()),
+    sender_zip: getVal(input.sender_zip, faker.location.zipCode()),
+    sender_address: getVal(input.sender_address, faker.location.streetAddress()),
+    sender_province: getVal(input.sender_province, faker.location.state()),
+
+   
+    destination_fname: getVal(input.destination_fname, faker.person.firstName()),
+    destination_lname: getVal(input.destination_lname, faker.person.lastName()),
+    destination_city: getVal(input.destination_city, faker.location.city()),
+    destination_zip: getVal(input.destination_zip, faker.location.zipCode()),
+    destination_address: getVal(input.destination_address, faker.location.streetAddress()),
+    destination_province: getVal(input.destination_province, faker.location.state()),
+
+    weight: getVal(input.weight, 0), 
+    length: getVal(input.length, 1),
+    width: getVal(input.width, 1),
+    height: getVal(input.height, 1),
+    
+ 
+    attachments_currency_code: getVal(input.attachments_currency_code, "USD"),
+    ioss: getVal(input.ioss, "IM" + faker.string.numeric(10)),
+    mail_format: getVal(input.mail_format, "P"),
+    attachments_type: getVal(input.attachments_type, 1),
+    
+
+    attachments: processedAttachments,
+
+    correspondence_phones: (isEmpty(input.correspondence_phones) || isEmpty(input.correspondence_phones[0])) 
+        ? [{ phone: faker.phone.number() }] 
+        : input.correspondence_phones,
+
+    correspondence_email: {
+      email: getVal(input.correspondence_email?.email, faker.internet.email())
+    },
+
+    aliases: isEmpty(input.aliases) ? ['test-'+ [faker.string.alphanumeric(8).toUpperCase()]] : input.aliases,
+
+   
+    // services: getVal(input.services, {
+    //   "KEPBKSVC25994159311552516": "KEPBKSVCI25994159311552532"
+    // })
+  };
+};
 
 const Actions: Record<string, {
     before?: (body: any, params: any) => void;
@@ -70,10 +148,35 @@ const Actions: Record<string, {
             params.item_uuid = tempStorage.item_uuids[0];
             tempStorage.item_uuids.shift();
         }
-    }
-
-
-
+    },
+    'CREATE_CORR': {
+        before: (body, params) => {
+        
+            Object.assign(body, fillCorrespondence(body));
+            
+        },
+        after: (res) => {
+            tempStorage.barcodes.push(res.barcode);
+            console.log(tempStorage);
+            tempStorage.correspondence_codes.push(res.correspondence_code);
+        }
+    },
+    'CREATE_DISPATCH': {
+        before: (body, params) => {
+           
+        },
+        after: (res) => {
+            tempStorage.dispatch_codes.push(res.dispatch_code);
+        }
+    },
+    'CREATE_BAG': {
+        before: (body, params) => {
+            body.dispatch_code = tempStorage.dispatch_codes.shift();
+            body.correspondence.push(...tempStorage.correspondence_codes);
+            
+            tempStorage.correspondence_codes = [];
+            }
+        }
 };
 
 const getRequestData = (node: any) => {
@@ -117,8 +220,15 @@ const generateTests = (nodes: any[]) => {
                 if (action?.before) action.before(body, params);
 
                 const response = await (request as any)[(node.method || 'POST').toLowerCase()](
-                    `http://broker.staging.kep.kg${node.endpoint}`,
-                    { data: body, params, headers: { 'Authorization': `Bearer ${process.env.AUTH_TOKEN}` } }
+                    `${testData.authData.baseUrl}${node.endpoint}`,
+                    {
+                        data: body,
+                        params,
+                        headers: {
+                            'Authorization': `Bearer ${process.env.AUTH_TOKEN}`,
+                            'Accept': 'application/json' 
+                        }
+                    }
                 );
 
                 await assertStatus(response, node.expectedStatus);

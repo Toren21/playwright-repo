@@ -35,6 +35,7 @@
 
         .grid-3 { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 10px; margin-bottom: 10px; }
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+        .grid-auth { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 10px; margin-bottom: 10px; }
 
         input, select, textarea { 
             background: #3c3c3c; border: 1px solid #444; 
@@ -58,7 +59,7 @@
 <body>
 
 <div class="toolbar">
-    <button class="btn-connect" onclick="openFileHandle()">📂 Открыть</button>
+    <button class="btn-connect" onclick="openFileHandle()">📂 Открыть JSON</button>
     <button class="btn-save" id="saveBtn" onclick="saveToDisk()" disabled>💾 Сохранить (Ctrl+S)</button>
     <button class="btn-secondary" onclick="toggleAll(true)">📁 Свернуть всё</button>
     <button class="btn-secondary" onclick="toggleAll(false)">📂 Развернуть всё</button>
@@ -73,17 +74,34 @@
 </div>
 
 <script>
-    let jsonData = { authData: {}, testTree: [] };
+    let jsonData = { 
+        authData: { 
+            baseUrl: '', 
+            loginKey: 'username', 
+            loginValue: '', 
+            password: '', 
+            endpoint: '' 
+        }, 
+        testTree: [] 
+    };
     let fileHandle = null;
 
-    // --- Системные функции ---
     async function openFileHandle() {
         try {
             [fileHandle] = await window.showOpenFilePicker({
                 types: [{ description: 'JSON', accept: {'application/json': ['.json']} }]
             });
             const file = await fileHandle.getFile();
-            jsonData = JSON.parse(await file.text());
+            const content = JSON.parse(await file.text());
+            
+            // Миграция старых данных под новую структуру, если нужно
+            if (content.authData && content.authData.username) {
+                content.authData.loginKey = 'username';
+                content.authData.loginValue = content.authData.username;
+                delete content.authData.username;
+            }
+            
+            jsonData = content;
             document.getElementById('saveBtn').disabled = false;
             showStatus(`Активен: ${file.name}`, 'success');
             renderApp();
@@ -91,7 +109,6 @@
     }
 
     function cleanData(data) {
-        // Удаляем технические поля перед сохранением
         const clean = JSON.parse(JSON.stringify(data));
         const walk = (items) => {
             items.forEach(item => {
@@ -99,7 +116,7 @@
                 if (item.children) walk(item.children);
             });
         };
-        walk(clean.testTree);
+        if(clean.testTree) walk(clean.testTree);
         return clean;
     }
 
@@ -132,7 +149,6 @@
         el.style.color = type === 'success' ? '#2ecc71' : '#f1c40f';
     }
 
-    // --- Рендеринг ---
     function renderApp() {
         const root = document.getElementById('editor');
         root.innerHTML = '';
@@ -155,15 +171,26 @@
         const div = document.createElement('div');
         div.className = 'node';
         div.style.borderLeftColor = '#888';
-        div.innerHTML = `<div style="margin-bottom:10px"><b>🔑 AUTH SETTINGS</b></div>`;
+        div.innerHTML = `<div style="margin-bottom:10px"><b>🔑 ГЛОБАЛЬНЫЕ НАСТРОЙКИ (AUTH & BASE URL)</b></div>`;
+        
         const grid = document.createElement('div');
-        grid.className = 'grid-3';
-        ['username', 'password', 'endpoint'].forEach(key => {
+        grid.className = 'grid-auth';
+
+        const fields = [
+            { label: 'Base URL', key: 'baseUrl', placeholder: 'https://api.example.com' },
+            { label: 'Login Key', key: 'loginKey', placeholder: 'username / login / email' },
+            { label: 'Login Value', key: 'loginValue', placeholder: 'your-login' },
+            { label: 'Password', key: 'password', placeholder: 'your-password' },
+            { label: 'Auth Endpoint', key: 'endpoint', placeholder: '/API/user/login' }
+        ];
+
+        fields.forEach(f => {
             const wrap = document.createElement('div');
-            wrap.innerHTML = `<label>${key}</label><input value="${jsonData.authData[key] || ''}" placeholder="Enter ${key}...">`;
-            wrap.querySelector('input').oninput = (e) => jsonData.authData[key] = e.target.value;
+            wrap.innerHTML = `<label>${f.label}</label><input value="${jsonData.authData[f.key] || ''}" placeholder="${f.placeholder}">`;
+            wrap.querySelector('input').oninput = (e) => jsonData.authData[f.key] = e.target.value;
             grid.appendChild(wrap);
         });
+
         div.appendChild(grid);
         return div;
     }
@@ -199,23 +226,17 @@
 
         el.querySelector('.name-inp').oninput = (e) => node.name = e.target.value;
         el.querySelector('.btn-del').onclick = () => { if(confirm('Удалить папку?')){ parentList.splice(idx,1); renderApp(); }};
-        
-        el.querySelector('.expander').onclick = () => {
-            node._collapsed = !node._collapsed;
-            renderApp();
-        };
+        el.querySelector('.expander').onclick = () => { node._collapsed = !node._collapsed; renderApp(); };
         
         el.querySelector('.add-t').onclick = () => { 
             if(!node.children) node.children=[]; 
             node.children.push({type:'test', name:'', method:'GET', endpoint:'', expectedStatus: 200}); 
-            node._collapsed = false; // Разворачиваем при добавлении
-            renderApp(); 
+            node._collapsed = false; renderApp(); 
         };
         el.querySelector('.add-s').onclick = () => { 
             if(!node.children) node.children=[]; 
             node.children.push({type:'suite', name:'', children:[], _collapsed: false}); 
-            node._collapsed = false; 
-            renderApp(); 
+            node._collapsed = false; renderApp(); 
         };
 
         renderList(node.children, el.querySelector('.children-box'));
@@ -225,7 +246,7 @@
         el.innerHTML = `
             <div style="margin-bottom:10px">
                 <b style="color:var(--accent)">TEST</b>
-                <input style="width:70%; margin-left:10px" value="${node.name || ''}" placeholder="Название теста (например, Login Check)" class="name-inp">
+                <input style="width:70%; margin-left:10px" value="${node.name || ''}" placeholder="Название теста" class="name-inp">
                 <button class="btn-del">X</button>
             </div>
             <div class="grid-3">
@@ -234,16 +255,14 @@
                 <div><label>Action ID</label><input value="${node.action || ''}" placeholder="unique_action_id" class="act-inp"></div>
             </div>
             <div class="grid-2">
-                <div><label>Request Body (JSON)</label><textarea class="body-area" placeholder='{ "key": "value" }'>${node.body ? JSON.stringify(node.body, null, 2) : ''}</textarea></div>
-                <div><label>Params / Query (JSON)</label><textarea class="params-area" placeholder='{ "page": 1 }'>${node.params ? JSON.stringify(node.params, null, 2) : ''}</textarea></div>
+                <div><label>Request Body (JSON)</label><textarea class="body-area">${node.body ? JSON.stringify(node.body, null, 2) : ''}</textarea></div>
+                <div><label>Params / Query (JSON)</label><textarea class="params-area">${node.params ? JSON.stringify(node.params, null, 2) : ''}</textarea></div>
             </div>
             <div class="grid-2">
-                <div><label>Expected Values (JSON)</label><textarea class="exp-area" placeholder='{ "success": true }'>${node.expectedValues ? JSON.stringify(node.expectedValues, null, 2) : ''}</textarea></div>
+                <div><label>Expected Values (JSON)</label><textarea class="exp-area">${node.expectedValues ? JSON.stringify(node.expectedValues, null, 2) : ''}</textarea></div>
                 <div>
                     <label>Have Fields (Enter to add)</label>
-                    <div class="tags-container">
-                        <input class="tag-input" placeholder="id, status, items...">
-                    </div>
+                    <div class="tags-container"><input class="tag-input" placeholder="id, status..."></div>
                 </div>
             </div>
             <div style="width: 200px">
@@ -252,6 +271,7 @@
             </div>
         `;
 
+        // Бинд полей
         el.querySelector('.name-inp').oninput = e => node.name = e.target.value;
         el.querySelector('.end-inp').oninput = e => node.endpoint = e.target.value;
         el.querySelector('.act-inp').oninput = e => node.action = e.target.value;
