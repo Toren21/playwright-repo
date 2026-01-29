@@ -12,6 +12,7 @@
             --danger: #e74c3c;
             --success: #2ecc71;
             --warning: #f1c40f;
+            --copy: #9b59b6;
         }
         body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; padding-top: 70px; }
         
@@ -27,9 +28,26 @@
         .btn-save { background: var(--accent); color: white; }
         .btn-secondary { background: #444; color: white; }
         .btn-add { background: #444; color: white; font-size: 11px; margin-right: 5px; border: 1px solid #555; }
-        .btn-del { background: var(--danger); color: white; padding: 4px 8px; float: right; }
+        .btn-del { background: var(--danger); color: white; padding: 4px 8px; float: right; margin-left: 5px; }
+        .btn-copy { background: var(--copy); color: white; padding: 4px 8px; float: right; margin-left: 5px; }
+        .btn-paste { background: var(--success); color: white; font-size: 11px; margin-right: 5px; }
 
-        .node { margin-left: 20px; padding: 15px; border-left: 4px solid #444; background: var(--panel); margin-bottom: 15px; border-radius: 4px; }
+        .node { 
+            margin-left: 20px; 
+            padding: 15px; 
+            border-left: 4px solid #444; 
+            background: var(--panel); 
+            margin-bottom: 15px; 
+            border-radius: 4px;
+            position: relative;
+        }
+        
+        /* Стили для Drag & Drop */
+        .node.dragging { opacity: 0.4; }
+        .drop-before { border-top: 2px solid white !important; }
+        .drop-after { border-bottom: 2px solid white !important; }
+        .drop-inside { background: #3e3e42 !important; border-left-color: white !important; }
+
         .type-suite { border-left-color: var(--warning); }
         .type-test { border-left-color: var(--accent); }
 
@@ -45,7 +63,8 @@
         textarea { min-height: 80px; resize: vertical; }
         label { display: block; font-size: 11px; color: #888; margin-bottom: 3px; text-transform: uppercase; }
         
-        .expander { cursor: pointer; margin-right: 10px; font-weight: bold; color: var(--warning); display: inline-block; width: 15px; }
+        .expander { cursor: pointer; margin-right: 10px; font-weight: bold; color: var(--warning); display: inline-block; width: 15px; text-align: center; }
+        .test-expander { color: var(--accent); }
         .collapsed .content-body { display: none; }
         .json-error { border-color: var(--danger) !important; background: #3a1d1d; }
         hr { border: 0; border-top: 1px solid #333; margin: 20px 0; }
@@ -54,6 +73,9 @@
         .tag { background: var(--accent); color: white; padding: 2px 8px; border-radius: 12px; font-size: 12px; display: flex; align-items: center; gap: 5px; }
         .tag span { cursor: pointer; font-weight: bold; opacity: 0.7; }
         .tag-input { border: none !important; background: transparent !important; width: auto !important; flex: 1; min-width: 60px; padding: 2px !important; }
+        
+        .header { display: flex; align-items: center; width: 100%; margin-bottom: 5px; cursor: move; }
+        .header-title { flex-grow: 1; display: flex; align-items: center; }
     </style>
 </head>
 <body>
@@ -75,16 +97,15 @@
 
 <script>
     let jsonData = { 
-        authData: { 
-            baseUrl: '', 
-            loginKey: 'username', 
-            loginValue: '', 
-            password: '', 
-            endpoint: '' 
-        }, 
+        authData: { baseUrl: '', loginKey: 'username', loginValue: '', password: '', endpoint: '' }, 
         testTree: [] 
     };
     let fileHandle = null;
+    let clipboard = null;
+    
+    // Переменные для Drag-and-Drop
+    let draggedItem = null;
+    let draggedList = null;
 
     async function openFileHandle() {
         try {
@@ -92,16 +113,7 @@
                 types: [{ description: 'JSON', accept: {'application/json': ['.json']} }]
             });
             const file = await fileHandle.getFile();
-            const content = JSON.parse(await file.text());
-            
-            // Миграция старых данных под новую структуру, если нужно
-            if (content.authData && content.authData.username) {
-                content.authData.loginKey = 'username';
-                content.authData.loginValue = content.authData.username;
-                delete content.authData.username;
-            }
-            
-            jsonData = content;
+            jsonData = JSON.parse(await file.text());
             document.getElementById('saveBtn').disabled = false;
             showStatus(`Активен: ${file.name}`, 'success');
             renderApp();
@@ -133,10 +145,8 @@
     function toggleAll(collapse) {
         const walk = (items) => {
             items.forEach(item => {
-                if (item.type === 'suite') {
-                    item._collapsed = collapse;
-                    if (item.children) walk(item.children);
-                }
+                item._collapsed = collapse;
+                if (item.children) walk(item.children);
             });
         };
         walk(jsonData.testTree);
@@ -149,17 +159,36 @@
         el.style.color = type === 'success' ? '#2ecc71' : '#f1c40f';
     }
 
+    function copyItem(item) {
+        clipboard = JSON.parse(JSON.stringify(item));
+        showStatus("Скопировано в буфер", "success");
+        renderApp();
+    }
+
     function renderApp() {
         const root = document.getElementById('editor');
         root.innerHTML = '';
 
+        const toolRow = document.createElement('div');
+        toolRow.style.marginBottom = '10px';
+        
         const addSuiteBtn = document.createElement('button');
         addSuiteBtn.className = 'btn-add';
         addSuiteBtn.innerText = '+ Root Suite';
         addSuiteBtn.onclick = () => { jsonData.testTree.push({type:'suite', name:'New Suite', children:[], _collapsed: false}); renderApp(); };
-        root.appendChild(addSuiteBtn);
-        root.appendChild(document.createElement('hr'));
+        
+        toolRow.appendChild(addSuiteBtn);
 
+        if (clipboard) {
+            const pasteBtn = document.createElement('button');
+            pasteBtn.className = 'btn-paste';
+            pasteBtn.innerText = '📥 Вставить в корень';
+            pasteBtn.onclick = () => { jsonData.testTree.push(JSON.parse(JSON.stringify(clipboard))); renderApp(); };
+            toolRow.appendChild(pasteBtn);
+        }
+
+        root.appendChild(toolRow);
+        root.appendChild(document.createElement('hr'));
         root.appendChild(renderAuthSection());
 
         const treeDiv = document.createElement('div');
@@ -172,25 +201,21 @@
         div.className = 'node';
         div.style.borderLeftColor = '#888';
         div.innerHTML = `<div style="margin-bottom:10px"><b>🔑 ГЛОБАЛЬНЫЕ НАСТРОЙКИ (AUTH & BASE URL)</b></div>`;
-        
         const grid = document.createElement('div');
         grid.className = 'grid-auth';
-
         const fields = [
-            { label: 'Base URL', key: 'baseUrl', placeholder: 'https://api.example.com' },
-            { label: 'Login Key', key: 'loginKey', placeholder: 'username / login / email' },
-            { label: 'Login Value', key: 'loginValue', placeholder: 'your-login' },
-            { label: 'Password', key: 'password', placeholder: 'your-password' },
-            { label: 'Auth Endpoint', key: 'endpoint', placeholder: '/API/user/login' }
+            { label: 'Base URL', key: 'baseUrl' },
+            { label: 'Login Key', key: 'loginKey' },
+            { label: 'Login Value', key: 'loginValue' },
+            { label: 'Password', key: 'password' },
+            { label: 'Auth Endpoint', key: 'endpoint' }
         ];
-
         fields.forEach(f => {
             const wrap = document.createElement('div');
-            wrap.innerHTML = `<label>${f.label}</label><input value="${jsonData.authData[f.key] || ''}" placeholder="${f.placeholder}">`;
+            wrap.innerHTML = `<label>${f.label}</label><input value="${jsonData.authData[f.key] || ''}">`;
             wrap.querySelector('input').oninput = (e) => jsonData.authData[f.key] = e.target.value;
             grid.appendChild(wrap);
         });
-
         div.appendChild(grid);
         return div;
     }
@@ -200,42 +225,117 @@
         list.forEach((item, idx) => {
             const el = document.createElement('div');
             el.className = `node type-${item.type || 'test'}`;
+            el.setAttribute('draggable', 'true'); // Делаем блок перетаскиваемым
             if (item._collapsed) el.classList.add('collapsed');
             
+            // --- Drag and Drop Events ---
+            el.ondragstart = (e) => {
+                e.stopPropagation();
+                draggedItem = item;
+                draggedList = list;
+                el.classList.add('dragging');
+                e.dataTransfer.effectAllowed = "move";
+            };
+
+            el.ondragend = () => {
+                el.classList.remove('dragging');
+                clearDropClasses();
+            };
+
+            el.ondragover = (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                clearDropClasses();
+                
+                const rect = el.getBoundingClientRect();
+                const relY = e.clientY - rect.top;
+                
+                // Если над папкой — подсвечиваем центр для вставки внутрь
+                if (item.type === 'suite' && relY > rect.height * 0.25 && relY < rect.height * 0.75) {
+                    el.classList.add('drop-inside');
+                } else if (relY < rect.height / 2) {
+                    el.classList.add('drop-before');
+                } else {
+                    el.classList.add('drop-after');
+                }
+            };
+
+            el.ondrop = (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (draggedItem === item) return;
+
+                const rect = el.getBoundingClientRect();
+                const relY = e.clientY - rect.top;
+
+                // Удаляем из старого списка
+                draggedList.splice(draggedList.indexOf(draggedItem), 1);
+
+                if (item.type === 'suite' && relY > rect.height * 0.25 && relY < rect.height * 0.75) {
+                    if(!item.children) item.children = [];
+                    item.children.push(draggedItem);
+                    item._collapsed = false;
+                } else if (relY < rect.height / 2) {
+                    list.splice(idx, 0, draggedItem);
+                } else {
+                    list.splice(idx + 1, 0, draggedItem);
+                }
+                renderApp();
+            };
+
             if (item.type === 'suite') setupSuite(el, item, list, idx);
             else setupTest(el, item, list, idx);
             container.appendChild(el);
         });
     }
 
+    function clearDropClasses() {
+        document.querySelectorAll('.node').forEach(n => {
+            n.classList.remove('drop-before', 'drop-after', 'drop-inside');
+        });
+    }
+
     function setupSuite(el, node, parentList, idx) {
         el.innerHTML = `
             <div class="header">
-                <span class="expander">${node._collapsed ? '▶' : '▼'}</span>
-                <input style="width:60%; font-weight:bold" value="${node.name || ''}" placeholder="Suite Name" class="name-inp">
+                <div class="header-title">
+                    <span class="expander">${node._collapsed ? '▶' : '▼'}</span>
+                    <input style="width:60%; font-weight:bold" value="${node.name || ''}" placeholder="Suite Name" class="name-inp">
+                </div>
                 <button class="btn-del">Удалить</button>
+                <button class="btn-copy">📋</button>
             </div>
             <div class="content-body">
                 <div class="children-box" style="margin-top:10px"></div>
                 <div style="margin-top:10px">
                     <button class="btn-add add-t">+ Тест</button>
                     <button class="btn-add add-s">+ Папка</button>
+                    ${clipboard ? `<button class="btn-paste">📥 Вставить сюда</button>` : ''}
                 </div>
             </div>
         `;
 
         el.querySelector('.name-inp').oninput = (e) => node.name = e.target.value;
         el.querySelector('.btn-del').onclick = () => { if(confirm('Удалить папку?')){ parentList.splice(idx,1); renderApp(); }};
+        el.querySelector('.btn-copy').onclick = () => copyItem(node);
         el.querySelector('.expander').onclick = () => { node._collapsed = !node._collapsed; renderApp(); };
         
+        if (clipboard) {
+            el.querySelector('.btn-paste').onclick = () => {
+                if(!node.children) node.children = [];
+                node.children.push(JSON.parse(JSON.stringify(clipboard)));
+                renderApp();
+            };
+        }
+
         el.querySelector('.add-t').onclick = () => { 
             if(!node.children) node.children=[]; 
-            node.children.push({type:'test', name:'', method:'GET', endpoint:'', expectedStatus: 200}); 
+            node.children.push({type:'test', name:'New Test', method:'GET', endpoint:'', expectedStatus: 200, _collapsed: false}); 
             node._collapsed = false; renderApp(); 
         };
         el.querySelector('.add-s').onclick = () => { 
             if(!node.children) node.children=[]; 
-            node.children.push({type:'suite', name:'', children:[], _collapsed: false}); 
+            node.children.push({type:'suite', name:'New Folder', children:[], _collapsed: false}); 
             node._collapsed = false; renderApp(); 
         };
 
@@ -244,35 +344,44 @@
 
     function setupTest(el, node, parentList, idx) {
         el.innerHTML = `
-            <div style="margin-bottom:10px">
-                <b style="color:var(--accent)">TEST</b>
-                <input style="width:70%; margin-left:10px" value="${node.name || ''}" placeholder="Название теста" class="name-inp">
-                <button class="btn-del">X</button>
-            </div>
-            <div class="grid-3">
-                <div><label>Method</label><select class="meth-sel"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select></div>
-                <div><label>Endpoint</label><input value="${node.endpoint || ''}" placeholder="/api/v1/resource" class="end-inp"></div>
-                <div><label>Action ID</label><input value="${node.action || ''}" placeholder="unique_action_id" class="act-inp"></div>
-            </div>
-            <div class="grid-2">
-                <div><label>Request Body (JSON)</label><textarea class="body-area">${node.body ? JSON.stringify(node.body, null, 2) : ''}</textarea></div>
-                <div><label>Params / Query (JSON)</label><textarea class="params-area">${node.params ? JSON.stringify(node.params, null, 2) : ''}</textarea></div>
-            </div>
-            <div class="grid-2">
-                <div><label>Expected Values (JSON)</label><textarea class="exp-area">${node.expectedValues ? JSON.stringify(node.expectedValues, null, 2) : ''}</textarea></div>
-                <div>
-                    <label>Have Fields (Enter to add)</label>
-                    <div class="tags-container"><input class="tag-input" placeholder="id, status..."></div>
+            <div class="header">
+                <div class="header-title">
+                    <span class="expander test-expander">${node._collapsed ? '▶' : '▼'}</span>
+                    <b style="color:var(--accent); margin-right: 10px;">TEST</b>
+                    <input style="width:70%" value="${node.name || ''}" placeholder="Название теста" class="name-inp">
                 </div>
+                <button class="btn-del">X</button>
+                <button class="btn-copy">📋</button>
             </div>
-            <div style="width: 200px">
-                <label>Expected Status</label>
-                <input type="number" value="${node.expectedStatus || 200}" class="stat-inp">
+            <div class="content-body">
+                <div class="grid-3" style="margin-top:15px">
+                    <div><label>Method</label><select class="meth-sel"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select></div>
+                    <div><label>Endpoint</label><input value="${node.endpoint || ''}" placeholder="/api/v1/resource" class="end-inp"></div>
+                    <div><label>Action ID</label><input value="${node.action || ''}" placeholder="unique_action_id" class="act-inp"></div>
+                </div>
+                <div class="grid-2">
+                    <div><label>Request Body (JSON)</label><textarea class="body-area">${node.body ? JSON.stringify(node.body, null, 2) : ''}</textarea></div>
+                    <div><label>Params / Query (JSON)</label><textarea class="params-area">${node.params ? JSON.stringify(node.params, null, 2) : ''}</textarea></div>
+                </div>
+                <div class="grid-2">
+                    <div><label>Expected Values (JSON)</label><textarea class="exp-area">${node.expectedValues ? JSON.stringify(node.expectedValues, null, 2) : ''}</textarea></div>
+                    <div>
+                        <label>Have Fields (Enter to add)</label>
+                        <div class="tags-container"><input class="tag-input" placeholder="id, status..."></div>
+                    </div>
+                </div>
+                <div style="width: 200px">
+                    <label>Expected Status</label>
+                    <input type="number" value="${node.expectedStatus || 200}" class="stat-inp">
+                </div>
             </div>
         `;
 
-        // Бинд полей
+        el.querySelector('.expander').onclick = () => { node._collapsed = !node._collapsed; renderApp(); };
         el.querySelector('.name-inp').oninput = e => node.name = e.target.value;
+        el.querySelector('.btn-copy').onclick = () => copyItem(node);
+        el.querySelector('.btn-del').onclick = () => { if(confirm('Удалить тест?')){ parentList.splice(idx,1); renderApp(); }};
+        
         el.querySelector('.end-inp').oninput = e => node.endpoint = e.target.value;
         el.querySelector('.act-inp').oninput = e => node.action = e.target.value;
         el.querySelector('.stat-inp').oninput = e => node.expectedStatus = parseInt(e.target.value);
@@ -294,7 +403,6 @@
         bindJson('.params-area', 'params');
         bindJson('.exp-area', 'expectedValues');
 
-        // Теги
         if (!node.haveFields) node.haveFields = [];
         const tBox = el.querySelector('.tags-container');
         const tInp = el.querySelector('.tag-input');
@@ -309,8 +417,6 @@
         };
         tInp.onkeydown = e => { if(e.key==='Enter' && tInp.value.trim()){ node.haveFields.push(tInp.value.trim()); tInp.value=''; drawTags(); }};
         drawTags();
-
-        el.querySelector('.btn-del').onclick = () => { if(confirm('Удалить тест?')){ parentList.splice(idx,1); renderApp(); }};
     }
 
     document.addEventListener('keydown', e => { if((e.ctrlKey || e.metaKey) && e.key==='s'){ e.preventDefault(); saveToDisk(); }});

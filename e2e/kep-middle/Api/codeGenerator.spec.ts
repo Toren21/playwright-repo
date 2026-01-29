@@ -23,83 +23,84 @@ const generateRandomAttachment = () => ({
 });
 
 export const fillCorrespondence = (input: any = {}) => {
-  
-  const isEmpty = (val: any) => 
-    val === undefined || 
-    val === null || 
-    (typeof val === 'string' && val.trim() === '') ||
-    (Array.isArray(val) && val.length === 0) ||
-    (typeof val === 'object' && Object.keys(val).length === 0);
 
-  const getVal = (val: any, fallback: any) => (isEmpty(val) ? fallback : val);
+    const isEmpty = (val: any) =>
+        val === undefined ||
+        val === null ||
+        (typeof val === 'string' && val.trim() === '') ||
+        (Array.isArray(val) && val.length === 0) ||
+        (typeof val === 'object' && Object.keys(val).length === 0);
+
+    const getVal = (val: any, fallback: any) => (isEmpty(val) ? fallback : val);
 
 
-  const processedAttachments = (input.attachments || [{}]).map((att: any) => ({
-    description: getVal(att.description, faker.commerce.productName()),
-    quantity: getVal(att.quantity, faker.number.int({ min: 1, max: 5 })),
-    weight: getVal(att.weight, faker.number.int({ min: 100, max: 2000 })),
-    price: getVal(att.price, parseFloat(faker.commerce.price({ min: 10, max: 500 }))),
-    tn_ved_group_code: getVal(att.tn_ved_group_code, faker.string.numeric(6)),
-    country_of_origin: getVal(att.country_of_origin, "US")
-  }));
+    const processedAttachments = (input.attachments || [{}]).map((att: any) => ({
+        description: getVal(att.description, faker.commerce.productName()),
+        quantity: getVal(att.quantity, faker.number.int({ min: 1, max: 5 })),
+        weight: getVal(att.weight, faker.number.int({ min: 100, max: 2000 })),
+        price: getVal(att.price, parseFloat(faker.commerce.price({ min: 10, max: 500 }))),
+        tn_ved_group_code: getVal(att.tn_ved_group_code, faker.string.numeric(6)),
+        country_of_origin: getVal(att.country_of_origin, "US")
+    }));
 
-  return {
-   
-    sender_country_code: getVal(input.sender_country_code, "US"),
-    destination_country_code: getVal(input.destination_country_code, "US"),
-    registration_type_code: getVal(input.registration_type_code, "KEPBKREGT25527049405857792"),
-    
- 
-    sender_fname: getVal(input.sender_fname, faker.person.firstName()),
-    sender_lname: getVal(input.sender_lname, faker.person.lastName()),
-    sender_city: getVal(input.sender_city, faker.location.city()),
-    sender_zip: getVal(input.sender_zip, faker.location.zipCode()),
-    sender_address: getVal(input.sender_address, faker.location.streetAddress()),
-    sender_province: getVal(input.sender_province, faker.location.state()),
+    return {
 
-   
-    destination_fname: getVal(input.destination_fname, faker.person.firstName()),
-    destination_lname: getVal(input.destination_lname, faker.person.lastName()),
-    destination_city: getVal(input.destination_city, faker.location.city()),
-    destination_zip: getVal(input.destination_zip, faker.location.zipCode()),
-    destination_address: getVal(input.destination_address, faker.location.streetAddress()),
-    destination_province: getVal(input.destination_province, faker.location.state()),
+        sender_country_code: getVal(input.sender_country_code, "US"),
+        destination_country_code: getVal(input.destination_country_code, "US"),
+        registration_type_code: getVal(input.registration_type_code, "KEPBKREGT25527049405857792"),
 
-    weight: getVal(input.weight, 0), 
-    length: getVal(input.length, 1),
-    width: getVal(input.width, 1),
-    height: getVal(input.height, 1),
-    
- 
-    attachments_currency_code: getVal(input.attachments_currency_code, "USD"),
-    ioss: getVal(input.ioss, "IM" + faker.string.numeric(10)),
-    mail_format: getVal(input.mail_format, "P"),
-    attachments_type: getVal(input.attachments_type, 1),
-    
 
-    attachments: processedAttachments,
+        sender_fname: getVal(input.sender_fname, faker.person.firstName()),
+        sender_lname: getVal(input.sender_lname, faker.person.lastName()),
+        sender_city: getVal(input.sender_city, faker.location.city()),
+        sender_zip: getVal(input.sender_zip, faker.location.zipCode()),
+        sender_address: getVal(input.sender_address, faker.location.streetAddress()),
+        sender_province: getVal(input.sender_province, faker.location.state()),
 
-    correspondence_phones: (isEmpty(input.correspondence_phones) || isEmpty(input.correspondence_phones[0])) 
-        ? [{ phone: faker.phone.number() }] 
-        : input.correspondence_phones,
 
-    correspondence_email: {
-      email: getVal(input.correspondence_email?.email, faker.internet.email())
-    },
+        destination_fname: getVal(input.destination_fname, faker.person.firstName()),
+        destination_lname: getVal(input.destination_lname, faker.person.lastName()),
+        destination_city: getVal(input.destination_city, faker.location.city()),
+        destination_zip: getVal(input.destination_zip, faker.location.zipCode()),
+        destination_address: getVal(input.destination_address, faker.location.streetAddress()),
+        destination_province: getVal(input.destination_province, faker.location.state()),
 
-    aliases: isEmpty(input.aliases) ? ['test-'+ [faker.string.alphanumeric(8).toUpperCase()]] : input.aliases,
+        weight: getVal(input.weight, 0),
+        length: getVal(input.length, 1),
+        width: getVal(input.width, 1),
+        height: getVal(input.height, 1),
 
-   
-    // services: getVal(input.services, {
-    //   "KEPBKSVC25994159311552516": "KEPBKSVCI25994159311552532"
-    // })
-  };
+
+        attachments_currency_code: getVal(input.attachments_currency_code, "USD"),
+        ioss: getVal(input.ioss, "IM" + faker.string.numeric(10)),
+        mail_format: getVal(input.mail_format, "P"),
+        attachments_type: getVal(input.attachments_type, 1),
+
+
+        attachments: processedAttachments,
+
+        correspondence_phones: (isEmpty(input.correspondence_phones) || isEmpty(input.correspondence_phones[0]))
+            ? [{ phone: faker.phone.number() }]
+            : input.correspondence_phones,
+
+        correspondence_email: {
+            email: getVal(input.correspondence_email?.email, faker.internet.email())
+        },
+
+        aliases: isEmpty(input.aliases) ? ['test-' + [faker.string.alphanumeric(8).toUpperCase()]] : input.aliases,
+
+
+        // services: getVal(input.services, {
+        //   "KEPBKSVC25994159311552516": "KEPBKSVCI25994159311552532"
+        // })
+    };
 };
 
 const Actions: Record<string, {
     before?: (body: any, params: any) => void;
     after?: (resBody: any) => void;
 }> = {
+    // ------- API BROKER -----------
     'CREATE_BATCH': {
         before: (body) => {
             if (body.airport_code === "-") body.airport_code = faker.helpers.arrayElement(["JFK", "LAX", "MIA"]);
@@ -149,21 +150,23 @@ const Actions: Record<string, {
             tempStorage.item_uuids.shift();
         }
     },
+    // ------- API SG -----------
     'CREATE_CORR': {
         before: (body, params) => {
-        
+
             Object.assign(body, fillCorrespondence(body));
-            
+
         },
         after: (res) => {
             tempStorage.barcodes.push(res.barcode);
-            console.log(tempStorage);
             tempStorage.correspondence_codes.push(res.correspondence_code);
+            console.log('From CREATE_CORR:');
+            console.log(tempStorage);
         }
     },
     'CREATE_DISPATCH': {
         before: (body, params) => {
-           
+
         },
         after: (res) => {
             tempStorage.dispatch_codes.push(res.dispatch_code);
@@ -173,10 +176,15 @@ const Actions: Record<string, {
         before: (body, params) => {
             body.dispatch_code = tempStorage.dispatch_codes.shift();
             body.correspondence.push(...tempStorage.correspondence_codes);
-            
+
             tempStorage.correspondence_codes = [];
-            }
         }
+    },
+    'GENERATE_PDF': {
+        before: (body, params) => {
+            params.correspondence_code = tempStorage.correspondence_codes.shift();
+        }
+    }
 };
 
 const getRequestData = (node: any) => {
@@ -216,17 +224,35 @@ const generateTests = (nodes: any[]) => {
                 const body = node.body ? JSON.parse(JSON.stringify(node.body)) : undefined;
                 const params = node.params ? JSON.parse(JSON.stringify(node.params)) : undefined;
 
+
                 const action = Actions[node.action];
+
                 if (action?.before) action.before(body, params);
 
+                // --- Smart things to do ---
+                let finalEndpoint = node.endpoint;
+                if (params) {
+
+                    Object.keys(params).forEach(key => {
+                        const placeholder = `{${key}}`;
+                        if (finalEndpoint.includes(placeholder)) {
+                            finalEndpoint = finalEndpoint.replace(placeholder, params[key]);
+
+                        }
+                    });
+                }
+
+
+                console.log(`\n--- Executing ${node.method || 'POST'} ${finalEndpoint} ---`);
+
                 const response = await (request as any)[(node.method || 'POST').toLowerCase()](
-                    `${testData.authData.baseUrl}${node.endpoint}`,
+                    `${testData.authData.baseUrl}${finalEndpoint}`,
                     {
                         data: body,
                         params,
                         headers: {
                             'Authorization': `Bearer ${process.env.AUTH_TOKEN}`,
-                            'Accept': 'application/json' 
+                            'Accept': 'application/json'
                         }
                     }
                 );

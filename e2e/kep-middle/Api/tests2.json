@@ -603,7 +603,7 @@
                             "name": "Bag UR Create",
                             "method": "POST",
                             "endpoint": "/API/bag",
-                            "expectedStatus": 422,
+                            "expectedStatus": 201,
                             "haveFields": [],
                             "action": "CREATE_BAG",
                             "body": {
@@ -691,6 +691,147 @@
                             }
                         }
                     ]
+                }
+            ]
+        },
+        {
+            "type": "suite",
+            "name": "PDF Generation for correspondence",
+            "children": [
+                {
+                    "type": "test",
+                    "name": "Create UR Correspondence",
+                    "method": "POST",
+                    "endpoint": "/API/correspondence",
+                    "expectedStatus": 200,
+                    "haveFields": [
+                        "resultCode",
+                        "barcode",
+                        "correspondence_code"
+                    ],
+                    "action": "CREATE_CORR",
+                    "body": {
+                        "sender_country_code": "SG",
+                        "destination_country_code": "RU",
+                        "registration_type_code": "KEPBKREGT25527049405857794",
+                        "attachments_currency_code": "RUB",
+                        "mail_format": "X",
+                        "attachments": [
+                            {
+                                "country_of_origin": "CN"
+                            }
+                        ],
+                        "attachments_type": 1,
+                        "aliases": [],
+                        "services": {
+                            "KEPBKSVC25994159311552537": "KEPBKSVCI25994159311552558"
+                        }
+                    }
+                },
+                {
+                    "type": "test",
+                    "name": "Generate PDF UR",
+                    "method": "GET",
+                    "endpoint": "/API/correspondence/{correspondence_code}/pdf",
+                    "expectedStatus": 200,
+                    "haveFields": [],
+                    "action": "GENERATE_PDF",
+                    "params": {
+                        "correspondence_code": ""
+                    }
+                },
+                {
+                    "type": "test",
+                    "name": "Create UN Correspondence",
+                    "method": "POST",
+                    "endpoint": "/API/correspondence",
+                    "expectedStatus": 200,
+                    "haveFields": [
+                        "resultCode",
+                        "barcode",
+                        "correspondence_code"
+                    ],
+                    "action": "CREATE_CORR",
+                    "body": {
+                        "sender_country_code": "SG",
+                        "destination_country_code": "RU",
+                        "registration_type_code": "KEPBKREGT25527049405857794",
+                        "attachments_currency_code": "RUB",
+                        "mail_format": "X",
+                        "attachments": [
+                            {
+                                "country_of_origin": "CN"
+                            }
+                        ],
+                        "attachments_type": 1,
+                        "aliases": [],
+                        "services": {}
+                    }
+                },
+                {
+                    "type": "test",
+                    "name": "Generate PDF UN",
+                    "method": "GET",
+                    "endpoint": "/API/correspondence/{correspondence_code}/pdf",
+                    "expectedStatus": 200,
+                    "haveFields": [],
+                    "action": "GENERATE_PDF",
+                    "params": {
+                        "correspondence_code": ""
+                    }
+                },
+                {
+                    "type": "test",
+                    "name": "Create UX Correspondence",
+                    "method": "POST",
+                    "endpoint": "/API/correspondence",
+                    "expectedStatus": 200,
+                    "haveFields": [
+                        "resultCode",
+                        "barcode",
+                        "correspondence_code"
+                    ],
+                    "action": "CREATE_CORR",
+                    "body": {
+                        "sender_country_code": "SG",
+                        "destination_country_code": "RU",
+                        "registration_type_code": "KEPBKREGT25527049405857794",
+                        "attachments_currency_code": "RUB",
+                        "mail_format": "X",
+                        "attachments": [
+                            {
+                                "country_of_origin": "CN"
+                            }
+                        ],
+                        "attachments_type": 1,
+                        "aliases": [],
+                        "services": {
+                            "KEPBKSVC25994159311552538": "KEPBKSVCI25994159311552559"
+                        }
+                    }
+                },
+                {
+                    "type": "test",
+                    "name": "Generate PDF UX",
+                    "method": "GET",
+                    "endpoint": "/API/correspondence/{correspondence_code}/pdf",
+                    "expectedStatus": 200,
+                    "haveFields": [],
+                    "action": "GENERATE_PDF",
+                    "params": {
+                        "correspondence_code": ""
+                    }
+                }
+            ]
+        },
+        {
+            "type": "suite",
+            "name": "Full flow correspondence",
+            "children": [
+                {
+                    "type": "suite",
+                    "name": "Correspondence 400",
+                    "children": []
                 }
             ]
         }
