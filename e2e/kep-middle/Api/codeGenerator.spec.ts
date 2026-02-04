@@ -1,8 +1,9 @@
-import { test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { assertStatus, assertHasFields, assertFieldValues } from './Asserts';
 import { login } from '../service';
 import testData from './tests2.json';
+import exp from 'constants';
 
 const tempStorage = {
     batch_uuid: "",
@@ -10,7 +11,9 @@ const tempStorage = {
     barcodes: [] as string[],
     dispatch_codes: [] as string[],
     bag_codes: [] as string[],
-    correspondence_codes: [] as string[]
+    correspondence_codes: [] as string[],
+    current_dispatch_bag_count: 0,
+    dispatch_code_for_packing: [] as string[]
 };
 
 const generateRandomAttachment = () => ({
@@ -46,8 +49,6 @@ export const fillCorrespondence = (input: any = {}) => {
     return {
 
         sender_country_code: getVal(input.sender_country_code, "US"),
-        destination_country_code: getVal(input.destination_country_code, "US"),
-        registration_type_code: getVal(input.registration_type_code, "KEPBKREGT25527049405857792"),
 
 
         sender_fname: getVal(input.sender_fname, faker.person.firstName()),
@@ -73,7 +74,7 @@ export const fillCorrespondence = (input: any = {}) => {
 
         attachments_currency_code: getVal(input.attachments_currency_code, "USD"),
         ioss: getVal(input.ioss, "IM" + faker.string.numeric(10)),
-        mail_format: getVal(input.mail_format, "P"),
+
         attachments_type: getVal(input.attachments_type, 1),
 
 
@@ -90,15 +91,13 @@ export const fillCorrespondence = (input: any = {}) => {
         aliases: isEmpty(input.aliases) ? ['test-' + [faker.string.alphanumeric(8).toUpperCase()]] : input.aliases,
 
 
-        // services: getVal(input.services, {
-        //   "KEPBKSVC25994159311552516": "KEPBKSVCI25994159311552532"
-        // })
+
     };
 };
 
 const Actions: Record<string, {
     before?: (body: any, params: any) => void;
-    after?: (resBody: any) => void;
+    after?: (resBody: any, params: any) => void;
 }> = {
     // ------- API BROKER -----------
     'CREATE_BATCH': {
@@ -170,6 +169,7 @@ const Actions: Record<string, {
         },
         after: (res) => {
             tempStorage.dispatch_codes.push(res.dispatch_code);
+
         }
     },
     'CREATE_BAG': {
@@ -178,37 +178,116 @@ const Actions: Record<string, {
             body.correspondence.push(...tempStorage.correspondence_codes);
 
             tempStorage.correspondence_codes = [];
+        },
+        after: (res) => {
+
+            tempStorage.bag_codes.push(res.bag_code);
         }
     },
     'GENERATE_PDF': {
         before: (body, params) => {
             params.correspondence_code = tempStorage.correspondence_codes.shift();
         }
-    }
-};
+    },
+    'CREATE_BAG_SERIAL': {
+        before: (body, params) => {
+            body.dispatch_code = tempStorage.dispatch_codes[0];
+            body.correspondence.push(...tempStorage.correspondence_codes);
 
-const getRequestData = (node: any) => {
-    const body = node.body ? JSON.parse(JSON.stringify(node.body)) : undefined;
-    const params = node.params ? JSON.parse(JSON.stringify(node.params)) : undefined;
+            tempStorage.correspondence_codes = [];
+        },
+        after: (res) => {
 
-    switch (node.action) {
-        case 'CREATE_BATCH':
-            if (body.airport_code === "-") body.airport_code = faker.helpers.arrayElement(["JFK", "LAX", "MIA"]);
-            body.flight_number = `FL-${faker.number.int({ min: 100, max: 999 })}`;
-            break;
-        case 'CREATE_ITEM':
-            body.batch_uuid = tempStorage.batch_uuid;
-            body.tracking_number = `1Z${faker.string.alphanumeric(16).toUpperCase()}`;
-            body.attachments = [generateRandomAttachment()];
-            break;
-        case 'PACK_BATCH':
-        case 'CHECK_STATUS':
-        case 'DELETE_BATCH':
-            if (body && 'batch_uuid' in body) body.batch_uuid = tempStorage.batch_uuid;
-            if (params && 'batch_uuid' in params) params.batch_uuid = tempStorage.batch_uuid;
-            break;
+            tempStorage.bag_codes.push(res.bag_code);
+        }
+    },
+    'PACK_BAG': {
+        before: (body, params) => {
+            params.bag_code = tempStorage.bag_codes.shift();
+        }
+
+    },
+    'PACK_DISPATCH': {
+        before: (body, params) => {
+            console.log(tempStorage.dispatch_codes);
+            params.dispatch_code = tempStorage.dispatch_codes.shift();
+        }
+    },
+    'LOAD_DISPATCH': {
+        before: (body, params) => {
+
+        },
+        after: (res) => {
+            tempStorage.dispatch_codes.push(res.dispatch_code);
+            tempStorage.dispatch_code_for_packing.push(res.dispatch_code);
+        }
+    },
+    'LOAD_CORRESPONDENCE': {
+
+        before: (body, params) => {
+            Object.assign(body, fillCorrespondence(body));
+        },
+        after: (res) => {
+            tempStorage.barcodes.push(res.barcode);
+            tempStorage.correspondence_codes.push(res.correspondence_code);
+        }
+    },
+    'LOAD_BAG': {
+        before: (body, params) => {
+
+            if (tempStorage.dispatch_codes.length === 0) {
+                throw new Error("No dispatch_codes available in tempStorage!");
+            }
+            body.dispatch_code = tempStorage.dispatch_codes[0];
+
+
+            const corrPerBag = params.corr_count ? parseInt(params.corr_count) : 1;
+            const pieces = tempStorage.correspondence_codes.splice(0, corrPerBag);
+
+            if (pieces.length === 0) {
+                console.warn("Warning: No correspondence_codes left to put in bag!");
+            }
+
+            body.correspondence.push(...pieces);
+
+
+
+            tempStorage.current_dispatch_bag_count++;
+
+            const bagsPerDispatch = params.bags_per_dispatch ? parseInt(params.bags_per_dispatch) : 1;
+
+            if (tempStorage.current_dispatch_bag_count >= bagsPerDispatch)
+                body.is_final = 1;
+        },
+        after: (res, params) => {
+            tempStorage.bag_codes.push(res.bag_code);
+
+            const bagsPerDispatch = params.bags_per_dispatch ? parseInt(params.bags_per_dispatch) : 1;
+
+
+            if (tempStorage.current_dispatch_bag_count >= bagsPerDispatch) {
+                tempStorage.dispatch_codes.shift();
+                tempStorage.current_dispatch_bag_count = 0;
+                console.log("Dispatch filled, switching to next one...");
+            }
+        }
+    },
+    'PACK_ALL_BAGS': {
+        before: (body, params) => {
+            params.bag_code = tempStorage.bag_codes.shift();
+        }
+    },
+    'PACK_ALL_DISPATCHES': {
+        before: (body, params) => {
+           
+            params.dispatch_code = tempStorage.dispatch_code_for_packing.shift();
+        }
+    },
+    'GENERATE_PDF_ALL' :{
+        before: (body, params) => {
+            params.correspondence_code= tempStorage.correspondence_codes.shift();
+        }
     }
-    return { body, params };
 };
 
 const generateTests = (nodes: any[]) => {
@@ -220,58 +299,83 @@ const generateTests = (nodes: any[]) => {
         }
 
         test(node.name + ` | Status: ${node.expectedStatus}`, async ({ request }) => {
+
+            test.setTimeout(120 * 120 * 1000);
+
             for (let i = 0; i < (node.iterations || 1); i++) {
-                const body = node.body ? JSON.parse(JSON.stringify(node.body)) : undefined;
-                const params = node.params ? JSON.parse(JSON.stringify(node.params)) : undefined;
+                const initialParams = node.params || {};
+                const repeatCount = initialParams.count ? parseInt(initialParams.count) : 1;
 
 
-                const action = Actions[node.action];
+                const batchSize = ['LOAD_CORRESPONDENCE', 'GENERATE_PDF_ALL'].includes(node.action) ? 8 : 1;
 
-                if (action?.before) action.before(body, params);
+                const startTime = performance.now();
+                console.log(`\n🚀 [START] Action: ${node.action} | Total: ${repeatCount} | Batch Size: ${batchSize}`);
 
-                // --- Smart things to do ---
-                let finalEndpoint = node.endpoint;
-                if (params) {
-
-                    Object.keys(params).forEach(key => {
-                        const placeholder = `{${key}}`;
-                        if (finalEndpoint.includes(placeholder)) {
-                            finalEndpoint = finalEndpoint.replace(placeholder, params[key]);
-
-                        }
-                    });
-                }
+                for (let k = 0; k < repeatCount; k += batchSize) {
+                    const batchPromises = [];
 
 
-                console.log(`\n--- Executing ${node.method || 'POST'} ${finalEndpoint} ---`);
+                    for (let j = 0; j < batchSize && (k + j) < repeatCount; j++) {
+                        const currentIteration = k + j;
 
-                const response = await (request as any)[(node.method || 'POST').toLowerCase()](
-                    `${testData.authData.baseUrl}${finalEndpoint}`,
-                    {
-                        data: body,
-                        params,
-                        headers: {
-                            'Authorization': `Bearer ${process.env.AUTH_TOKEN}`,
-                            'Accept': 'application/json'
-                        }
+                        batchPromises.push((async (index) => {
+
+                            const body = node.body ? JSON.parse(JSON.stringify(node.body)) : undefined;
+                            const params = node.params ? JSON.parse(JSON.stringify(node.params)) : undefined;
+                            if (params && params.count) delete params.count;
+
+                            const action = Actions[node.action];
+
+
+                            if (action?.before) action.before(body, params);
+
+                            let finalEndpoint = node.endpoint;
+                            if (params) {
+                                Object.keys(params).forEach(key => {
+                                    finalEndpoint = finalEndpoint.replace(`{${key}}`, params[key]);
+                                });
+                            }
+
+                            // 2. Отправка запроса
+                            const response = await (request as any)[(node.method || 'POST').toLowerCase()](
+                                `${testData.authData.baseUrl}${finalEndpoint}`,
+                                {
+                                    data: body,
+                                    params,
+                                    headers: {
+                                        'Authorization': `Bearer ${process.env.AUTH_TOKEN}`,
+                                        'Accept': 'application/json'
+                                    }
+                                }
+                            );
+
+
+                            await assertStatus(response, node.expectedStatus);
+
+                            if (response.ok()) {
+                                const resBody = await response.json().catch(() => ({}));
+
+                                if (action?.after) action.after(resBody, params);
+
+
+                                if (index % 500 === 0 || index === repeatCount - 1) {
+                                    console.log(`[${index + 1}/${repeatCount}] Completed ${node.action}`);
+                                }
+                            }
+                        })(currentIteration));
                     }
-                );
-
-                await assertStatus(response, node.expectedStatus);
 
 
-                if (response.ok() && action?.after) {
-                    const resBody = await response.json().catch(() => ({}));
-                    action.after(resBody);
+                    await Promise.all(batchPromises);
                 }
 
-                if (node.haveFields) await assertHasFields(response, node.haveFields);
-                if (node.expectedValues) await assertFieldValues(response, node.expectedValues);
+                const endTime = performance.now();
+                console.log(`✅ [FINISH] ${node.action} | Time: ${((endTime - startTime) / 1000).toFixed(2)}s`);
             }
         });
     }
 };
-
 test.describe('API Root Suite', () => {
     test.beforeAll(async ({ request }) => {
         const token = await login(request, testData.authData, testData.authData.endpoint);

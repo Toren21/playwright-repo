@@ -1,0 +1,659 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - navigation [ref=e8]:
+    - 'link "version: 2.260203 2.260203"':
+      - /url: /
+      - generic [ref=e9] [cursor=pointer]: "version: 2.260203"
+      - img "2.260203" [ref=e10] [cursor=pointer]
+    - list [ref=e11]:
+      - listitem [ref=e12] [cursor=pointer]:
+        - link "Исходящая почта" [ref=e13]:
+          - /url: /correspondence/index
+      - listitem [ref=e14] [cursor=pointer]:
+        - link "История" [ref=e15]:
+          - /url: /correspondences_history/view
+      - listitem [ref=e16] [cursor=pointer]:
+        - link "Страна" [ref=e17]:
+          - /url: /country/view
+      - listitem [ref=e18] [cursor=pointer]:
+        - link "Выход" [ref=e19]:
+          - /url: /logout
+      - listitem [ref=e20] [cursor=pointer]:
+        - link "AUTO-TEST‣test-agent" [ref=e21]:
+          - /url: "#"
+          - generic [ref=e22]: 
+          - text: AUTO-TEST‣test-agent
+  - generic [ref=e26]:
+    - heading "Корреспонденция" [level=2] [ref=e30]
+    - generic [ref=e32]:
+      - heading "Фильтры" [level=3] [ref=e34] [cursor=pointer]:
+        - img [ref=e35]
+        - text: Фильтры
+      - generic [ref=e37]:
+        - generic [ref=e38]:
+          - textbox "Баркод" [ref=e40]
+          - generic [ref=e42]:
+            - button "Страна Назначения" [ref=e43] [cursor=pointer]:
+              - generic [ref=e44]: Страна Назначения
+            - text:                                                                                                                                                                                                                                                            
+            - combobox [ref=e46]:
+              - option "Страна Назначения" [selected]
+              - option "USA"
+              - option "Canada"
+              - option "France"
+              - option "Germany"
+              - option "United Kingdom"
+              - option "Brazil"
+              - option "Russian Federation"
+              - option "Australia"
+              - option "Italy"
+              - option "New Zealand"
+              - option "Norway"
+              - option "Poland"
+              - option "Spain"
+              - option "Switzerland"
+              - option "Afghanistan"
+              - option "Albania"
+              - option "Algeria"
+              - option "American Samoa"
+              - option "Andorra"
+              - option "Angola"
+              - option "Anguilla"
+              - option "Antarctica"
+              - option "Antigua and Barbuda"
+              - option "Argentina"
+              - option "Armenia"
+              - option "Aruba"
+              - option "Austria"
+              - option "Azerbaijan"
+              - option "Bahamas"
+              - option "Bahrain"
+              - option "Bangladesh"
+              - option "Barbados"
+              - option "Belarus"
+              - option "Belgium"
+              - option "Belize"
+              - option "Benin"
+              - option "Bermuda"
+              - option "Bhutan"
+              - option "Bolivia"
+              - option "Bosnia and Herzegowina"
+              - option "Botswana"
+              - option "Bouvet Island"
+              - option "British Indian Ocean Territory"
+              - option "Brunei Darussalam"
+              - option "Bulgaria"
+              - option "Burkina Faso"
+              - option "Burundi"
+              - option "Cambodia"
+              - option "Cameroon"
+              - option "Cape Verde"
+              - option "Cayman Islands"
+              - option "Central African Republic"
+              - option "Chad"
+              - option "Chile"
+              - option "China"
+              - option "Christmas Island"
+              - option "Cocos (Keeling) Islands"
+              - option "Colombia"
+              - option "Comoros"
+              - option "Congo"
+              - option "Cook Islands"
+              - option "Costa Rica"
+              - option "Cote D'Ivoire"
+              - option "Croatia"
+              - option "Cuba"
+              - option "Curacao"
+              - option "Cyprus"
+              - option "Czech Republic"
+              - option "Denmark"
+              - option "Djibouti"
+              - option "Dominica"
+              - option "Dominican Republic"
+              - option "East Timor"
+              - option "Ecuador"
+              - option "Egypt"
+              - option "El Salvador"
+              - option "Equatorial Guinea"
+              - option "Eritrea"
+              - option "Estonia"
+              - option "Ethiopia"
+              - option "Falkland Islands (Malvinas)"
+              - option "Faroe Islands"
+              - option "Fiji"
+              - option "Finland"
+              - option "France, Metropolitan"
+              - option "French Guiana"
+              - option "French Polynesia"
+              - option "French Southern Territories"
+              - option "Gabon"
+              - option "Gambia"
+              - option "Georgia"
+              - option "Ghana"
+              - option "Gibraltar"
+              - option "Greece"
+              - option "Greenland"
+              - option "Grenada"
+              - option "Guadeloupe"
+              - option "Guam"
+              - option "Guatemala"
+              - option "Guernsey"
+              - option "Guinea"
+              - option "Guinea-bissau"
+              - option "Guyana"
+              - option "Haiti"
+              - option "Heard and Mc Donald Islands"
+              - option "Honduras"
+              - option "Hong Kong"
+              - option "Hungary"
+              - option "Iceland"
+              - option "India"
+              - option "Indonesia"
+              - option "Iran (Islamic Republic of)"
+              - option "Iraq"
+              - option "Ireland"
+              - option "Isle of Man"
+              - option "Israel"
+              - option "Jamaica"
+              - option "Japan"
+              - option "Jersey"
+              - option "Jordan"
+              - option "Kazakhstan"
+              - option "Kenya"
+              - option "Kiribati"
+              - option "Korea, Democratic People's Republic of"
+              - option "Korea, Republic of"
+              - option "Kosovo"
+              - option "Kuwait"
+              - option "Kyrgyzstan"
+              - option "Lao People's Democratic Republic"
+              - option "Latvia"
+              - option "Lebanon"
+              - option "Lesotho"
+              - option "Liberia"
+              - option "Libyan Arab Jamahiriya"
+              - option "Liechtenstein"
+              - option "Lithuania"
+              - option "Luxembourg"
+              - option "Macau"
+              - option "Macedonia, The Former Yugoslav Republic of"
+              - option "Madagascar"
+              - option "Malawi"
+              - option "Malaysia"
+              - option "Maldives"
+              - option "Mali"
+              - option "Malta"
+              - option "Marshall Islands"
+              - option "Martinique"
+              - option "Mauritania"
+              - option "Mauritius"
+              - option "Mayotte"
+              - option "Mexico"
+              - option "Micronesia, Federated States of"
+              - option "Moldova, Republic of"
+              - option "Monaco"
+              - option "Mongolia"
+              - option "Montenegro"
+              - option "Montserrat"
+              - option "Morocco"
+              - option "Mozambique"
+              - option "Myanmar"
+              - option "Namibia"
+              - option "Nauru"
+              - option "Nepal"
+              - option "Netherlands"
+              - option "Netherlands Antilles"
+              - option "New Caledonia"
+              - option "Nicaragua"
+              - option "Niger"
+              - option "Nigeria"
+              - option "Niue"
+              - option "Norfolk Island"
+              - option "Northern Mariana Islands"
+              - option "Oman"
+              - option "Pakistan"
+              - option "Palau"
+              - option "Palestine, State of"
+              - option "Panama"
+              - option "Papua New Guinea"
+              - option "Paraguay"
+              - option "Peru"
+              - option "Philippines"
+              - option "Pitcairn"
+              - option "Portugal"
+              - option "Puerto Rico"
+              - option "Qatar"
+              - option "Reunion"
+              - option "Romania"
+              - option "Rwanda"
+              - option "Saint Barthelemy"
+              - option "Saint Helena, Ascension and Tristan da Cunha"
+              - option "Saint Kitts and Nevis"
+              - option "Saint Lucia"
+              - option "Saint Martin"
+              - option "Saint Vincent and the Grenadines"
+              - option "Samoa"
+              - option "San Marino"
+              - option "Sao Tome and Principe"
+              - option "Saudi Arabia"
+              - option "Senegal"
+              - option "Serbia"
+              - option "Seychelles"
+              - option "Sierra Leone"
+              - option "Singapore"
+              - option "Sint Maarten"
+              - option "Slovakia (Slovak Republic)"
+              - option "Slovenia"
+              - option "Solomon Islands"
+              - option "Somalia"
+              - option "South Africa"
+              - option "South Georgia and the South Sandwich Islands"
+              - option "Sri Lanka"
+              - option "St. Pierre and Miquelon"
+              - option "Sudan"
+              - option "Suriname"
+              - option "Svalbard and Jan Mayen Islands"
+              - option "Swaziland"
+              - option "Sweden"
+              - option "Syrian Arab Republic"
+              - option "Taiwan, Province of China"
+              - option "Tajikistan"
+              - option "Tanzania, United Republic of"
+              - option "Thailand"
+              - option "Timor-Leste"
+              - option "Togo"
+              - option "Tokelau"
+              - option "Tonga"
+              - option "Trinidad and Tobago"
+              - option "Tunisia"
+              - option "Turkey"
+              - option "Turkmenistan"
+              - option "Turks and Caicos Islands"
+              - option "Tuvalu"
+              - option "Uganda"
+              - option "Ukraine"
+              - option "United Arab Emirates"
+              - option "United States Minor Outlying Islands"
+              - option "Uruguay"
+              - option "Uzbekistan"
+              - option "Vanuatu"
+              - option "Vatican City State (Holy See)"
+              - option "Venezuela"
+              - option "Viet Nam"
+              - option "Virgin Islands (British)"
+              - option "Virgin Islands (U.S.)"
+              - option "Wallis and Futuna Islands"
+              - option "Western Sahara"
+              - option "Yemen"
+              - option "Yugoslavia"
+              - option "Zaire"
+              - option "Zambia"
+              - option "Zimbabwe"
+          - textbox "Код S9" [ref=e48]
+          - generic [ref=e49]:
+            - button "Поиск" [ref=e50] [cursor=pointer]
+            - button "" [ref=e51] [cursor=pointer]:
+              - generic [ref=e52]: 
+        - generic [ref=e53]:
+          - textbox "Код корресп-ции" [ref=e55]
+          - textbox "Код мешка" [ref=e57]
+          - textbox "Код депеши" [ref=e59]
+          - generic [ref=e61]:
+            - textbox "Дата с" [ref=e62]
+            - textbox "Дата по" [ref=e64]
+          - button "" [ref=e67] [cursor=pointer]:
+            - generic [ref=e68]: 
+      - table [ref=e69]:
+        - rowgroup [ref=e70]:
+          - row "Код Баркод Пункт назначения Дата регистрации ФИО Вес (кг) Пользователь" [ref=e71]:
+            - columnheader "Код" [ref=e72]
+            - columnheader "Баркод" [ref=e73]
+            - columnheader "Пункт назначения" [ref=e74]
+            - columnheader "Дата регистрации" [ref=e75]
+            - columnheader "ФИО" [ref=e76]
+            - columnheader "Вес (кг)" [ref=e77]
+            - columnheader "Пользователь" [ref=e78]
+            - columnheader [ref=e79]
+        - rowgroup [ref=e80]:
+          - row "KEPSGCOR29446666630064707 LP900012754KG отправлен France (Paris) 2026-02-03 Mibombo Luis 0.000 KEPSGUS000074 Открыть" [ref=e81]:
+            - cell "KEPSGCOR29446666630064707" [ref=e82]
+            - cell "LP900012754KG отправлен" [ref=e83]
+            - cell "France (Paris)" [ref=e84]:
+              - generic [ref=e85]: France (Paris)
+            - cell "2026-02-03" [ref=e86]
+            - cell "Mibombo Luis" [ref=e87]:
+              - generic [ref=e88]: Mibombo Luis
+            - cell "0.000" [ref=e89]
+            - cell "KEPSGUS000074" [ref=e90]
+            - cell "Открыть" [ref=e91]:
+              - button "Открыть" [ref=e92] [cursor=pointer]
+          - row "KEPSGCOR29446666625108394 IU900011419KG отправлен Australia (Australia City) 2026-01-26 Mibombo Luis 0.050 KEPSGUS000074 Открыть" [ref=e93]:
+            - cell "KEPSGCOR29446666625108394" [ref=e94]
+            - cell "IU900011419KG отправлен" [ref=e95]
+            - cell "Australia (Australia City)" [ref=e96]:
+              - generic [ref=e97]: Australia (Australia City)
+            - cell "2026-01-26" [ref=e98]
+            - cell "Mibombo Luis" [ref=e99]:
+              - generic [ref=e100]: Mibombo Luis
+            - cell "0.050" [ref=e101]
+            - cell "KEPSGUS000074" [ref=e102]
+            - cell "Открыть" [ref=e103]:
+              - button "Открыть" [ref=e104] [cursor=pointer]
+          - row "KEPSGCOR29446666625108382 LP900012710KG отправлен USA (USA City) 2026-01-26 Mibombo Luis 0.050 KEPSGUS000074 Открыть" [ref=e105]:
+            - cell "KEPSGCOR29446666625108382" [ref=e106]
+            - cell "LP900012710KG отправлен" [ref=e107]
+            - cell "USA (USA City)" [ref=e108]:
+              - generic [ref=e109]: USA (USA City)
+            - cell "2026-01-26" [ref=e110]
+            - cell "Mibombo Luis" [ref=e111]:
+              - generic [ref=e112]: Mibombo Luis
+            - cell "0.050" [ref=e113]
+            - cell "KEPSGUS000074" [ref=e114]
+            - cell "Открыть" [ref=e115]:
+              - button "Открыть" [ref=e116] [cursor=pointer]
+          - row "KEPSGCOR29446666625108370 RU900011609KG отправлен France (France City) 2026-01-26 Mibombo Luis 0.050 KEPSGUS000074 Открыть" [ref=e117]:
+            - cell "KEPSGCOR29446666625108370" [ref=e118]
+            - cell "RU900011609KG отправлен" [ref=e119]
+            - cell "France (France City)" [ref=e120]:
+              - generic [ref=e121]: France (France City)
+            - cell "2026-01-26" [ref=e122]
+            - cell "Mibombo Luis" [ref=e123]:
+              - generic [ref=e124]: Mibombo Luis
+            - cell "0.050" [ref=e125]
+            - cell "KEPSGUS000074" [ref=e126]
+            - cell "Открыть" [ref=e127]:
+              - button "Открыть" [ref=e128] [cursor=pointer]
+          - row "KEPSGCOR29446666625108359 LP900012706KG отправлен France (France City) 2026-01-26 Mibombo Luis 0.050 KEPSGUS000074 Открыть" [ref=e129]:
+            - cell "KEPSGCOR29446666625108359" [ref=e130]
+            - cell "LP900012706KG отправлен" [ref=e131]
+            - cell "France (France City)" [ref=e132]:
+              - generic [ref=e133]: France (France City)
+            - cell "2026-01-26" [ref=e134]
+            - cell "Mibombo Luis" [ref=e135]:
+              - generic [ref=e136]: Mibombo Luis
+            - cell "0.050" [ref=e137]
+            - cell "KEPSGUS000074" [ref=e138]
+            - cell "Открыть" [ref=e139]:
+              - button "Открыть" [ref=e140] [cursor=pointer]
+          - row "KEPSGCOR29446666625108347 LP900012697KG отправлен France (Paris) 2026-01-26 Mibombo Luis 0.000 KEPSGUS000074 Открыть" [ref=e141]:
+            - cell "KEPSGCOR29446666625108347" [ref=e142]
+            - cell "LP900012697KG отправлен" [ref=e143]
+            - cell "France (Paris)" [ref=e144]:
+              - generic [ref=e145]: France (Paris)
+            - cell "2026-01-26" [ref=e146]
+            - cell "Mibombo Luis" [ref=e147]:
+              - generic [ref=e148]: Mibombo Luis
+            - cell "0.000" [ref=e149]
+            - cell "KEPSGUS000074" [ref=e150]
+            - cell "Открыть" [ref=e151]:
+              - button "Открыть" [ref=e152] [cursor=pointer]
+          - row "KEPSGCOR29446666625108299 LP900012683KG отправлен USA (USA City) 2026-01-20 Mibombo Luis 0.050 KEPSGUS000074 Открыть" [ref=e153]:
+            - cell "KEPSGCOR29446666625108299" [ref=e154]
+            - cell "LP900012683KG отправлен" [ref=e155]
+            - cell "USA (USA City)" [ref=e156]:
+              - generic [ref=e157]: USA (USA City)
+            - cell "2026-01-20" [ref=e158]
+            - cell "Mibombo Luis" [ref=e159]:
+              - generic [ref=e160]: Mibombo Luis
+            - cell "0.050" [ref=e161]
+            - cell "KEPSGUS000074" [ref=e162]
+            - cell "Открыть" [ref=e163]:
+              - button "Открыть" [ref=e164] [cursor=pointer]
+          - row "KEPSGCOR29446666625108288 LP900012670KG отправлен USA (USA City) 2026-01-20 Mibombo Luis 0.050 KEPSGUS000074 Открыть" [ref=e165]:
+            - cell "KEPSGCOR29446666625108288" [ref=e166]
+            - cell "LP900012670KG отправлен" [ref=e167]
+            - cell "USA (USA City)" [ref=e168]:
+              - generic [ref=e169]: USA (USA City)
+            - cell "2026-01-20" [ref=e170]
+            - cell "Mibombo Luis" [ref=e171]:
+              - generic [ref=e172]: Mibombo Luis
+            - cell "0.050" [ref=e173]
+            - cell "KEPSGUS000074" [ref=e174]
+            - cell "Открыть" [ref=e175]:
+              - button "Открыть" [ref=e176] [cursor=pointer]
+          - row "KEPSGCOR29446666625108255 LP900012666KG отправлен France (Paris) 2026-01-20 Mibombo Luis 0.000 KEPSGUS000074 Открыть" [ref=e177]:
+            - cell "KEPSGCOR29446666625108255" [ref=e178]
+            - cell "LP900012666KG отправлен" [ref=e179]
+            - cell "France (Paris)" [ref=e180]:
+              - generic [ref=e181]: France (Paris)
+            - cell "2026-01-20" [ref=e182]
+            - cell "Mibombo Luis" [ref=e183]:
+              - generic [ref=e184]: Mibombo Luis
+            - cell "0.000" [ref=e185]
+            - cell "KEPSGUS000074" [ref=e186]
+            - cell "Открыть" [ref=e187]:
+              - button "Открыть" [ref=e188] [cursor=pointer]
+          - row "KEPSGCOR29446666625108225 LP900012652KG отправлен France (Paris) 2026-01-20 Mibombo Luis 0.000 KEPSGUS000074 Открыть" [ref=e189]:
+            - cell "KEPSGCOR29446666625108225" [ref=e190]
+            - cell "LP900012652KG отправлен" [ref=e191]
+            - cell "France (Paris)" [ref=e192]:
+              - generic [ref=e193]: France (Paris)
+            - cell "2026-01-20" [ref=e194]
+            - cell "Mibombo Luis" [ref=e195]:
+              - generic [ref=e196]: Mibombo Luis
+            - cell "0.000" [ref=e197]
+            - cell "KEPSGUS000074" [ref=e198]
+            - cell "Открыть" [ref=e199]:
+              - button "Открыть" [ref=e200] [cursor=pointer]
+          - row "KEPSGCOR29446666625108218 LP900012649KG отправлен France (Paris) 2026-01-20 Mibombo Luis 0.000 KEPSGUS000074 Открыть" [ref=e201]:
+            - cell "KEPSGCOR29446666625108218" [ref=e202]
+            - cell "LP900012649KG отправлен" [ref=e203]
+            - cell "France (Paris)" [ref=e204]:
+              - generic [ref=e205]: France (Paris)
+            - cell "2026-01-20" [ref=e206]
+            - cell "Mibombo Luis" [ref=e207]:
+              - generic [ref=e208]: Mibombo Luis
+            - cell "0.000" [ref=e209]
+            - cell "KEPSGUS000074" [ref=e210]
+            - cell "Открыть" [ref=e211]:
+              - button "Открыть" [ref=e212] [cursor=pointer]
+          - row "KEPSGCOR29446666625108211 LP900012635KG отправлен France (Paris) 2026-01-20 Mibombo Luis 0.000 KEPSGUS000074 Открыть" [ref=e213]:
+            - cell "KEPSGCOR29446666625108211" [ref=e214]
+            - cell "LP900012635KG отправлен" [ref=e215]
+            - cell "France (Paris)" [ref=e216]:
+              - generic [ref=e217]: France (Paris)
+            - cell "2026-01-20" [ref=e218]
+            - cell "Mibombo Luis" [ref=e219]:
+              - generic [ref=e220]: Mibombo Luis
+            - cell "0.000" [ref=e221]
+            - cell "KEPSGUS000074" [ref=e222]
+            - cell "Открыть" [ref=e223]:
+              - button "Открыть" [ref=e224] [cursor=pointer]
+          - row "KEPSGCOR29446666625108204 LP900012621KG отправлен France (Paris) 2026-01-20 Mibombo Luis 0.000 KEPSGUS000074 Открыть" [ref=e225]:
+            - cell "KEPSGCOR29446666625108204" [ref=e226]
+            - cell "LP900012621KG отправлен" [ref=e227]
+            - cell "France (Paris)" [ref=e228]:
+              - generic [ref=e229]: France (Paris)
+            - cell "2026-01-20" [ref=e230]
+            - cell "Mibombo Luis" [ref=e231]:
+              - generic [ref=e232]: Mibombo Luis
+            - cell "0.000" [ref=e233]
+            - cell "KEPSGUS000074" [ref=e234]
+            - cell "Открыть" [ref=e235]:
+              - button "Открыть" [ref=e236] [cursor=pointer]
+          - row "KEPSGCOR29446666625108197 LP900012618KG отправлен France (Paris) 2026-01-20 Mibombo Luis 0.000 KEPSGUS000074 Открыть" [ref=e237]:
+            - cell "KEPSGCOR29446666625108197" [ref=e238]
+            - cell "LP900012618KG отправлен" [ref=e239]
+            - cell "France (Paris)" [ref=e240]:
+              - generic [ref=e241]: France (Paris)
+            - cell "2026-01-20" [ref=e242]
+            - cell "Mibombo Luis" [ref=e243]:
+              - generic [ref=e244]: Mibombo Luis
+            - cell "0.000" [ref=e245]
+            - cell "KEPSGUS000074" [ref=e246]
+            - cell "Открыть" [ref=e247]:
+              - button "Открыть" [ref=e248] [cursor=pointer]
+          - row "KEPSGCOR29446666625108136 LP900012604KG отправлен France (Paris) 2026-01-20 Mibombo Luis 0.000 KEPSGUS000074 Открыть" [ref=e249]:
+            - cell "KEPSGCOR29446666625108136" [ref=e250]
+            - cell "LP900012604KG отправлен" [ref=e251]
+            - cell "France (Paris)" [ref=e252]:
+              - generic [ref=e253]: France (Paris)
+            - cell "2026-01-20" [ref=e254]
+            - cell "Mibombo Luis" [ref=e255]:
+              - generic [ref=e256]: Mibombo Luis
+            - cell "0.000" [ref=e257]
+            - cell "KEPSGUS000074" [ref=e258]
+            - cell "Открыть" [ref=e259]:
+              - button "Открыть" [ref=e260] [cursor=pointer]
+          - row "KEPSGCOR29446666625108130 LP900012595KG отправлен France (Paris) 2026-01-20 Mibombo Luis 0.000 KEPSGUS000074 Открыть" [ref=e261]:
+            - cell "KEPSGCOR29446666625108130" [ref=e262]
+            - cell "LP900012595KG отправлен" [ref=e263]
+            - cell "France (Paris)" [ref=e264]:
+              - generic [ref=e265]: France (Paris)
+            - cell "2026-01-20" [ref=e266]
+            - cell "Mibombo Luis" [ref=e267]:
+              - generic [ref=e268]: Mibombo Luis
+            - cell "0.000" [ref=e269]
+            - cell "KEPSGUS000074" [ref=e270]
+            - cell "Открыть" [ref=e271]:
+              - button "Открыть" [ref=e272] [cursor=pointer]
+          - row "KEPSGCOR29446666625108123 LP900012581KG отправлен France (Paris) 2026-01-20 Mibombo Luis 0.000 KEPSGUS000074 Открыть" [ref=e273]:
+            - cell "KEPSGCOR29446666625108123" [ref=e274]
+            - cell "LP900012581KG отправлен" [ref=e275]
+            - cell "France (Paris)" [ref=e276]:
+              - generic [ref=e277]: France (Paris)
+            - cell "2026-01-20" [ref=e278]
+            - cell "Mibombo Luis" [ref=e279]:
+              - generic [ref=e280]: Mibombo Luis
+            - cell "0.000" [ref=e281]
+            - cell "KEPSGUS000074" [ref=e282]
+            - cell "Открыть" [ref=e283]:
+              - button "Открыть" [ref=e284] [cursor=pointer]
+          - row "KEPSGCOR29446666625108116 LP900012578KG отправлен France (Paris) 2026-01-20 Mibombo Luis 0.000 KEPSGUS000074 Открыть" [ref=e285]:
+            - cell "KEPSGCOR29446666625108116" [ref=e286]
+            - cell "LP900012578KG отправлен" [ref=e287]
+            - cell "France (Paris)" [ref=e288]:
+              - generic [ref=e289]: France (Paris)
+            - cell "2026-01-20" [ref=e290]
+            - cell "Mibombo Luis" [ref=e291]:
+              - generic [ref=e292]: Mibombo Luis
+            - cell "0.000" [ref=e293]
+            - cell "KEPSGUS000074" [ref=e294]
+            - cell "Открыть" [ref=e295]:
+              - button "Открыть" [ref=e296] [cursor=pointer]
+          - row "KEPSGCOR29446666625108109 LP900012564KG отправлен France (Paris) 2026-01-20 Mibombo Luis 0.000 KEPSGUS000074 Открыть" [ref=e297]:
+            - cell "KEPSGCOR29446666625108109" [ref=e298]
+            - cell "LP900012564KG отправлен" [ref=e299]
+            - cell "France (Paris)" [ref=e300]:
+              - generic [ref=e301]: France (Paris)
+            - cell "2026-01-20" [ref=e302]
+            - cell "Mibombo Luis" [ref=e303]:
+              - generic [ref=e304]: Mibombo Luis
+            - cell "0.000" [ref=e305]
+            - cell "KEPSGUS000074" [ref=e306]
+            - cell "Открыть" [ref=e307]:
+              - button "Открыть" [ref=e308] [cursor=pointer]
+          - row "KEPSGCOR29446666625108102 LP900012555KG отправлен France (Paris) 2026-01-20 Mibombo Luis 0.000 KEPSGUS000074 Открыть" [ref=e309]:
+            - cell "KEPSGCOR29446666625108102" [ref=e310]
+            - cell "LP900012555KG отправлен" [ref=e311]
+            - cell "France (Paris)" [ref=e312]:
+              - generic [ref=e313]: France (Paris)
+            - cell "2026-01-20" [ref=e314]
+            - cell "Mibombo Luis" [ref=e315]:
+              - generic [ref=e316]: Mibombo Luis
+            - cell "0.000" [ref=e317]
+            - cell "KEPSGUS000074" [ref=e318]
+            - cell "Открыть" [ref=e319]:
+              - button "Открыть" [ref=e320] [cursor=pointer]
+          - row "KEPSGCOR29446666625108095 LP900012547KG отправлен France (Paris) 2026-01-20 Mibombo Luis 0.000 KEPSGUS000074 Открыть" [ref=e321]:
+            - cell "KEPSGCOR29446666625108095" [ref=e322]
+            - cell "LP900012547KG отправлен" [ref=e323]
+            - cell "France (Paris)" [ref=e324]:
+              - generic [ref=e325]: France (Paris)
+            - cell "2026-01-20" [ref=e326]
+            - cell "Mibombo Luis" [ref=e327]:
+              - generic [ref=e328]: Mibombo Luis
+            - cell "0.000" [ref=e329]
+            - cell "KEPSGUS000074" [ref=e330]
+            - cell "Открыть" [ref=e331]:
+              - button "Открыть" [ref=e332] [cursor=pointer]
+          - row "KEPSGCOR29446666625108088 LP900012533KG отправлен France (Paris) 2026-01-20 Mibombo Luis 0.000 KEPSGUS000074 Открыть" [ref=e333]:
+            - cell "KEPSGCOR29446666625108088" [ref=e334]
+            - cell "LP900012533KG отправлен" [ref=e335]
+            - cell "France (Paris)" [ref=e336]:
+              - generic [ref=e337]: France (Paris)
+            - cell "2026-01-20" [ref=e338]
+            - cell "Mibombo Luis" [ref=e339]:
+              - generic [ref=e340]: Mibombo Luis
+            - cell "0.000" [ref=e341]
+            - cell "KEPSGUS000074" [ref=e342]
+            - cell "Открыть" [ref=e343]:
+              - button "Открыть" [ref=e344] [cursor=pointer]
+          - row "KEPSGCOR29446666625108082 LP900012520KG отправлен France (Paris) 2026-01-20 Mibombo Luis 0.000 KEPSGUS000074 Открыть" [ref=e345]:
+            - cell "KEPSGCOR29446666625108082" [ref=e346]
+            - cell "LP900012520KG отправлен" [ref=e347]
+            - cell "France (Paris)" [ref=e348]:
+              - generic [ref=e349]: France (Paris)
+            - cell "2026-01-20" [ref=e350]
+            - cell "Mibombo Luis" [ref=e351]:
+              - generic [ref=e352]: Mibombo Luis
+            - cell "0.000" [ref=e353]
+            - cell "KEPSGUS000074" [ref=e354]
+            - cell "Открыть" [ref=e355]:
+              - button "Открыть" [ref=e356] [cursor=pointer]
+          - row "KEPSGCOR29446666625108059 LP900012516KG отправлен France (Paris) 2026-01-19 Mibombo Luis 0.000 KEPSGUS000074 Открыть" [ref=e357]:
+            - cell "KEPSGCOR29446666625108059" [ref=e358]
+            - cell "LP900012516KG отправлен" [ref=e359]
+            - cell "France (Paris)" [ref=e360]:
+              - generic [ref=e361]: France (Paris)
+            - cell "2026-01-19" [ref=e362]
+            - cell "Mibombo Luis" [ref=e363]:
+              - generic [ref=e364]: Mibombo Luis
+            - cell "0.000" [ref=e365]
+            - cell "KEPSGUS000074" [ref=e366]
+            - cell "Открыть" [ref=e367]:
+              - button "Открыть" [ref=e368] [cursor=pointer]
+          - row "KEPSGCOR29446666625108053 LP900012502KG отправлен France (Paris) 2026-01-19 Mibombo Luis 0.000 KEPSGUS000074 Открыть" [ref=e369]:
+            - cell "KEPSGCOR29446666625108053" [ref=e370]
+            - cell "LP900012502KG отправлен" [ref=e371]
+            - cell "France (Paris)" [ref=e372]:
+              - generic [ref=e373]: France (Paris)
+            - cell "2026-01-19" [ref=e374]
+            - cell "Mibombo Luis" [ref=e375]:
+              - generic [ref=e376]: Mibombo Luis
+            - cell "0.000" [ref=e377]
+            - cell "KEPSGUS000074" [ref=e378]
+            - cell "Открыть" [ref=e379]:
+              - button "Открыть" [ref=e380] [cursor=pointer]
+          - row "Отображать 25 25 записей на странице ‹ 1 2 3 4 5 › »" [ref=e381]:
+            - cell "Отображать 25 25 записей на странице ‹ 1 2 3 4 5 › »" [ref=e382]:
+              - generic [ref=e383]:
+                - generic [ref=e386]:
+                  - generic [ref=e387]: Отображать
+                  - generic [ref=e389]:
+                    - button "25" [ref=e390] [cursor=pointer]:
+                      - generic [ref=e391]: "25"
+                    - text:   
+                    - combobox [ref=e393]:
+                      - option "25" [selected]
+                      - option "50"
+                      - option "100"
+                  - generic [ref=e394]: записей на странице
+                - list [ref=e396]:
+                  - listitem:
+                    - link "‹" [ref=e397]:
+                      - /url: "#"
+                  - listitem:
+                    - link "1" [ref=e398]:
+                      - /url: "#"
+                  - listitem:
+                    - link "2" [ref=e399] [cursor=pointer]:
+                      - /url: http://sg.staging.kep.kg/correspondences_history/view?page=2
+                  - listitem:
+                    - link "3" [ref=e400] [cursor=pointer]:
+                      - /url: http://sg.staging.kep.kg/correspondences_history/view?page=3
+                  - listitem:
+                    - link "4" [ref=e401] [cursor=pointer]:
+                      - /url: http://sg.staging.kep.kg/correspondences_history/view?page=4
+                  - listitem:
+                    - link "5" [ref=e402] [cursor=pointer]:
+                      - /url: http://sg.staging.kep.kg/correspondences_history/view?page=5
+                  - listitem:
+                    - link "›" [ref=e403] [cursor=pointer]:
+                      - /url: http://sg.staging.kep.kg/correspondences_history/view?page=2
+                  - listitem:
+                    - link "»" [ref=e404] [cursor=pointer]:
+                      - /url: http://sg.staging.kep.kg/correspondences_history/view?page=11
+```

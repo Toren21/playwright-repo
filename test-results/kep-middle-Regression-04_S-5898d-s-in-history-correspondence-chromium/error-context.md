@@ -1,0 +1,322 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - navigation [ref=e8]:
+    - 'link "version: 2.260203 2.260203"':
+      - /url: /
+      - generic [ref=e9] [cursor=pointer]: "version: 2.260203"
+      - img "2.260203" [ref=e10] [cursor=pointer]
+    - list [ref=e11]:
+      - listitem [ref=e12] [cursor=pointer]:
+        - link "Исходящая почта" [ref=e13]:
+          - /url: /correspondence/index
+      - listitem [ref=e14] [cursor=pointer]:
+        - link "История" [ref=e15]:
+          - /url: /correspondences_history/view
+      - listitem [ref=e16] [cursor=pointer]:
+        - link "Страна" [ref=e17]:
+          - /url: /country/view
+      - listitem [ref=e18] [cursor=pointer]:
+        - link "Выход" [ref=e19]:
+          - /url: /logout
+      - listitem [ref=e20] [cursor=pointer]:
+        - link "AUTO-TEST‣test-agent" [ref=e21]:
+          - /url: "#"
+          - generic [ref=e22]: 
+          - text: AUTO-TEST‣test-agent
+  - generic [ref=e26]:
+    - heading "Корреспонденция" [level=2] [ref=e30]
+    - generic [ref=e32]:
+      - heading "Фильтры" [level=3] [ref=e34] [cursor=pointer]:
+        - img [ref=e35]
+        - text: Фильтры
+      - generic [ref=e37]:
+        - generic [ref=e38]:
+          - textbox "Баркод" [ref=e40]: LP900012745KG
+          - generic [ref=e42]:
+            - button "Страна Назначения" [ref=e43] [cursor=pointer]:
+              - generic [ref=e44]: Страна Назначения
+            - text:                                                                                                                                                                                                                                                            
+            - combobox [ref=e46]:
+              - option "Страна Назначения" [selected]
+              - option "USA"
+              - option "Canada"
+              - option "France"
+              - option "Germany"
+              - option "United Kingdom"
+              - option "Brazil"
+              - option "Russian Federation"
+              - option "Australia"
+              - option "Italy"
+              - option "New Zealand"
+              - option "Norway"
+              - option "Poland"
+              - option "Spain"
+              - option "Switzerland"
+              - option "Afghanistan"
+              - option "Albania"
+              - option "Algeria"
+              - option "American Samoa"
+              - option "Andorra"
+              - option "Angola"
+              - option "Anguilla"
+              - option "Antarctica"
+              - option "Antigua and Barbuda"
+              - option "Argentina"
+              - option "Armenia"
+              - option "Aruba"
+              - option "Austria"
+              - option "Azerbaijan"
+              - option "Bahamas"
+              - option "Bahrain"
+              - option "Bangladesh"
+              - option "Barbados"
+              - option "Belarus"
+              - option "Belgium"
+              - option "Belize"
+              - option "Benin"
+              - option "Bermuda"
+              - option "Bhutan"
+              - option "Bolivia"
+              - option "Bosnia and Herzegowina"
+              - option "Botswana"
+              - option "Bouvet Island"
+              - option "British Indian Ocean Territory"
+              - option "Brunei Darussalam"
+              - option "Bulgaria"
+              - option "Burkina Faso"
+              - option "Burundi"
+              - option "Cambodia"
+              - option "Cameroon"
+              - option "Cape Verde"
+              - option "Cayman Islands"
+              - option "Central African Republic"
+              - option "Chad"
+              - option "Chile"
+              - option "China"
+              - option "Christmas Island"
+              - option "Cocos (Keeling) Islands"
+              - option "Colombia"
+              - option "Comoros"
+              - option "Congo"
+              - option "Cook Islands"
+              - option "Costa Rica"
+              - option "Cote D'Ivoire"
+              - option "Croatia"
+              - option "Cuba"
+              - option "Curacao"
+              - option "Cyprus"
+              - option "Czech Republic"
+              - option "Denmark"
+              - option "Djibouti"
+              - option "Dominica"
+              - option "Dominican Republic"
+              - option "East Timor"
+              - option "Ecuador"
+              - option "Egypt"
+              - option "El Salvador"
+              - option "Equatorial Guinea"
+              - option "Eritrea"
+              - option "Estonia"
+              - option "Ethiopia"
+              - option "Falkland Islands (Malvinas)"
+              - option "Faroe Islands"
+              - option "Fiji"
+              - option "Finland"
+              - option "France, Metropolitan"
+              - option "French Guiana"
+              - option "French Polynesia"
+              - option "French Southern Territories"
+              - option "Gabon"
+              - option "Gambia"
+              - option "Georgia"
+              - option "Ghana"
+              - option "Gibraltar"
+              - option "Greece"
+              - option "Greenland"
+              - option "Grenada"
+              - option "Guadeloupe"
+              - option "Guam"
+              - option "Guatemala"
+              - option "Guernsey"
+              - option "Guinea"
+              - option "Guinea-bissau"
+              - option "Guyana"
+              - option "Haiti"
+              - option "Heard and Mc Donald Islands"
+              - option "Honduras"
+              - option "Hong Kong"
+              - option "Hungary"
+              - option "Iceland"
+              - option "India"
+              - option "Indonesia"
+              - option "Iran (Islamic Republic of)"
+              - option "Iraq"
+              - option "Ireland"
+              - option "Isle of Man"
+              - option "Israel"
+              - option "Jamaica"
+              - option "Japan"
+              - option "Jersey"
+              - option "Jordan"
+              - option "Kazakhstan"
+              - option "Kenya"
+              - option "Kiribati"
+              - option "Korea, Democratic People's Republic of"
+              - option "Korea, Republic of"
+              - option "Kosovo"
+              - option "Kuwait"
+              - option "Kyrgyzstan"
+              - option "Lao People's Democratic Republic"
+              - option "Latvia"
+              - option "Lebanon"
+              - option "Lesotho"
+              - option "Liberia"
+              - option "Libyan Arab Jamahiriya"
+              - option "Liechtenstein"
+              - option "Lithuania"
+              - option "Luxembourg"
+              - option "Macau"
+              - option "Macedonia, The Former Yugoslav Republic of"
+              - option "Madagascar"
+              - option "Malawi"
+              - option "Malaysia"
+              - option "Maldives"
+              - option "Mali"
+              - option "Malta"
+              - option "Marshall Islands"
+              - option "Martinique"
+              - option "Mauritania"
+              - option "Mauritius"
+              - option "Mayotte"
+              - option "Mexico"
+              - option "Micronesia, Federated States of"
+              - option "Moldova, Republic of"
+              - option "Monaco"
+              - option "Mongolia"
+              - option "Montenegro"
+              - option "Montserrat"
+              - option "Morocco"
+              - option "Mozambique"
+              - option "Myanmar"
+              - option "Namibia"
+              - option "Nauru"
+              - option "Nepal"
+              - option "Netherlands"
+              - option "Netherlands Antilles"
+              - option "New Caledonia"
+              - option "Nicaragua"
+              - option "Niger"
+              - option "Nigeria"
+              - option "Niue"
+              - option "Norfolk Island"
+              - option "Northern Mariana Islands"
+              - option "Oman"
+              - option "Pakistan"
+              - option "Palau"
+              - option "Palestine, State of"
+              - option "Panama"
+              - option "Papua New Guinea"
+              - option "Paraguay"
+              - option "Peru"
+              - option "Philippines"
+              - option "Pitcairn"
+              - option "Portugal"
+              - option "Puerto Rico"
+              - option "Qatar"
+              - option "Reunion"
+              - option "Romania"
+              - option "Rwanda"
+              - option "Saint Barthelemy"
+              - option "Saint Helena, Ascension and Tristan da Cunha"
+              - option "Saint Kitts and Nevis"
+              - option "Saint Lucia"
+              - option "Saint Martin"
+              - option "Saint Vincent and the Grenadines"
+              - option "Samoa"
+              - option "San Marino"
+              - option "Sao Tome and Principe"
+              - option "Saudi Arabia"
+              - option "Senegal"
+              - option "Serbia"
+              - option "Seychelles"
+              - option "Sierra Leone"
+              - option "Singapore"
+              - option "Sint Maarten"
+              - option "Slovakia (Slovak Republic)"
+              - option "Slovenia"
+              - option "Solomon Islands"
+              - option "Somalia"
+              - option "South Africa"
+              - option "South Georgia and the South Sandwich Islands"
+              - option "Sri Lanka"
+              - option "St. Pierre and Miquelon"
+              - option "Sudan"
+              - option "Suriname"
+              - option "Svalbard and Jan Mayen Islands"
+              - option "Swaziland"
+              - option "Sweden"
+              - option "Syrian Arab Republic"
+              - option "Taiwan, Province of China"
+              - option "Tajikistan"
+              - option "Tanzania, United Republic of"
+              - option "Thailand"
+              - option "Timor-Leste"
+              - option "Togo"
+              - option "Tokelau"
+              - option "Tonga"
+              - option "Trinidad and Tobago"
+              - option "Tunisia"
+              - option "Turkey"
+              - option "Turkmenistan"
+              - option "Turks and Caicos Islands"
+              - option "Tuvalu"
+              - option "Uganda"
+              - option "Ukraine"
+              - option "United Arab Emirates"
+              - option "United States Minor Outlying Islands"
+              - option "Uruguay"
+              - option "Uzbekistan"
+              - option "Vanuatu"
+              - option "Vatican City State (Holy See)"
+              - option "Venezuela"
+              - option "Viet Nam"
+              - option "Virgin Islands (British)"
+              - option "Virgin Islands (U.S.)"
+              - option "Wallis and Futuna Islands"
+              - option "Western Sahara"
+              - option "Yemen"
+              - option "Yugoslavia"
+              - option "Zaire"
+              - option "Zambia"
+              - option "Zimbabwe"
+          - textbox "Код S9" [ref=e48]
+          - generic [ref=e49]:
+            - button "Поиск" [ref=e50] [cursor=pointer]
+            - button "" [ref=e51] [cursor=pointer]:
+              - generic [ref=e52]: 
+        - generic [ref=e53]:
+          - textbox "Код корресп-ции" [ref=e55]
+          - textbox "Код мешка" [ref=e57]
+          - textbox "Код депеши" [ref=e59]
+          - generic [ref=e61]:
+            - textbox "Дата с" [ref=e62]
+            - textbox "Дата по" [ref=e64]
+          - button "" [ref=e67] [cursor=pointer]:
+            - generic [ref=e68]: 
+      - table [ref=e69]:
+        - rowgroup [ref=e70]:
+          - row "Код Баркод Пункт назначения Дата регистрации ФИО Вес (кг) Пользователь" [ref=e71]:
+            - columnheader "Код" [ref=e72]
+            - columnheader "Баркод" [ref=e73]
+            - columnheader "Пункт назначения" [ref=e74]
+            - columnheader "Дата регистрации" [ref=e75]
+            - columnheader "ФИО" [ref=e76]
+            - columnheader "Вес (кг)" [ref=e77]
+            - columnheader "Пользователь" [ref=e78]
+            - columnheader [ref=e79]
+        - rowgroup [ref=e80]:
+          - row "Нет данных" [ref=e81]:
+            - cell "Нет данных" [ref=e82]
+```

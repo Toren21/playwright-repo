@@ -13,9 +13,12 @@
             --success: #2ecc71;
             --warning: #f1c40f;
             --copy: #9b59b6;
+            --input-bg: #3c3c3c;
+            --border: #444;
         }
         body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; padding-top: 70px; }
         
+        /* Toolbar */
         .toolbar { 
             position: fixed; top: 0; left: 0; right: 0; 
             background: #2d2d2d; padding: 10px 20px; 
@@ -23,7 +26,9 @@
             display: flex; align-items: center; gap: 15px;
         }
 
-        button { cursor: pointer; padding: 8px 16px; border: none; border-radius: 4px; font-weight: 600; transition: 0.2s; }
+        /* Buttons */
+        button { cursor: pointer; padding: 8px 16px; border: none; border-radius: 4px; font-weight: 600; transition: 0.2s; font-size: 13px; }
+        button:hover { opacity: 0.9; }
         .btn-connect { background: var(--warning); color: #000; }
         .btn-save { background: var(--accent); color: white; }
         .btn-secondary { background: #444; color: white; }
@@ -32,17 +37,19 @@
         .btn-copy { background: var(--copy); color: white; padding: 4px 8px; float: right; margin-left: 5px; }
         .btn-paste { background: var(--success); color: white; font-size: 11px; margin-right: 5px; }
 
+        /* Node Structure */
         .node { 
             margin-left: 20px; 
             padding: 15px; 
-            border-left: 4px solid #444; 
+            border-left: 4px solid var(--border); 
             background: var(--panel); 
             margin-bottom: 15px; 
             border-radius: 4px;
             position: relative;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
         }
         
-        /* Стили для Drag & Drop */
+        /* Drag & Drop Visuals */
         .node.dragging { opacity: 0.4; }
         .drop-before { border-top: 2px solid white !important; }
         .drop-after { border-bottom: 2px solid white !important; }
@@ -51,31 +58,41 @@
         .type-suite { border-left-color: var(--warning); }
         .type-test { border-left-color: var(--accent); }
 
+        /* Grids & Inputs */
         .grid-3 { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 10px; margin-bottom: 10px; }
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
         .grid-auth { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 10px; margin-bottom: 10px; }
 
         input, select, textarea { 
-            background: #3c3c3c; border: 1px solid #444; 
+            background: var(--input-bg); border: 1px solid var(--border); 
             color: white; padding: 8px; border-radius: 3px; 
-            width: 100%; box-sizing: border-box; font-family: 'Consolas', monospace;
+            width: 100%; box-sizing: border-box; font-family: 'Consolas', monospace; font-size: 13px;
         }
+        input:focus, textarea:focus { border-color: var(--accent); outline: none; }
         textarea { min-height: 80px; resize: vertical; }
-        label { display: block; font-size: 11px; color: #888; margin-bottom: 3px; text-transform: uppercase; }
+        label { display: block; font-size: 11px; color: #888; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.5px; }
         
-        .expander { cursor: pointer; margin-right: 10px; font-weight: bold; color: var(--warning); display: inline-block; width: 15px; text-align: center; }
+        /* Expander & Content */
+        .expander { cursor: pointer; margin-right: 10px; font-weight: bold; color: var(--warning); display: inline-block; width: 15px; text-align: center; user-select: none; }
         .test-expander { color: var(--accent); }
         .collapsed .content-body { display: none; }
         .json-error { border-color: var(--danger) !important; background: #3a1d1d; }
         hr { border: 0; border-top: 1px solid #333; margin: 20px 0; }
 
-        .tags-container { display: flex; flex-wrap: wrap; gap: 5px; background: #2a2a2a; padding: 5px; border-radius: 4px; min-height: 34px; border: 1px solid #444; }
+        /* Tags Input */
+        .tags-container { display: flex; flex-wrap: wrap; gap: 5px; background: #2a2a2a; padding: 5px; border-radius: 4px; min-height: 34px; border: 1px solid var(--border); }
         .tag { background: var(--accent); color: white; padding: 2px 8px; border-radius: 12px; font-size: 12px; display: flex; align-items: center; gap: 5px; }
         .tag span { cursor: pointer; font-weight: bold; opacity: 0.7; }
+        .tag span:hover { opacity: 1; }
         .tag-input { border: none !important; background: transparent !important; width: auto !important; flex: 1; min-width: 60px; padding: 2px !important; }
+        .tag-input:focus { border: none !important; box-shadow: none; }
         
+        /* Header */
         .header { display: flex; align-items: center; width: 100%; margin-bottom: 5px; cursor: move; }
         .header-title { flex-grow: 1; display: flex; align-items: center; }
+
+        /* Checkbox styling */
+        .strict-chk { accent-color: var(--accent); }
     </style>
 </head>
 <body>
@@ -91,7 +108,7 @@
 <div id="editor">
     <div style="text-align: center; color: #666; margin-top: 100px;">
         <h2>Конструктор тестов</h2>
-        <p>Подключите JSON файл для начала работы.</p>
+        <p>Нажмите "Открыть JSON", чтобы выбрать файл tests.json</p>
     </div>
 </div>
 
@@ -107,6 +124,7 @@
     let draggedItem = null;
     let draggedList = null;
 
+    // --- File System Logic ---
     async function openFileHandle() {
         try {
             [fileHandle] = await window.showOpenFilePicker({
@@ -117,10 +135,11 @@
             document.getElementById('saveBtn').disabled = false;
             showStatus(`Активен: ${file.name}`, 'success');
             renderApp();
-        } catch (err) { console.warn("Файл не выбран"); }
+        } catch (err) { console.warn("Файл не выбран или ошибка чтения"); }
     }
 
     function cleanData(data) {
+        // Удаляем временные UI свойства перед сохранением
         const clean = JSON.parse(JSON.stringify(data));
         const walk = (items) => {
             items.forEach(item => {
@@ -142,6 +161,7 @@
         } catch (err) { alert("Ошибка сохранения: " + err); }
     }
 
+    // --- Helpers ---
     function toggleAll(collapse) {
         const walk = (items) => {
             items.forEach(item => {
@@ -157,6 +177,7 @@
         const el = document.getElementById('statusMsg');
         el.innerText = msg;
         el.style.color = type === 'success' ? '#2ecc71' : '#f1c40f';
+        setTimeout(() => { if(type === 'success') el.style.color = '#888'; }, 3000);
     }
 
     function copyItem(item) {
@@ -165,6 +186,7 @@
         renderApp();
     }
 
+    // --- Rendering Core ---
     function renderApp() {
         const root = document.getElementById('editor');
         root.innerHTML = '';
@@ -225,10 +247,10 @@
         list.forEach((item, idx) => {
             const el = document.createElement('div');
             el.className = `node type-${item.type || 'test'}`;
-            el.setAttribute('draggable', 'true'); // Делаем блок перетаскиваемым
+            el.setAttribute('draggable', 'true');
             if (item._collapsed) el.classList.add('collapsed');
             
-            // --- Drag and Drop Events ---
+            // --- DnD Logic ---
             el.ondragstart = (e) => {
                 e.stopPropagation();
                 draggedItem = item;
@@ -250,7 +272,6 @@
                 const rect = el.getBoundingClientRect();
                 const relY = e.clientY - rect.top;
                 
-                // Если над папкой — подсвечиваем центр для вставки внутрь
                 if (item.type === 'suite' && relY > rect.height * 0.25 && relY < rect.height * 0.75) {
                     el.classList.add('drop-inside');
                 } else if (relY < rect.height / 2) {
@@ -268,7 +289,7 @@
                 const rect = el.getBoundingClientRect();
                 const relY = e.clientY - rect.top;
 
-                // Удаляем из старого списка
+                // Remove from old list
                 draggedList.splice(draggedList.indexOf(draggedItem), 1);
 
                 if (item.type === 'suite' && relY > rect.height * 0.25 && relY < rect.height * 0.75) {
@@ -343,6 +364,9 @@
     }
 
     function setupTest(el, node, parentList, idx) {
+        // Уникальный ID для чекбокса
+        const uId = 'strict-' + Math.random().toString(36).substr(2, 9);
+        
         el.innerHTML = `
             <div class="header">
                 <div class="header-title">
@@ -355,7 +379,7 @@
             </div>
             <div class="content-body">
                 <div class="grid-3" style="margin-top:15px">
-                    <div><label>Method</label><select class="meth-sel"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select></div>
+                    <div><label>Method</label><select class="meth-sel"><option>GET</option><option>PATCH</option><option>POST</option><option>PUT</option><option>DELETE</option></select></div>
                     <div><label>Endpoint</label><input value="${node.endpoint || ''}" placeholder="/api/v1/resource" class="end-inp"></div>
                     <div><label>Action ID</label><input value="${node.action || ''}" placeholder="unique_action_id" class="act-inp"></div>
                 </div>
@@ -370,9 +394,18 @@
                         <div class="tags-container"><input class="tag-input" placeholder="id, status..."></div>
                     </div>
                 </div>
-                <div style="width: 200px">
-                    <label>Expected Status</label>
-                    <input type="number" value="${node.expectedStatus || 200}" class="stat-inp">
+
+                <div style="display:flex; align-items:flex-end; gap: 20px;">
+                    <div style="width: 150px">
+                        <label>Expected Status</label>
+                        <input type="number" value="${node.expectedStatus || 200}" class="stat-inp">
+                    </div>
+                    <div style="padding-bottom: 8px; display: flex; align-items: center;">
+                        <input type="checkbox" id="${uId}" class="strict-chk" ${node.strictFields ? 'checked' : ''} style="width:auto; margin-right:8px; cursor: pointer;">
+                        <label for="${uId}" style="cursor: pointer; color: var(--text); font-weight: bold; font-size: 12px; margin:0;">
+                            🔒 Strict Fields (No Extra Keys)
+                        </label>
+                    </div>
                 </div>
             </div>
         `;
@@ -385,6 +418,10 @@
         el.querySelector('.end-inp').oninput = e => node.endpoint = e.target.value;
         el.querySelector('.act-inp').oninput = e => node.action = e.target.value;
         el.querySelector('.stat-inp').oninput = e => node.expectedStatus = parseInt(e.target.value);
+        
+        // Обработчик чекбокса Strict Mode
+        el.querySelector('.strict-chk').onchange = e => node.strictFields = e.target.checked;
+
         const sel = el.querySelector('.meth-sel'); sel.value = node.method || 'GET';
         sel.onchange = e => node.method = e.target.value;
 
