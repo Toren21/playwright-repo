@@ -24,7 +24,7 @@ export async function login(request: APIRequestContext, authData: any, endpoint:
     const response = await request.post(endpoint, {
         data: {
           
-            [authData.loginKey] : authData.loginValue,
+            login : authData.login,
             password: authData.password
         }
     });
@@ -223,7 +223,7 @@ export async function createCorrespondence(page: any, data: CorrespondenceData, 
     return letterBarcode;
 }
 
-export async function createDispatch(page: any, data: DispatchData, baseUrl: string): Promise<any> {
+export async function createDispatch(page: any, data: any, baseUrl: string): Promise<any> {
     let dispatchCodes = {};
 
     await allure.step("Go to dispatches add page", async () => {
@@ -234,6 +234,7 @@ export async function createDispatch(page: any, data: DispatchData, baseUrl: str
     const rows = page.locator('[data-dispatch-code]');
 
 
+  
     const beforeCodes: string[] = await rows.evaluateAll((elements: HTMLElement[]) =>
         elements
             .map(el => el.getAttribute('data-dispatch-code'))

@@ -15,57 +15,36 @@ export async function readJsonFile<T = any>(filePath: string): Promise<T> {
     }
 }
 
-/**
- * Проверяет статус ответа
- */
-export async function assertStatus(
-    response: APIResponse,
-    expectedStatus: number
-) {
-    expect(
-        response.status(),
-        `Expected status ${expectedStatus}, received ${response.status()}`
-    ).toBe(expectedStatus);
+
+export function getByPath(obj: any, path: string) {
+    return path.split('.').reduce((acc, part) => {
+        if (acc && typeof acc === 'object') {
+            return acc[part];
+        }
+        return undefined;
+    }, obj);
 }
 
-/**
- * Проверяет наличие полей в теле ответа (поддерживает вложенность через точку: 'user.id')
- */
-export async function assertHasFields(
-    response: APIResponse,
-    fields: string[]
-) {
-    const text = await response.text();
-    if (!text || text.trim().length === 0) {
-        throw new Error(`Cannot check fields ${fields.join(', ')} because the response body is empty.`);
-    }
 
-    const body = JSON.parse(text);
-
+export function assertHasFields(body: any, fields: string[]) {
     for (const field of fields) {
         const value = getByPath(body, field);
-        expect(
-            value,
-            `Verify response to have field: "${field}"`
-        ).not.toBeUndefined();
+        
+     
+     
+        expect(value, `Field "${field}" is missing in the response`).not.toBeUndefined();
+        
+       
+        expect(value, `Field "${field}" is null`).not.toBeNull();
     }
 }
 
 
-export async function getResponseBody<T>(response: APIResponse): Promise<T> {
-    return (await response.json()) as T;
-}
-export async function assertFieldValues(
-    response: APIResponse | any,
-    expectedValues: Record<string, any>
-) {
-
-    const body = typeof response.json === 'function'
-        ? await response.json()
-        : response;
-
+export function assertFieldValues(body: any, expectedValues: Record<string, any>) {
     for (const [path, expectedValue] of Object.entries(expectedValues)) {
         let actualValue = getByPath(body, path);
+        
+        // Приведение типов для сравнения чисел со строками
         if (typeof expectedValue === 'number' && typeof actualValue === 'string') {
             const parsed = parseFloat(actualValue);
             if (!isNaN(parsed)) actualValue = parsed;
@@ -81,9 +60,10 @@ export async function assertFieldValues(
     }
 }
 
-
-function getByPath(obj: any, path: string) {
-    return path.split(/[.[\]]+/).filter(Boolean).reduce((prev, curr) => {
-        return prev ? prev[curr] : undefined;
-    }, obj);
+export async function assertStatus(response: any, expectedStatus: number) {
+    const status = typeof response.status === 'function' ? response.status() : response.status;
+    expect(
+        status,
+        `Expected status ${expectedStatus}, received ${status}`
+    ).toBe(expectedStatus);
 }

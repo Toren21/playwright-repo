@@ -1,14 +1,16 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8">
-    <title>Test Constructor Pro</title>
+    <title>Test Constructor Pro (Hybrid + Evaluate)</title>
     <style>
         :root {
             --bg: #1e1e1e;
             --panel: #252526;
             --text: #d4d4d4;
             --accent: #007acc;
+            --ui-accent: #e67e22;
             --danger: #e74c3c;
             --success: #2ecc71;
             --warning: #f1c40f;
@@ -16,448 +18,652 @@
             --input-bg: #3c3c3c;
             --border: #444;
         }
-        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; padding-top: 70px; }
-        
-        /* Toolbar */
-        .toolbar { 
-            position: fixed; top: 0; left: 0; right: 0; 
-            background: #2d2d2d; padding: 10px 20px; 
-            border-bottom: 1px solid #3e3e42; z-index: 1000; 
-            display: flex; align-items: center; gap: 15px;
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            padding-top: 70px;
         }
 
-        /* Buttons */
-        button { cursor: pointer; padding: 8px 16px; border: none; border-radius: 4px; font-weight: 600; transition: 0.2s; font-size: 13px; }
-        button:hover { opacity: 0.9; }
-        .btn-connect { background: var(--warning); color: #000; }
-        .btn-save { background: var(--accent); color: white; }
-        .btn-secondary { background: #444; color: white; }
-        .btn-add { background: #444; color: white; font-size: 11px; margin-right: 5px; border: 1px solid #555; }
-        .btn-del { background: var(--danger); color: white; padding: 4px 8px; float: right; margin-left: 5px; }
-        .btn-copy { background: var(--copy); color: white; padding: 4px 8px; float: right; margin-left: 5px; }
-        .btn-paste { background: var(--success); color: white; font-size: 11px; margin-right: 5px; }
+        .toolbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #2d2d2d;
+            padding: 10px 20px;
+            border-bottom: 1px solid #3e3e42;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
 
-        /* Node Structure */
-        .node { 
-            margin-left: 20px; 
-            padding: 15px; 
-            border-left: 4px solid var(--border); 
-            background: var(--panel); 
-            margin-bottom: 15px; 
+        button {
+            cursor: pointer;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: 0.2s;
+            font-size: 13px;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .btn-new {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-connect {
+            background: var(--warning);
+            color: #000;
+        }
+
+        .btn-save {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #444;
+            color: white;
+        }
+
+        .btn-add {
+            background: #444;
+            color: white;
+            font-size: 11px;
+            margin-right: 5px;
+            border: 1px solid #555;
+        }
+
+        .btn-del {
+            background: var(--danger);
+            color: white;
+            padding: 4px 8px;
+            margin-left: 5px;
+        }
+
+        .btn-copy {
+            background: var(--copy);
+            color: white;
+            padding: 4px 8px;
+            margin-left: 5px;
+        }
+
+        .btn-paste {
+            background: var(--success);
+            color: white;
+            font-size: 11px;
+            margin-right: 5px;
+        }
+
+        .node {
+            margin-left: 20px;
+            padding: 15px;
+            border-left: 4px solid var(--border);
+            background: var(--panel);
+            margin-bottom: 15px;
             border-radius: 4px;
             position: relative;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
         }
-        
-        /* Drag & Drop Visuals */
-        .node.dragging { opacity: 0.4; }
-        .drop-before { border-top: 2px solid white !important; }
-        .drop-after { border-bottom: 2px solid white !important; }
-        .drop-inside { background: #3e3e42 !important; border-left-color: white !important; }
 
-        .type-suite { border-left-color: var(--warning); }
-        .type-test { border-left-color: var(--accent); }
-
-        /* Grids & Inputs */
-        .grid-3 { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 10px; margin-bottom: 10px; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-        .grid-auth { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 10px; margin-bottom: 10px; }
-
-        input, select, textarea { 
-            background: var(--input-bg); border: 1px solid var(--border); 
-            color: white; padding: 8px; border-radius: 3px; 
-            width: 100%; box-sizing: border-box; font-family: 'Consolas', monospace; font-size: 13px;
+        .type-suite {
+            border-left-color: var(--warning);
         }
-        input:focus, textarea:focus { border-color: var(--accent); outline: none; }
-        textarea { min-height: 80px; resize: vertical; }
-        label { display: block; font-size: 11px; color: #888; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.5px; }
-        
-        /* Expander & Content */
-        .expander { cursor: pointer; margin-right: 10px; font-weight: bold; color: var(--warning); display: inline-block; width: 15px; text-align: center; user-select: none; }
-        .test-expander { color: var(--accent); }
-        .collapsed .content-body { display: none; }
-        .json-error { border-color: var(--danger) !important; background: #3a1d1d; }
-        hr { border: 0; border-top: 1px solid #333; margin: 20px 0; }
 
-        /* Tags Input */
-        .tags-container { display: flex; flex-wrap: wrap; gap: 5px; background: #2a2a2a; padding: 5px; border-radius: 4px; min-height: 34px; border: 1px solid var(--border); }
-        .tag { background: var(--accent); color: white; padding: 2px 8px; border-radius: 12px; font-size: 12px; display: flex; align-items: center; gap: 5px; }
-        .tag span { cursor: pointer; font-weight: bold; opacity: 0.7; }
-        .tag span:hover { opacity: 1; }
-        .tag-input { border: none !important; background: transparent !important; width: auto !important; flex: 1; min-width: 60px; padding: 2px !important; }
-        .tag-input:focus { border: none !important; box-shadow: none; }
-        
-        /* Header */
-        .header { display: flex; align-items: center; width: 100%; margin-bottom: 5px; cursor: move; }
-        .header-title { flex-grow: 1; display: flex; align-items: center; }
+        .type-test-api {
+            border-left-color: var(--accent);
+        }
 
-        /* Checkbox styling */
-        .strict-chk { accent-color: var(--accent); }
+        .type-test-ui {
+            border-left-color: var(--ui-accent);
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .grid-auth {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            background: #2a2a2a;
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        input,
+        select,
+        textarea {
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            color: white;
+            padding: 8px;
+            border-radius: 3px;
+            width: 100%;
+            box-sizing: border-box;
+            font-family: 'Consolas', monospace;
+            font-size: 13px;
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        label {
+            display: block;
+            font-size: 11px;
+            color: #888;
+            margin-bottom: 3px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .category-toggle {
+            display: flex;
+            gap: 3px;
+            background: #1a1a1a;
+            padding: 3px;
+            border-radius: 4px;
+            margin-right: 15px;
+        }
+
+        .category-btn {
+            padding: 4px 12px;
+            font-size: 11px;
+            border-radius: 3px;
+            cursor: pointer;
+            opacity: 0.4;
+            color: white;
+        }
+
+        .category-btn.active {
+            opacity: 1;
+            font-weight: bold;
+        }
+
+        .api-active {
+            background: var(--accent);
+        }
+
+        .ui-active {
+            background: var(--ui-accent);
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            background: #2a2a2a;
+            padding: 5px;
+            border-radius: 4px;
+            min-height: 34px;
+            border: 1px solid var(--border);
+        }
+
+        .tag {
+            background: var(--accent);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .tag span {
+            cursor: pointer;
+            font-weight: bold;
+            opacity: 0.7;
+        }
+
+        .collapsed .content-body {
+            display: none;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 5px;
+        }
+
+        .expander {
+            cursor: pointer;
+            margin-right: 10px;
+            font-weight: bold;
+            color: var(--warning);
+            width: 15px;
+            text-align: center;
+        }
+
+        .step-row {
+            background: #2d2d2d;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #3d3d3d;
+            margin-bottom: 5px;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #333;
+            margin: 20px 0;
+        }
+
+        .section-title {
+            font-size: 12px;
+            color: var(--warning);
+            margin-bottom: 10px;
+            border-bottom: 1px solid #444;
+            padding-bottom: 5px;
+        }
+
+        .chk-wrap {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            color: #aaa;
+            margin-right: 10px;
+        }
+
+        .chk-wrap input {
+            width: auto;
+            margin: 0;
+        }
     </style>
 </head>
+
 <body>
 
-<div class="toolbar">
-    <button class="btn-connect" onclick="openFileHandle()">📂 Открыть JSON</button>
-    <button class="btn-save" id="saveBtn" onclick="saveToDisk()" disabled>💾 Сохранить (Ctrl+S)</button>
-    <button class="btn-secondary" onclick="toggleAll(true)">📁 Свернуть всё</button>
-    <button class="btn-secondary" onclick="toggleAll(false)">📂 Развернуть всё</button>
-    <span id="statusMsg" style="color: #888; font-size: 13px;">Файл не выбран</span>
-</div>
-
-<div id="editor">
-    <div style="text-align: center; color: #666; margin-top: 100px;">
-        <h2>Конструктор тестов</h2>
-        <p>Нажмите "Открыть JSON", чтобы выбрать файл tests.json</p>
+    <div class="toolbar">
+        <button class="btn-new" onclick="createNewProject()">🆕 Новый</button>
+        <button class="btn-connect" onclick="openFileHandle()">📂 Открыть JSON</button>
+        <button class="btn-save" id="saveBtn" onclick="saveToDisk()" disabled>💾 Сохранить</button>
+        <button class="btn-secondary" onclick="toggleAll(true)">📁 Свернуть всё</button>
+        <button class="btn-secondary" onclick="toggleAll(false)">📂 Развернуть всё</button>
+        <span id="statusMsg" style="color: #888; font-size: 13px; margin-left: 20px">Файл не выбран</span>
     </div>
-</div>
 
-<script>
-    let jsonData = { 
-        authData: { baseUrl: '', loginKey: 'username', loginValue: '', password: '', endpoint: '' }, 
-        testTree: [] 
-    };
-    let fileHandle = null;
-    let clipboard = null;
-    
-    // Переменные для Drag-and-Drop
-    let draggedItem = null;
-    let draggedList = null;
+    <div id="editor">
+        <div style="text-align: center; color: #666; margin-top: 100px;">
+            <h2>Конструктор тестов Pro</h2>
+            <p>Создайте новый или откройте существующий файл.</p>
+        </div>
+    </div>
 
-    // --- File System Logic ---
-    async function openFileHandle() {
-        try {
-            [fileHandle] = await window.showOpenFilePicker({
-                types: [{ description: 'JSON', accept: {'application/json': ['.json']} }]
-            });
-            const file = await fileHandle.getFile();
-            jsonData = JSON.parse(await file.text());
+    <script>
+        let jsonData = {
+            authData: {
+                api: { login: '', password: '', endpoint: '', baseUrl: '' },
+                ui: { login: '', password: '', baseUrl: '' }
+            },
+            testTree: []
+        };
+        let fileHandle = null;
+        let clipboard = null;
+
+        function createNewProject() {
+            jsonData = { authData: { api: { login: '', password: '', endpoint: '', baseUrl: '' }, ui: { login: '', password: '', baseUrl: '' } }, testTree: [] };
+            fileHandle = null;
             document.getElementById('saveBtn').disabled = false;
-            showStatus(`Активен: ${file.name}`, 'success');
+            showStatus("Новый проект создан", "success");
             renderApp();
-        } catch (err) { console.warn("Файл не выбран или ошибка чтения"); }
-    }
-
-    function cleanData(data) {
-        // Удаляем временные UI свойства перед сохранением
-        const clean = JSON.parse(JSON.stringify(data));
-        const walk = (items) => {
-            items.forEach(item => {
-                delete item._collapsed;
-                if (item.children) walk(item.children);
-            });
-        };
-        if(clean.testTree) walk(clean.testTree);
-        return clean;
-    }
-
-    async function saveToDisk() {
-        if (!fileHandle) return;
-        try {
-            const writable = await fileHandle.createWritable();
-            await writable.write(JSON.stringify(cleanData(jsonData), null, 4));
-            await writable.close();
-            showStatus("Сохранено успешно!", "success");
-        } catch (err) { alert("Ошибка сохранения: " + err); }
-    }
-
-    // --- Helpers ---
-    function toggleAll(collapse) {
-        const walk = (items) => {
-            items.forEach(item => {
-                item._collapsed = collapse;
-                if (item.children) walk(item.children);
-            });
-        };
-        walk(jsonData.testTree);
-        renderApp();
-    }
-
-    function showStatus(msg, type) {
-        const el = document.getElementById('statusMsg');
-        el.innerText = msg;
-        el.style.color = type === 'success' ? '#2ecc71' : '#f1c40f';
-        setTimeout(() => { if(type === 'success') el.style.color = '#888'; }, 3000);
-    }
-
-    function copyItem(item) {
-        clipboard = JSON.parse(JSON.stringify(item));
-        showStatus("Скопировано в буфер", "success");
-        renderApp();
-    }
-
-    // --- Rendering Core ---
-    function renderApp() {
-        const root = document.getElementById('editor');
-        root.innerHTML = '';
-
-        const toolRow = document.createElement('div');
-        toolRow.style.marginBottom = '10px';
-        
-        const addSuiteBtn = document.createElement('button');
-        addSuiteBtn.className = 'btn-add';
-        addSuiteBtn.innerText = '+ Root Suite';
-        addSuiteBtn.onclick = () => { jsonData.testTree.push({type:'suite', name:'New Suite', children:[], _collapsed: false}); renderApp(); };
-        
-        toolRow.appendChild(addSuiteBtn);
-
-        if (clipboard) {
-            const pasteBtn = document.createElement('button');
-            pasteBtn.className = 'btn-paste';
-            pasteBtn.innerText = '📥 Вставить в корень';
-            pasteBtn.onclick = () => { jsonData.testTree.push(JSON.parse(JSON.stringify(clipboard))); renderApp(); };
-            toolRow.appendChild(pasteBtn);
         }
 
-        root.appendChild(toolRow);
-        root.appendChild(document.createElement('hr'));
-        root.appendChild(renderAuthSection());
-
-        const treeDiv = document.createElement('div');
-        renderList(jsonData.testTree, treeDiv);
-        root.appendChild(treeDiv);
-    }
-
-    function renderAuthSection() {
-        const div = document.createElement('div');
-        div.className = 'node';
-        div.style.borderLeftColor = '#888';
-        div.innerHTML = `<div style="margin-bottom:10px"><b>🔑 ГЛОБАЛЬНЫЕ НАСТРОЙКИ (AUTH & BASE URL)</b></div>`;
-        const grid = document.createElement('div');
-        grid.className = 'grid-auth';
-        const fields = [
-            { label: 'Base URL', key: 'baseUrl' },
-            { label: 'Login Key', key: 'loginKey' },
-            { label: 'Login Value', key: 'loginValue' },
-            { label: 'Password', key: 'password' },
-            { label: 'Auth Endpoint', key: 'endpoint' }
-        ];
-        fields.forEach(f => {
-            const wrap = document.createElement('div');
-            wrap.innerHTML = `<label>${f.label}</label><input value="${jsonData.authData[f.key] || ''}">`;
-            wrap.querySelector('input').oninput = (e) => jsonData.authData[f.key] = e.target.value;
-            grid.appendChild(wrap);
-        });
-        div.appendChild(grid);
-        return div;
-    }
-
-    function renderList(list, container) {
-        if (!list) return;
-        list.forEach((item, idx) => {
-            const el = document.createElement('div');
-            el.className = `node type-${item.type || 'test'}`;
-            el.setAttribute('draggable', 'true');
-            if (item._collapsed) el.classList.add('collapsed');
-            
-            // --- DnD Logic ---
-            el.ondragstart = (e) => {
-                e.stopPropagation();
-                draggedItem = item;
-                draggedList = list;
-                el.classList.add('dragging');
-                e.dataTransfer.effectAllowed = "move";
-            };
-
-            el.ondragend = () => {
-                el.classList.remove('dragging');
-                clearDropClasses();
-            };
-
-            el.ondragover = (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                clearDropClasses();
-                
-                const rect = el.getBoundingClientRect();
-                const relY = e.clientY - rect.top;
-                
-                if (item.type === 'suite' && relY > rect.height * 0.25 && relY < rect.height * 0.75) {
-                    el.classList.add('drop-inside');
-                } else if (relY < rect.height / 2) {
-                    el.classList.add('drop-before');
-                } else {
-                    el.classList.add('drop-after');
-                }
-            };
-
-            el.ondrop = (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                if (draggedItem === item) return;
-
-                const rect = el.getBoundingClientRect();
-                const relY = e.clientY - rect.top;
-
-                // Remove from old list
-                draggedList.splice(draggedList.indexOf(draggedItem), 1);
-
-                if (item.type === 'suite' && relY > rect.height * 0.25 && relY < rect.height * 0.75) {
-                    if(!item.children) item.children = [];
-                    item.children.push(draggedItem);
-                    item._collapsed = false;
-                } else if (relY < rect.height / 2) {
-                    list.splice(idx, 0, draggedItem);
-                } else {
-                    list.splice(idx + 1, 0, draggedItem);
-                }
+        async function openFileHandle() {
+            try {
+                [fileHandle] = await window.showOpenFilePicker({ types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }] });
+                const file = await fileHandle.getFile();
+                const text = await file.text();
+                jsonData = JSON.parse(text);
+                document.getElementById('saveBtn').disabled = false;
+                showStatus(`Открыт: ${file.name}`, 'success');
                 renderApp();
-            };
+            } catch (err) { console.warn(err); }
+        }
 
-            if (item.type === 'suite') setupSuite(el, item, list, idx);
-            else setupTest(el, item, list, idx);
-            container.appendChild(el);
-        });
-    }
+        async function saveToDisk() {
+            try {
+                if (!fileHandle) {
+                    fileHandle = await window.showSaveFilePicker({ suggestedName: 'tests.json' });
+                }
+                const writable = await fileHandle.createWritable();
+                const clean = JSON.parse(JSON.stringify(jsonData, (k, v) => k.startsWith('_') ? undefined : v));
+                await writable.write(JSON.stringify(clean, null, 4));
+                await writable.close();
+                showStatus("Сохранено успешно!", "success");
+            } catch (err) { console.error(err); }
+        }
 
-    function clearDropClasses() {
-        document.querySelectorAll('.node').forEach(n => {
-            n.classList.remove('drop-before', 'drop-after', 'drop-inside');
-        });
-    }
+        function showStatus(msg, type) {
+            const el = document.getElementById('statusMsg');
+            el.innerText = msg;
+            el.style.color = type === 'success' ? '#2ecc71' : '#f1c40f';
+        }
 
-    function setupSuite(el, node, parentList, idx) {
-        el.innerHTML = `
+        function renderApp() {
+            const root = document.getElementById('editor');
+            root.innerHTML = '';
+            const btnRow = document.createElement('div');
+            btnRow.style.marginBottom = '15px';
+            const addSuiteBtn = document.createElement('button');
+            addSuiteBtn.className = 'btn-add';
+            addSuiteBtn.innerText = '+ Root Suite';
+            addSuiteBtn.onclick = () => { jsonData.testTree.push({ type: 'suite', name: 'New Suite', children: [] }); renderApp(); };
+            btnRow.appendChild(addSuiteBtn);
+
+            if (clipboard && !clipboard.selector) {
+                const pasteBtn = document.createElement('button');
+                pasteBtn.className = 'btn-paste';
+                pasteBtn.innerText = '📥 Вставить в корень';
+                pasteBtn.onclick = () => { jsonData.testTree.push(JSON.parse(JSON.stringify(clipboard))); renderApp(); };
+                btnRow.appendChild(pasteBtn);
+            }
+
+            root.appendChild(btnRow);
+            root.appendChild(renderAuthSection());
+            root.appendChild(document.createElement('hr'));
+            const treeDiv = document.createElement('div');
+            renderList(jsonData.testTree, treeDiv);
+            root.appendChild(treeDiv);
+        }
+
+        function renderAuthSection() {
+            const div = document.createElement('div');
+            div.className = 'node';
+            div.style.borderLeftColor = '#888';
+            div.innerHTML = `<div style="margin-bottom:10px"><b>🔑 ГЛОБАЛЬНЫЕ НАСТРОЙКИ</b></div>`;
+
+            const sections = [
+                { title: 'API SETTINGS (Backend)', key: 'api', fields: ['baseUrl', 'login', 'password', 'endpoint'] },
+                { title: 'UI SETTINGS (Browser)', key: 'ui', fields: ['baseUrl', 'login', 'password'] }
+            ];
+
+            sections.forEach(s => {
+                const title = document.createElement('div'); title.className = 'section-title'; title.innerText = s.title;
+                div.appendChild(title);
+                const grid = document.createElement('div'); grid.className = 'grid-auth';
+                s.fields.forEach(f => {
+                    const wrap = document.createElement('div');
+                    wrap.innerHTML = `<label>${f}</label><input value="${jsonData.authData[s.key][f] || ''}">`;
+                    wrap.querySelector('input').oninput = (e) => jsonData.authData[s.key][f] = e.target.value;
+                    grid.appendChild(wrap);
+                });
+                div.appendChild(grid);
+            });
+            return div;
+        }
+
+        function renderList(list, container) {
+            if (!list) return;
+            list.forEach((item, idx) => {
+                const el = document.createElement('div');
+                const typeClass = item.type === 'suite' ? 'type-suite' : (item.testCategory === 'UI' ? 'type-test-ui' : 'type-test-api');
+                el.className = `node ${typeClass} ${item._collapsed ? 'collapsed' : ''}`;
+                if (item.type === 'suite') setupSuite(el, item, list, idx);
+                else setupTest(el, item, list, idx);
+                container.appendChild(el);
+            });
+        }
+
+        function setupSuite(el, node, parentList, idx) {
+            el.innerHTML = `
             <div class="header">
-                <div class="header-title">
-                    <span class="expander">${node._collapsed ? '▶' : '▼'}</span>
-                    <input style="width:60%; font-weight:bold" value="${node.name || ''}" placeholder="Suite Name" class="name-inp">
+                <span class="expander">${node._collapsed ? '▶' : '▼'}</span>
+                <input class="name-inp" style="width:50%; font-weight:bold; background:transparent; border:none; color:var(--warning)" value="${node.name || ''}" placeholder="Suite Name">
+                <div style="margin-left:auto; display:flex;">
+                    <button class="btn-copy">📋</button>
+                    <button class="btn-del">X</button>
                 </div>
-                <button class="btn-del">Удалить</button>
-                <button class="btn-copy">📋</button>
             </div>
             <div class="content-body">
-                <div class="children-box" style="margin-top:10px"></div>
+                <div class="children-box"></div>
                 <div style="margin-top:10px">
                     <button class="btn-add add-t">+ Тест</button>
                     <button class="btn-add add-s">+ Папка</button>
-                    ${clipboard ? `<button class="btn-paste">📥 Вставить сюда</button>` : ''}
+                    ${clipboard && !clipboard.selector ? `<button class="btn-paste">📥 Вставить сюда</button>` : ''}
                 </div>
             </div>
         `;
+            el.querySelector('.name-inp').oninput = e => node.name = e.target.value;
+            el.querySelector('.expander').onclick = () => { node._collapsed = !node._collapsed; renderApp(); };
+            el.querySelector('.btn-copy').onclick = () => { clipboard = JSON.parse(JSON.stringify(node)); showStatus("Папка скопирована", "success"); renderApp(); };
+            el.querySelector('.btn-del').onclick = () => { if (confirm('Удалить папку?')) { parentList.splice(idx, 1); renderApp(); } };
+            el.querySelector('.add-t').onclick = () => { if (!node.children) node.children = []; node.children.push({ type: 'test', testCategory: 'API', name: 'New Test', method: 'POST', endpoint: '', stopOnFailure: false }); renderApp(); };
+            el.querySelector('.add-s').onclick = () => { if (!node.children) node.children = []; node.children.push({ type: 'suite', name: 'Folder', children: [] }); renderApp(); };
+            if (el.querySelector('.btn-paste')) el.querySelector('.btn-paste').onclick = () => { node.children.push(JSON.parse(JSON.stringify(clipboard))); renderApp(); };
+            renderList(node.children, el.querySelector('.children-box'));
+        }
 
-        el.querySelector('.name-inp').oninput = (e) => node.name = e.target.value;
-        el.querySelector('.btn-del').onclick = () => { if(confirm('Удалить папку?')){ parentList.splice(idx,1); renderApp(); }};
-        el.querySelector('.btn-copy').onclick = () => copyItem(node);
-        el.querySelector('.expander').onclick = () => { node._collapsed = !node._collapsed; renderApp(); };
-        
-        if (clipboard) {
-            el.querySelector('.btn-paste').onclick = () => {
-                if(!node.children) node.children = [];
-                node.children.push(JSON.parse(JSON.stringify(clipboard)));
+        function setupTest(el, node, parentList, idx) {
+            if (!node.testCategory) node.testCategory = 'API';
+            const uId = 'chk-' + Math.random().toString(36).substr(2, 5);
+            el.innerHTML = `
+            <div class="header">
+                <span class="expander">${node._collapsed ? '▶' : '▼'}</span>
+                <div class="category-toggle">
+                    <div class="category-btn api-btn ${node.testCategory === 'API' ? 'active api-active' : ''}">API</div>
+                    <div class="category-btn ui-btn ${node.testCategory === 'UI' ? 'active ui-active' : ''}">UI</div>
+                </div>
+                <input class="name-inp" style="width:40%; background:transparent; border:none; color:white" value="${node.name || ''}" placeholder="Test Name">
+                <div style="margin-left:auto; display:flex; align-items:center;">
+                    <div class="chk-wrap"><input type="checkbox" id="${uId}" class="stop-chk" ${node.stopOnFailure ? 'checked' : ''}><label for="${uId}" style="margin:0; cursor:pointer;">Stop on Fail</label></div>
+                    <button class="btn-copy">📋</button>
+                    <button class="btn-del">X</button>
+                </div>
+            </div>
+            <div class="content-body" style="margin-top:15px">
+                ${node.testCategory === 'API' ? renderApiForm(node) : renderUiForm(node)}
+            </div>
+        `;
+            el.querySelector('.api-btn').onclick = () => { node.testCategory = 'API'; renderApp(); };
+            el.querySelector('.ui-btn').onclick = () => { node.testCategory = 'UI'; renderApp(); };
+            el.querySelector('.name-inp').oninput = e => node.name = e.target.value;
+            el.querySelector('.expander').onclick = () => { node._collapsed = !node._collapsed; renderApp(); };
+            el.querySelector('.btn-copy').onclick = () => { clipboard = JSON.parse(JSON.stringify(node)); showStatus("Тест скопирован", "success"); renderApp(); };
+            el.querySelector('.btn-del').onclick = () => { parentList.splice(idx, 1); renderApp(); };
+            el.querySelector('.stop-chk').onchange = e => node.stopOnFailure = e.target.checked;
+            if (node.testCategory === 'API') bindApiEvents(el, node);
+            else bindUiEvents(el, node);
+        }
+
+        function renderApiForm(node) {
+            return `
+            <div class="grid-3">
+                <div><label>Method</label><select class="meth-sel"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select></div>
+                <div><label>Endpoint</label><input value="${node.endpoint || ''}" class="end-inp"></div>
+                <div><label>Action ID</label><input value="${node.action || ''}" class="act-inp"></div>
+            </div>
+            <div class="grid-2">
+                <div><label>Expected Status</label><input type="number" value="${node.expectedStatus || 200}" class="stat-inp"></div>
+                <div><label>Expected Fields (Have Fields)</label><div class="tags-container"><input class="tag-input" placeholder="Enter..."></div></div>
+            </div>
+            <div class="grid-2">
+                <div><label>Body (JSON)</label><textarea class="body-area">${node.body ? JSON.stringify(node.body, null, 2) : ''}</textarea></div>
+                <div><label>Expected Values (JSON)</label><textarea class="exp-area">${node.expectedValues ? JSON.stringify(node.expectedValues, null, 2) : ''}</textarea></div>
+            </div>
+        `;
+        }
+
+        function renderUiForm(node) {
+            return `
+            <div class="steps-list"></div>
+            <div style="margin-top:10px">
+                <button class="btn-add add-step" style="background:var(--ui-accent); color:white;">+ Шаг</button>
+                ${clipboard && clipboard.selector ? `<button class="btn-paste paste-top-step">📥 В начало</button>` : ''}
+            </div>
+        `;
+        }
+
+        function bindApiEvents(el, node) {
+            const sel = el.querySelector('.meth-sel'); sel.value = node.method || 'POST';
+            sel.onchange = e => node.method = e.target.value;
+            el.querySelector('.end-inp').oninput = e => node.endpoint = e.target.value;
+            el.querySelector('.act-inp').oninput = e => node.action = e.target.value;
+            el.querySelector('.stat-inp').oninput = e => node.expectedStatus = parseInt(e.target.value);
+            const bindJson = (cls, key) => {
+                const a = el.querySelector(cls);
+                a.oninput = e => { try { node[key] = e.target.value ? JSON.parse(e.target.value) : undefined; a.style.borderColor = ''; } catch { a.style.borderColor = 'var(--danger)'; } };
+            };
+            bindJson('.body-area', 'body'); bindJson('.exp-area', 'expectedValues');
+            const tBox = el.querySelector('.tags-container'), tInp = el.querySelector('.tag-input');
+            if (!node.haveFields) node.haveFields = [];
+            const drawTags = () => {
+                tBox.querySelectorAll('.tag').forEach(t => t.remove());
+                node.haveFields.forEach((f, i) => {
+                    const t = document.createElement('div'); t.className = 'tag'; t.innerHTML = `${f} <span>×</span>`;
+                    t.querySelector('span').onclick = () => { node.haveFields.splice(i, 1); drawTags(); };
+                    tBox.insertBefore(t, tInp);
+                });
+            };
+            tInp.onkeydown = e => { if (e.key === 'Enter' && tInp.value.trim()) { node.haveFields.push(tInp.value.trim()); tInp.value = ''; drawTags(); } };
+            drawTags();
+        }
+
+     function bindUiEvents(el, node) {
+            const list = el.querySelector('.steps-list');
+            if (!node.steps) node.steps = [];
+            const pTop = el.querySelector('.paste-top-step');
+            if (pTop) pTop.onclick = () => {
+                node.steps.unshift(JSON.parse(JSON.stringify(clipboard)));
+                renderApp();
+            };
+
+            node.steps.forEach((s, si) => {
+                const row = document.createElement('div');
+                row.className = 'step-row';
+                row.style.display = 'flex';
+                row.style.alignItems = 'center';
+                row.style.gap = '8px';
+                row.style.marginBottom = '8px';
+
+                // Определяем, является ли действие кастомным
+                const standardActions = ['click', 'fill', 'goto', 'see', 'visible', 'waitFor', 'press', 'evaluate', 'hover', 'check'];
+                const isCustom = s.action && !standardActions.includes(s.action);
+
+                row.innerHTML = `
+            <select class="s-act" style="width: 130px; flex-shrink: 0;">
+                <option value="click">Click</option>
+                <option value="fill">Fill</option>
+                <option value="goto">Goto</option>
+                <option value="see">See (Visible)</option>
+                <option value="visible">Visible</option>
+                <option value="waitFor">Wait (ms)</option>
+                <option value="press">Press Key</option>
+                <option value="evaluate">Evaluate JS</option>
+                <option value="hover">Hover</option>
+                <option value="check">Check</option>
+                <option value="custom">⭐ Custom</option>
+            </select>
+            
+            <input placeholder="Name" class="s-custom-name" 
+                   style="display: ${isCustom ? 'block' : 'none'}; width: 100px; flex-shrink: 0; border-color: var(--warning);" 
+                   value="${isCustom ? s.action : ''}">
+            
+            <input placeholder="Selector" class="s-sel" style="flex: 2; min-width: 150px;" value="${s.selector || ''}">
+            
+            <input placeholder="Value / Key" class="s-val" style="flex: 1; min-width: 100px;" value="${s.value || ''}">
+            
+            <select class="s-ass" style="width: 150px; flex-shrink: 0;">
+                <option value="">No Assert</option>
+                <option value="toBeVisible">toBeVisible</option>
+                <option value="toBeHidden">toBeHidden</option>
+                <option value="toHaveText">toHaveText</option>
+                <option value="toHaveValue">toHaveValue</option>
+                <option value="toHaveCSS">toHaveCSS (prop:val)</option> 
+                <option value="toBeEnabled">toBeEnabled</option>
+                <option value="toBeDisabled">toBeDisabled</option>
+            </select>
+            
+            <div style="display:flex; gap:4px; flex-shrink: 0; width: 105px; justify-content: flex-end;">
+                <button class="btn-copy btn-step-copy" title="Копировать" style="padding: 4px 8px;">📋</button>
+                ${clipboard && clipboard.selector ? `<button class="btn-paste btn-step-paste" title="Вставить" style="padding: 4px 8px;">📥</button>` : ''}
+                <button class="btn-del btn-step-del" title="Удалить" style="padding: 4px 8px;">✖</button>
+            </div>
+        `;
+
+                const sa = row.querySelector('.s-act');
+                const sas = row.querySelector('.s-ass');
+                const customInp = row.querySelector('.s-custom-name');
+
+                // --- КРИТИЧЕСКОЕ ИСПРАВЛЕНИЕ ТУТ ---
+                // Принудительно устанавливаем значение селектов из данных объекта
+                if (isCustom) {
+                    sa.value = 'custom';
+                } else {
+                    sa.value = s.action || 'click';
+                }
+                sas.value = s.assertion || '';
+                // ----------------------------------
+
+                sa.onchange = e => {
+                    if (e.target.value === 'custom') {
+                        customInp.style.display = 'block';
+                        s.action = customInp.value || 'myAction';
+                    } else {
+                        customInp.style.display = 'none';
+                        s.action = e.target.value;
+                    }
+                };
+
+                customInp.oninput = e => { s.action = e.target.value; };
+                row.querySelector('.s-sel').oninput = e => s.selector = e.target.value;
+                row.querySelector('.s-val').oninput = e => s.value = e.target.value;
+                sas.onchange = e => s.assertion = e.target.value;
+
+                row.querySelector('.btn-step-copy').onclick = () => {
+                    clipboard = JSON.parse(JSON.stringify(s));
+                    showStatus("Шаг скопирован", "success");
+                    renderApp();
+                };
+
+                const pBtn = row.querySelector('.btn-step-paste');
+                if (pBtn) pBtn.onclick = () => {
+                    node.steps.splice(si + 1, 0, JSON.parse(JSON.stringify(clipboard)));
+                    renderApp();
+                };
+
+                row.querySelector('.btn-step-del').onclick = () => {
+                    node.steps.splice(si, 1);
+                    renderApp();
+                };
+
+                list.appendChild(row);
+            });
+
+            el.querySelector('.add-step').onclick = () => {
+                node.steps.push({ action: 'click', selector: '', value: '' });
                 renderApp();
             };
         }
-
-        el.querySelector('.add-t').onclick = () => { 
-            if(!node.children) node.children=[]; 
-            node.children.push({type:'test', name:'New Test', method:'GET', endpoint:'', expectedStatus: 200, _collapsed: false}); 
-            node._collapsed = false; renderApp(); 
-        };
-        el.querySelector('.add-s').onclick = () => { 
-            if(!node.children) node.children=[]; 
-            node.children.push({type:'suite', name:'New Folder', children:[], _collapsed: false}); 
-            node._collapsed = false; renderApp(); 
-        };
-
-        renderList(node.children, el.querySelector('.children-box'));
-    }
-
-    function setupTest(el, node, parentList, idx) {
-        // Уникальный ID для чекбокса
-        const uId = 'strict-' + Math.random().toString(36).substr(2, 9);
-        
-        el.innerHTML = `
-            <div class="header">
-                <div class="header-title">
-                    <span class="expander test-expander">${node._collapsed ? '▶' : '▼'}</span>
-                    <b style="color:var(--accent); margin-right: 10px;">TEST</b>
-                    <input style="width:70%" value="${node.name || ''}" placeholder="Название теста" class="name-inp">
-                </div>
-                <button class="btn-del">X</button>
-                <button class="btn-copy">📋</button>
-            </div>
-            <div class="content-body">
-                <div class="grid-3" style="margin-top:15px">
-                    <div><label>Method</label><select class="meth-sel"><option>GET</option><option>PATCH</option><option>POST</option><option>PUT</option><option>DELETE</option></select></div>
-                    <div><label>Endpoint</label><input value="${node.endpoint || ''}" placeholder="/api/v1/resource" class="end-inp"></div>
-                    <div><label>Action ID</label><input value="${node.action || ''}" placeholder="unique_action_id" class="act-inp"></div>
-                </div>
-                <div class="grid-2">
-                    <div><label>Request Body (JSON)</label><textarea class="body-area">${node.body ? JSON.stringify(node.body, null, 2) : ''}</textarea></div>
-                    <div><label>Params / Query (JSON)</label><textarea class="params-area">${node.params ? JSON.stringify(node.params, null, 2) : ''}</textarea></div>
-                </div>
-                <div class="grid-2">
-                    <div><label>Expected Values (JSON)</label><textarea class="exp-area">${node.expectedValues ? JSON.stringify(node.expectedValues, null, 2) : ''}</textarea></div>
-                    <div>
-                        <label>Have Fields (Enter to add)</label>
-                        <div class="tags-container"><input class="tag-input" placeholder="id, status..."></div>
-                    </div>
-                </div>
-
-                <div style="display:flex; align-items:flex-end; gap: 20px;">
-                    <div style="width: 150px">
-                        <label>Expected Status</label>
-                        <input type="number" value="${node.expectedStatus || 200}" class="stat-inp">
-                    </div>
-                    <div style="padding-bottom: 8px; display: flex; align-items: center;">
-                        <input type="checkbox" id="${uId}" class="strict-chk" ${node.strictFields ? 'checked' : ''} style="width:auto; margin-right:8px; cursor: pointer;">
-                        <label for="${uId}" style="cursor: pointer; color: var(--text); font-weight: bold; font-size: 12px; margin:0;">
-                            🔒 Strict Fields (No Extra Keys)
-                        </label>
-                    </div>
-                </div>
-            </div>
-        `;
-
-        el.querySelector('.expander').onclick = () => { node._collapsed = !node._collapsed; renderApp(); };
-        el.querySelector('.name-inp').oninput = e => node.name = e.target.value;
-        el.querySelector('.btn-copy').onclick = () => copyItem(node);
-        el.querySelector('.btn-del').onclick = () => { if(confirm('Удалить тест?')){ parentList.splice(idx,1); renderApp(); }};
-        
-        el.querySelector('.end-inp').oninput = e => node.endpoint = e.target.value;
-        el.querySelector('.act-inp').oninput = e => node.action = e.target.value;
-        el.querySelector('.stat-inp').oninput = e => node.expectedStatus = parseInt(e.target.value);
-        
-        // Обработчик чекбокса Strict Mode
-        el.querySelector('.strict-chk').onchange = e => node.strictFields = e.target.checked;
-
-        const sel = el.querySelector('.meth-sel'); sel.value = node.method || 'GET';
-        sel.onchange = e => node.method = e.target.value;
-
-        const bindJson = (selector, key) => {
-            const area = el.querySelector(selector);
-            area.oninput = e => {
-                try {
-                    const val = e.target.value.trim();
-                    if(!val) { delete node[key]; area.classList.remove('json-error'); return; }
-                    node[key] = JSON.parse(val);
-                    area.classList.remove('json-error');
-                } catch(err) { area.classList.add('json-error'); }
-            };
-        };
-        bindJson('.body-area', 'body');
-        bindJson('.params-area', 'params');
-        bindJson('.exp-area', 'expectedValues');
-
-        if (!node.haveFields) node.haveFields = [];
-        const tBox = el.querySelector('.tags-container');
-        const tInp = el.querySelector('.tag-input');
-        const drawTags = () => {
-            tBox.querySelectorAll('.tag').forEach(t => t.remove());
-            node.haveFields.forEach((f, fi) => {
-                const t = document.createElement('div'); t.className = 'tag';
-                t.innerHTML = `${f} <span>×</span>`;
-                t.querySelector('span').onclick = () => { node.haveFields.splice(fi,1); drawTags(); };
-                tBox.insertBefore(t, tInp);
-            });
-        };
-        tInp.onkeydown = e => { if(e.key==='Enter' && tInp.value.trim()){ node.haveFields.push(tInp.value.trim()); tInp.value=''; drawTags(); }};
-        drawTags();
-    }
-
-    document.addEventListener('keydown', e => { if((e.ctrlKey || e.metaKey) && e.key==='s'){ e.preventDefault(); saveToDisk(); }});
-</script>
-
+        function toggleAll(c) {
+            const walk = (l) => l.forEach(i => { i._collapsed = c; if (i.children) walk(i.children); });
+            walk(jsonData.testTree); renderApp();
+        }
+    </script>
 </body>
+
 </html>

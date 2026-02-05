@@ -38,7 +38,8 @@
                                 ],
                                 "attachments_type": 1,
                                 "aliases": []
-                            }
+                            },
+                            "testCategory": "API"
                         },
                         {
                             "type": "test",
@@ -55,7 +56,8 @@
                                 "logistic_code": "KEPBKLGT000951",
                                 "sent_date": "2026-02-25"
                             },
-                            "action": "CREATE_DISPATCH"
+                            "action": "CREATE_DISPATCH",
+                            "testCategory": "API"
                         },
                         {
                             "type": "test",
@@ -74,7 +76,8 @@
                                 "unregistered_items_count": 0,
                                 "mail_format": "X",
                                 "correspondence": []
-                            }
+                            },
+                            "testCategory": "API"
                         }
                     ]
                 },
@@ -105,7 +108,8 @@
                                 ],
                                 "attachments_type": 1,
                                 "aliases": []
-                            }
+                            },
+                            "testCategory": "API"
                         },
                         {
                             "type": "test",
@@ -122,7 +126,8 @@
                                 "logistic_code": "KEPBKLGT000951",
                                 "sent_date": "2026-02-25"
                             },
-                            "action": "CREATE_DISPATCH"
+                            "action": "CREATE_DISPATCH",
+                            "testCategory": "API"
                         },
                         {
                             "type": "test",
@@ -141,7 +146,8 @@
                                 "unregistered_items_count": 0,
                                 "mail_format": "X",
                                 "correspondence": []
-                            }
+                            },
+                            "testCategory": "API"
                         }
                     ]
                 },
@@ -172,7 +178,8 @@
                                 ],
                                 "attachments_type": 1,
                                 "aliases": []
-                            }
+                            },
+                            "testCategory": "API"
                         },
                         {
                             "type": "test",
@@ -189,7 +196,8 @@
                                 "logistic_code": "KEPBKLGT000951",
                                 "sent_date": "2026-02-25"
                             },
-                            "action": "CREATE_DISPATCH"
+                            "action": "CREATE_DISPATCH",
+                            "testCategory": "API"
                         },
                         {
                             "type": "test",
@@ -208,7 +216,8 @@
                                 "unregistered_items_count": 0,
                                 "mail_format": "X",
                                 "correspondence": []
-                            }
+                            },
+                            "testCategory": "API"
                         }
                     ]
                 }
@@ -245,7 +254,8 @@
                                 ],
                                 "attachments_type": 1,
                                 "aliases": []
-                            }
+                            },
+                            "testCategory": "API"
                         },
                         {
                             "type": "test",
@@ -262,7 +272,8 @@
                                 "logistic_code": "KEPBKLGT000951",
                                 "sent_date": "2026-02-25"
                             },
-                            "action": "CREATE_DISPATCH"
+                            "action": "CREATE_DISPATCH",
+                            "testCategory": "API"
                         },
                         {
                             "type": "test",
@@ -281,7 +292,8 @@
                                 "unregistered_items_count": 0,
                                 "mail_format": "X",
                                 "correspondence": []
-                            }
+                            },
+                            "testCategory": "API"
                         }
                     ]
                 },
@@ -312,7 +324,8 @@
                                 ],
                                 "attachments_type": 1,
                                 "aliases": []
-                            }
+                            },
+                            "testCategory": "API"
                         },
                         {
                             "type": "test",
@@ -329,7 +342,8 @@
                                 "logistic_code": "KEPBKLGT000951",
                                 "sent_date": "2026-02-25"
                             },
-                            "action": "CREATE_DISPATCH"
+                            "action": "CREATE_DISPATCH",
+                            "testCategory": "API"
                         },
                         {
                             "type": "test",
@@ -348,7 +362,8 @@
                                 "unregistered_items_count": 0,
                                 "mail_format": "X",
                                 "correspondence": []
-                            }
+                            },
+                            "testCategory": "API"
                         }
                     ]
                 },
@@ -379,7 +394,8 @@
                                 ],
                                 "attachments_type": 1,
                                 "aliases": []
-                            }
+                            },
+                            "testCategory": "API"
                         },
                         {
                             "type": "test",
@@ -396,7 +412,8 @@
                                 "logistic_code": "KEPBKLGT000951",
                                 "sent_date": "2026-02-25"
                             },
-                            "action": "CREATE_DISPATCH"
+                            "action": "CREATE_DISPATCH",
+                            "testCategory": "API"
                         },
                         {
                             "type": "test",
@@ -415,7 +432,8 @@
                                 "unregistered_items_count": 0,
                                 "mail_format": "X",
                                 "correspondence": []
-                            }
+                            },
+                            "testCategory": "API"
                         }
                     ]
                 }
@@ -452,7 +470,8 @@
                                 ],
                                 "attachments_type": 1,
                                 "aliases": []
-                            }
+                            },
+                            "testCategory": "API"
                         },
                         {
                             "type": "test",
@@ -469,7 +488,8 @@
                                 "logistic_code": "KEPBKLGT000951",
                                 "sent_date": "2026-02-25"
                             },
-                            "action": "CREATE_DISPATCH"
+                            "action": "CREATE_DISPATCH",
+                            "testCategory": "API"
                         },
                         {
                             "type": "test",
@@ -488,7 +508,8 @@
                                 "unregistered_items_count": 0,
                                 "mail_format": "X",
                                 "correspondence": []
-                            }
+                            },
+                            "testCategory": "API"
                         }
                     ]
                 },
@@ -519,7 +540,8 @@
                                 ],
                                 "attachments_type": 1,
                                 "aliases": []
-                            }
+                            },
+                            "testCategory": "API"
                         },
                         {
                             "type": "test",
@@ -536,7 +558,8 @@
                                 "logistic_code": "KEPBKLGT000951",
                                 "sent_date": "2026-02-25"
                             },
-                            "action": "CREATE_DISPATCH"
+                            "action": "CREATE_DISPATCH",
+                            "testCategory": "API"
                         },
                         {
                             "type": "test",
@@ -555,7 +578,8 @@
                                 "unregistered_items_count": 0,
                                 "mail_format": "X",
                                 "correspondence": []
-                            }
+                            },
+                            "testCategory": "API"
                         }
                     ]
                 },
@@ -586,7 +610,8 @@
                                 ],
                                 "attachments_type": 1,
                                 "aliases": []
-                            }
+                            },
+                            "testCategory": "API"
                         },
                         {
                             "type": "test",
@@ -603,7 +628,8 @@
                                 "logistic_code": "KEPBKLGT000951",
                                 "sent_date": "2026-02-25"
                             },
-                            "action": "CREATE_DISPATCH"
+                            "action": "CREATE_DISPATCH",
+                            "testCategory": "API"
                         },
                         {
                             "type": "test",
@@ -622,7 +648,8 @@
                                 "unregistered_items_count": 0,
                                 "mail_format": "X",
                                 "correspondence": []
-                            }
+                            },
+                            "testCategory": "API"
                         }
                     ]
                 }
@@ -655,7 +682,8 @@
                         ],
                         "attachments_type": 1,
                         "aliases": []
-                    }
+                    },
+                    "testCategory": "API"
                 },
                 {
                     "type": "test",
@@ -667,7 +695,8 @@
                     "action": "GENERATE_PDF",
                     "params": {
                         "correspondence_code": ""
-                    }
+                    },
+                    "testCategory": "API"
                 },
                 {
                     "type": "test",
@@ -692,7 +721,8 @@
                         ],
                         "attachments_type": 1,
                         "aliases": []
-                    }
+                    },
+                    "testCategory": "API"
                 },
                 {
                     "type": "test",
@@ -704,7 +734,8 @@
                     "action": "GENERATE_PDF",
                     "params": {
                         "correspondence_code": ""
-                    }
+                    },
+                    "testCategory": "API"
                 },
                 {
                     "type": "test",
@@ -729,7 +760,8 @@
                         ],
                         "attachments_type": 1,
                         "aliases": []
-                    }
+                    },
+                    "testCategory": "API"
                 },
                 {
                     "type": "test",
@@ -741,7 +773,8 @@
                     "action": "GENERATE_PDF",
                     "params": {
                         "correspondence_code": ""
-                    }
+                    },
+                    "testCategory": "API"
                 }
             ]
         },
@@ -777,7 +810,8 @@
                                 "attachments_type": 1,
                                 "aliases": []
                             },
-                            "strictFields": true
+                            "strictFields": true,
+                            "testCategory": "API"
                         },
                         {
                             "type": "test",
@@ -795,7 +829,8 @@
                                 "sent_date": "2026-02-25"
                             },
                             "action": "CREATE_DISPATCH",
-                            "strictFields": true
+                            "strictFields": true,
+                            "testCategory": "API"
                         },
                         {
                             "type": "test",
@@ -818,7 +853,8 @@
                                 "mail_format": "X",
                                 "correspondence": []
                             },
-                            "strictFields": true
+                            "strictFields": true,
+                            "testCategory": "API"
                         },
                         {
                             "type": "test",
@@ -835,7 +871,8 @@
                             "params": {
                                 "bag_code": ""
                             },
-                            "strictFields": true
+                            "strictFields": true,
+                            "testCategory": "API"
                         },
                         {
                             "type": "test",
@@ -851,7 +888,8 @@
                                 "dispatch_code": ""
                             },
                             "action": "PACK_DISPATCH",
-                            "strictFields": true
+                            "strictFields": true,
+                            "testCategory": "API"
                         }
                     ]
                 }
@@ -876,7 +914,8 @@
                     },
                     "params": {
                         "count": 100000
-                    }
+                    },
+                    "testCategory": "API"
                 },
                 {
                     "type": "test",
@@ -897,7 +936,8 @@
                     "strictFields": true,
                     "params": {
                         "count": 10
-                    }
+                    },
+                    "testCategory": "API"
                 },
                 {
                     "type": "test",
@@ -925,7 +965,8 @@
                         "count": 1000,
                         "bags_per_dispatch": 100,
                         "corr_count": 100
-                    }
+                    },
+                    "testCategory": "API"
                 },
                 {
                     "type": "test",
@@ -943,7 +984,8 @@
                         "bag_code": "",
                         "count": 1000
                     },
-                    "strictFields": true
+                    "strictFields": true,
+                    "testCategory": "API"
                 },
                 {
                     "type": "test",
@@ -960,7 +1002,8 @@
                         "count": 10
                     },
                     "action": "PACK_ALL_DISPATCHES",
-                    "strictFields": true
+                    "strictFields": true,
+                    "testCategory": "API"
                 }
             ]
         },
@@ -983,7 +1026,8 @@
                     },
                     "params": {
                         "count": 1000
-                    }
+                    },
+                    "testCategory": "API"
                 },
                 {
                     "type": "test",
@@ -996,7 +1040,8 @@
                     "params": {
                         "correspondence_code": "",
                         "count": 1000
-                    }
+                    },
+                    "testCategory": "API"
                 }
             ]
         }

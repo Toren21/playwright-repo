@@ -40,8 +40,8 @@ test.describe("@KepRegression Add correspondece UX FR", () => {
 
       // Choose country
       const countryButton = page.locator('#registration > div:nth-child(3) > div:nth-child(3) > div > div > div');
-      await expect(countryButton).toBeVisible();
 
+      await expect(countryButton).toBeVisible();
       await countryButton.evaluate(node => node.classList.add('open'));
       await expect(page.locator('#registration > div:nth-child(3) > div:nth-child(3) ul')).toBeVisible();
 
@@ -54,6 +54,9 @@ test.describe("@KepRegression Add correspondece UX FR", () => {
       const typeDropdown = page.locator('#registration > div:nth-child(5) > div.col-md-5 > div > div');
       await expect(typeDropdown).toBeVisible();
       await typeDropdown.evaluate(node => node.classList.add('open'));
+
+
+      
       await expect(page.locator('#registration > div:nth-child(5) > div.col-md-5  ul')).toBeVisible();
       await page.click('#registration > div:nth-child(5) > div.col-md-5  ul [data-original-index="1"]');
       await page.check('[data-sys-name="Envelope"]');
