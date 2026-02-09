@@ -3,7 +3,7 @@ import { faker } from '@faker-js/faker';
 import * as allure from "allure-js-commons";
 // Добавлены недостающие импорты ассертов
 import { assertStatus, assertHasFields, assertFieldValues } from '../Api/Asserts';
-import { createDispatch, login } from '../service';
+import { bagsPack, createBag, createDispatch, dispatchesPack, login } from '../service';
 import { loginWithPage } from '../service';
 import testData from './tests.json';
 
@@ -294,6 +294,34 @@ async function executeUiStep(page: Page, step: any, baseUrl: string = '') {
                 console.log("Dispatch codes saved to uiStorage:", uiStorage.dispatchCodes);
                 break;
             }
+            case 'createBag': {
+                let rawValue = step.value;
+                let bagData;
+
+                try {
+
+                    const cleanedValue = rawValue.trim();
+
+
+                    bagData = JSON.parse(cleanedValue.replace(/,\s*}/, '}'));
+
+                } catch (e) {
+                    console.error("❌ Ошибка парсинга JSON в step.value:", e);
+
+                    console.log("Пришло в value:", rawValue);
+                    throw new Error("Не удалось прочитать данные для создания депеши. Проверь формат JSON в поле value.");
+                }
+
+                uiStorage.bagCode = await createBag(page, bagData, uiStorage, testData.authData.ui.baseUrl);
+
+                break;
+            }
+            case 'bagsPacking': {
+                await bagsPack(page, testData.authData.ui.baseUrl);
+            }
+            case 'dispatchsPacking': {
+                await dispatchesPack(page, testData.authData.ui.baseUrl);
+            }
 
         }
 
@@ -350,7 +378,19 @@ const buildHybridTests = (nodes: any[]) => {
             continue;
         }
 
-        test(`${node.testCategory}: ${node.name} | Status: ${node.expectedStatus ? node.expectedStatus : 'UI Test'}`, async ({ page, request }) => {
+        test(`${node.testCategory}: ${node.name} | Status: ${node.expectedStatus ? node.expectedStatus : 'UI Test'}`, async ({ request, browser }) => {
+
+            const context = await browser.newContext();
+            await context.addCookies([
+                {
+                    name: "selenium",
+                    value: "1",
+                    url: testData.authData.ui.baseUrl
+                }
+            ]);
+            const page = await context.newPage();
+
+
             if (node.stopOnFailure) {
                 test.info().annotations.push({ type: 'important', description: 'Stop execution on failure' });
             }
@@ -434,6 +474,7 @@ const buildHybridTests = (nodes: any[]) => {
 // --- RUNNER ---
 test.describe('Hybrid Root Suite', () => {
     test.beforeAll(async ({ request }) => {
+
         const apiConfig = testData.authData.api;
         if (apiConfig.login && apiConfig.password) {
             const token = await login(request, apiConfig, apiConfig.endpoint);

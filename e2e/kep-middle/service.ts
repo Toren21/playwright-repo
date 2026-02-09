@@ -1,5 +1,6 @@
 import { type Page, type APIRequestContext, type APIResponse, expect } from '@playwright/test';
 import { allure } from 'allure-playwright';
+import exp from 'constants';
 import fs from 'fs';
 
 // test-no-agent
@@ -11,7 +12,7 @@ import fs from 'fs';
 
 const AIRPORTS = ["DFW", "JFK", "LAX", "MIA", "ORD"];
 const COUNTRIES = ["US", "CN", "GB", "DE", "FR"];
-const HS_CODES = ["84713000", "85171300", "95030010"]; 
+const HS_CODES = ["84713000", "85171300", "95030010"];
 
 
 export function getRandomElement<T>(array: T[]): T {
@@ -23,8 +24,8 @@ export async function login(request: APIRequestContext, authData: any, endpoint:
 
     const response = await request.post(endpoint, {
         data: {
-          
-            login : authData.login,
+
+            login: authData.login,
             password: authData.password
         }
     });
@@ -52,11 +53,7 @@ export interface BagData {
     typeMail: string;
 }
 
-export interface TempData {
-    dispatchID: string;
-    letterBarecode: string;
 
-}
 
 interface DispatchData {
     recepitCountry: string;
@@ -77,7 +74,7 @@ export interface LoginOptions {
     headers?: Record<string, string>;
 }
 
-export async function createBag(page: any, data: BagData, temp: TempData, baseUrl: string) {
+export async function createBag(page: any, data: BagData, temp: any, baseUrl: string) {
     let bagID = '';
 
     await allure.step("Go to bags add page", async () => {
@@ -93,7 +90,7 @@ export async function createBag(page: any, data: BagData, temp: TempData, baseUr
         await expect(Dispatchselector).toBeVisible();
         await Dispatchselector.evaluate((node: { classList: { add: (arg0: string) => any; }; }) => node.classList.add('open'));
         await expect(page.locator('#bagsForm  div:nth-child(1) > div.col-md-4.dividedRows.form_group > div > div > div > ul')).toBeVisible();
-        await page.fill('div:nth-child(1) > div.col-md-4.dividedRows.form_group  input', temp.dispatchID);
+        await page.fill('div:nth-child(1) > div.col-md-4.dividedRows.form_group  input', temp.dispatchCodes.dispatchS8);
         await page.locator('div:nth-child(1) > div.col-md-4.dividedRows.form_group  input').press('Enter');
 
 
@@ -234,7 +231,7 @@ export async function createDispatch(page: any, data: any, baseUrl: string): Pro
     const rows = page.locator('[data-dispatch-code]');
 
 
-  
+
     const beforeCodes: string[] = await rows.evaluateAll((elements: HTMLElement[]) =>
         elements
             .map(el => el.getAttribute('data-dispatch-code'))
@@ -379,6 +376,125 @@ export async function loginWithApi(
 
     return await res.json();
 }
+
+export async function bagsPack(page: Page, baseUrl: string) {
+    await allure.step("Go to bags page", async () => {
+
+        await page.goto(`${baseUrl}/bags`);
+        await expect(page.locator('#content  h2')).toBeVisible();
+
+
+    });
+
+    await allure.step("Close all opened bags", async () => {
+        const editButtons = page.locator('#bagsTbody a > span');
+        const count = await editButtons.count();
+        expect(count).toBeGreaterThan(0);
+
+        for (let i = 0; i < count; i++) {
+            const button = editButtons.nth(i);
+            await expect(button).toBeVisible();
+            await button.click();
+
+            await expect(page.locator('#bagsForm div:nth-child(1) > div.col-md-4.dividedRows.form_group button')).toHaveClass('btn dropdown-toggle disabled btn-default');
+
+            await expect(page.locator('#bagsForm  div:nth-child(1) > div:nth-child(2) > div > label')).toBeVisible();
+            await page.click('#bagsForm  div:nth-child(1) > div:nth-child(2) > div > label');
+            const toggleDiv = page.locator('#bagsForm div:nth-child(1) > div:nth-child(2) label > div');
+            await toggleDiv.waitFor({ state: 'attached' });
+            await expect(toggleDiv).toHaveClass(/btn-primary/);
+
+
+            await page.click('#saveBag');
+        }
+
+        await expect(page.locator('#bagsTbody')).toBeVisible();
+
+        const closeButtons = page.locator('#bagsTbody button');
+
+        while (await closeButtons.count() > 0) {
+            const button = closeButtons.first();
+
+            await expect(button).toBeVisible();
+            await button.click();
+
+            await expect(page.locator('#btnConfirm')).toBeVisible();
+            await page.click('#btnConfirm');
+
+
+            await expect(button).toBeHidden();
+        }
+    });
+}
+export async function dispatchesPack(page: Page, baseUrl: string) {
+
+    await allure.step("Close dispatches", async () => {
+      await page.goto(`${baseUrl}dispatches`);
+      await expect(page.locator('#content  h2')).toBeVisible();
+      await expect(page.locator('#content > div > div > div > ul > li:nth-child(1) > a')).toBeVisible();
+
+      const closeButtons = page.locator('#dispatchTbody button');
+
+      while (await closeButtons.count() > 0) {
+        await expect(page.locator('#content > div > div > div > ul > li:nth-child(1) > a')).toBeVisible();
+        //await page.click('#content > div > div > div > ul > li:nth-child(1) > a');
+        const button = closeButtons.first();
+
+        await expect(button).toBeVisible();
+        await button.click();
+
+        await expect(page.locator('#btnConfirm')).toBeVisible();
+        await page.click('#btnConfirm');
+
+        await expect(page.locator('#flashMessage')).toBeVisible();
+        console.log(closeButtons.count());
+
+        await page.click('#content > div > div > div > ul > li:nth-child(1) > a');
+
+      }
+
+
+      // check dispatch documents
+    //   await expect(page.locator('#content > div > div > div > ul > li:nth-child(2) > a')).toBeVisible();
+    //   await page.click('#content > div > div > div > ul > li:nth-child(2) > a');
+
+    //   const docOpenButtons = page.locator('#dispatchPackedTbody  div:nth-child(2) > input');
+
+    //   let i = 0;
+    //   while (i < await docOpenButtons.count()) {
+    //     const button = docOpenButtons.nth(i++);
+
+    //     await expect(button).toBeVisible();
+    //     await button.click();
+    //     await expect(page.locator('a[data-document]').first()).toBeVisible();
+
+    //     const pdfNodes = await page
+    //       .locator('a[data-document]')
+    //       .elementHandles();
+
+    //     console.log('PDF count:', pdfNodes.length);
+
+    //     for (const pdfNode of pdfNodes) {
+    //       const [newPage] = await Promise.all([
+    //         page.context().waitForEvent('page'),
+    //         pdfNode.click(),
+    //       ]);
+
+    //       await newPage.waitForLoadState('load');
+    //       console.log('New page opened:', newPage.url());
+
+    //       await newPage.close();
+    //     }
+
+
+    //     await expect(page.locator('#closeModal')).toBeVisible();
+    //     await page.click('#closeModal');
+    //   }
+
+    });
+}
+
+
 
 export default {
     loginWithPage,

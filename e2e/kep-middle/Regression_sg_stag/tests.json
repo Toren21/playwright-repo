@@ -341,6 +341,54 @@
                             "value": "{                 \"recepitCountry\": \"France\",                 \"receptionCenter\": \"ROISSY CDG\",                 \"dispatchCategory\": \"B\",                 \"typeMail\": \"UX\",                 \"sendClass\": \"U\",             }"
                         }
                     ]
+                },
+                {
+                    "type": "test",
+                    "testCategory": "UI",
+                    "name": "@KepRegression UX FR Bag create",
+                    "method": "POST",
+                    "endpoint": "",
+                    "stopOnFailure": false,
+                    "haveFields": [],
+                    "steps": [
+                        {
+                            "action": "createBag",
+                            "selector": "",
+                            "value": "{                 \"recepitCountry\": \"France\",                 \"typeMail\": \"UX\",             }"
+                        }
+                    ]
+                },
+                {
+                    "type": "test",
+                    "testCategory": "UI",
+                    "name": "@KepRegression UX FR Bags packing",
+                    "method": "POST",
+                    "endpoint": "",
+                    "stopOnFailure": false,
+                    "haveFields": [],
+                    "steps": [
+                        {
+                            "action": "bagsPacking",
+                            "selector": "",
+                            "value": ""
+                        }
+                    ]
+                },
+                {
+                    "type": "test",
+                    "testCategory": "UI",
+                    "name": "@KepRegression UX FR Dispatch packing",
+                    "method": "POST",
+                    "endpoint": "",
+                    "stopOnFailure": false,
+                    "haveFields": [],
+                    "steps": [
+                        {
+                            "action": "dispatchsPacking",
+                            "selector": "",
+                            "value": ""
+                        }
+                    ]
                 }
             ]
         }
