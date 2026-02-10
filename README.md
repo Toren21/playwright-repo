@@ -26,10 +26,14 @@
 Команда,Описание
 
 npx playwright test: Запуск всех тестов во всех браузерах (headless).
+
 npx playwright test --ui: Запуск тестов с видимым окном браузера.
+
 npx playwright test --project=chromium: "Запуск только в одном браузере (chromium, firefox или webkit)."
+
 npx playwright test tests/my-test.spec.ts: Запуск конкретного файла с тестами.
-npx playwright test -g ""CREATE_BAG""":"Запуск тестов, содержащих в названии текст (grep)."
+
+npx playwright test -g "CREATE_BAG":"Запуск тестов, содержащих в названии текст (grep)."
 
 npx playwright test Regression_sg_stag --ui --workers=1 - запуск тестов из раздела регресии
 
