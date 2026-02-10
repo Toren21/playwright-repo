@@ -4,7 +4,7 @@
             "login": "sg-staging-api",
             "password": "qutkFLet2gJv",
             "endpoint": "https://sg.staging.kep.kg/API/user/login",
-            "baseUrl": "https://sg.staging.kep.kg/"
+            "baseUrl": "https://sg.staging.kep.kg"
         },
         "ui": {
             "login": "test-agent",
@@ -387,6 +387,106 @@
                             "action": "dispatchsPacking",
                             "selector": "",
                             "value": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "suite",
+            "name": "API Tests",
+            "children": [
+                {
+                    "type": "suite",
+                    "name": "Create UX Corr -> Bag Pack",
+                    "children": [
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Corr CN -> RU UX",
+                            "method": "POST",
+                            "endpoint": "/API/correspondence",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "body": {
+                                "sender_country_code": "CN",
+                                "service_code": "ru_a_ux_rumowv",
+                                "attachments_currency_code": "RUB",
+                                "attachments": [
+                                    {
+                                        "country_of_origin": "CN"
+                                    }
+                                ],
+                                "attachments_type": 1,
+                                "aliases": []
+                            },
+                            "expectedStatus": 200,
+                            "action": "CREATE_CORR"
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Dispatch UX",
+                            "method": "POST",
+                            "endpoint": "/API/dispatch",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "expectedStatus": 201,
+                            "body": {
+                                "service_code": "ru_a_ux_rumowv",
+                                "logistic_code": "KEPBKLGT000951",
+                                "sent_date": "2026-02-25"
+                            },
+                            "action": "CREATE_DISPATCH"
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Bag UX",
+                            "method": "POST",
+                            "endpoint": "/API/bag",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "expectedStatus": 201,
+                            "action": "CREATE_BAG_SERIAL",
+                            "body": {
+                                "dispatch_code": "",
+                                "stamp_number": "bag123",
+                                "is_final": 1,
+                                "weight": 0,
+                                "weight_net": 0,
+                                "unregistered_items_count": 0,
+                                "mail_format": "X",
+                                "correspondence": []
+                            }
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Pack bag",
+                            "method": "PATCH",
+                            "endpoint": "/API/bag/{bag_code}/pack",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "expectedStatus": 200,
+                            "action": "PACK_BAG",
+                            "params": {
+                                "bag_code": ""
+                            }
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Pack dispatch",
+                            "method": "PATCH",
+                            "endpoint": "/API/dispatch/{dispatch_code}/pack",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "params": {
+                                "dispatch_code": ""
+                            },
+                            "action": "PACK_DISPATCH",
+                            "expectedStatus": 200
                         }
                     ]
                 }

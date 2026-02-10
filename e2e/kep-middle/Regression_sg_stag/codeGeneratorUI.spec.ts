@@ -148,7 +148,9 @@ const apiActions: Record<string, {
         after: (res) => { apiStorage.bag_codes.push(res.bag_code); }
     },
     'PACK_BAG': { before: (body, params) => { params.bag_code = apiStorage.bag_codes.shift(); } },
-    'PACK_DISPATCH': { before: (body, params) => { params.dispatch_code = apiStorage.dispatch_codes.shift(); } },
+    'PACK_DISPATCH': { before: (body, params) => { 
+            console.log(apiStorage);
+        params.dispatch_code = apiStorage.dispatch_codes.shift(); } },
     'LOAD_DISPATCH': {
         after: (res) => {
             apiStorage.dispatch_codes.push(res.dispatch_code);
@@ -245,11 +247,6 @@ async function executeUiStep(page: Page, step: any, baseUrl: string = '') {
                     }
                     break;
                 }
-            case 'see':
-            case 'visible': {
-                await locator?.waitFor({ state: 'visible' });
-                break;
-            }
             case 'openDropdown': {
                 await expect(page.locator(step.selector)).toBeVisible();
                 await page.locator(step.selector).evaluate((node: any) => node.classList.add('open'));

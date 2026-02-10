@@ -249,6 +249,33 @@
             margin-bottom: 5px;
         }
 
+        .textarea-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3px;
+        }
+
+        .btn-format {
+            background: #444;
+            color: var(--success);
+            border: 1px solid #555;
+            padding: 2px 6px;
+            font-size: 10px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .btn-format:hover {
+            background: #555;
+        }
+
+        .grid-3-area {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+        }
+
         .expander {
             cursor: pointer;
             margin-right: 10px;
@@ -492,22 +519,31 @@
 
         function renderApiForm(node) {
             return `
-            <div class="grid-3">
-                <div><label>Method</label><select class="meth-sel"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select></div>
-                <div><label>Endpoint</label><input value="${node.endpoint || ''}" class="end-inp"></div>
-                <div><label>Action ID</label><input value="${node.action || ''}" class="act-inp"></div>
-            </div>
-            <div class="grid-2">
-                <div><label>Expected Status</label><input type="number" value="${node.expectedStatus || 200}" class="stat-inp"></div>
-                <div><label>Expected Fields (Have Fields)</label><div class="tags-container"><input class="tag-input" placeholder="Enter..."></div></div>
-            </div>
-            <div class="grid-2">
-                <div><label>Body (JSON)</label><textarea class="body-area">${node.body ? JSON.stringify(node.body, null, 2) : ''}</textarea></div>
-                <div><label>Expected Values (JSON)</label><textarea class="exp-area">${node.expectedValues ? JSON.stringify(node.expectedValues, null, 2) : ''}</textarea></div>
-            </div>
-        `;
+    <div class="grid-3">
+        <div><label>Method</label><select class="meth-sel"><option>PATCH</option><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select></div>
+        <div><label>Endpoint</label><input value="${node.endpoint || ''}" class="end-inp"></div>
+        <div><label>Action ID</label><input value="${node.action || ''}" class="act-inp"></div>
+    </div>
+    <div class="grid-2">
+        <div><label>Expected Status</label><input type="number" value="${node.expectedStatus || 200}" class="stat-inp"></div>
+        <div><label>Expected Fields (Have Fields)</label><div class="tags-container"><input class="tag-input" placeholder="Enter..."></div></div>
+    </div>
+    <div class="grid-3-area">
+        <div>
+            <div class="textarea-header"><label>Params (JSON)</label><button class="btn-format" data-key="params">💄 Format</button></div>
+            <textarea class="params-area">${node.params ? JSON.stringify(node.params, null, 2) : ''}</textarea>
+        </div>
+        <div>
+            <div class="textarea-header"><label>Body (JSON)</label><button class="btn-format" data-key="body">💄 Format</button></div>
+            <textarea class="body-area">${node.body ? JSON.stringify(node.body, null, 2) : ''}</textarea>
+        </div>
+        <div>
+            <div class="textarea-header"><label>Expected Values (JSON)</label><button class="btn-format" data-key="expectedValues">💄 Format</button></div>
+            <textarea class="exp-area">${node.expectedValues ? JSON.stringify(node.expectedValues, null, 2) : ''}</textarea>
+        </div>
+    </div>
+    `;
         }
-
         function renderUiForm(node) {
             return `
             <div class="steps-list"></div>
@@ -519,16 +555,49 @@
         }
 
         function bindApiEvents(el, node) {
-            const sel = el.querySelector('.meth-sel'); sel.value = node.method || 'POST';
+            const sel = el.querySelector('.meth-sel');
+            sel.value = node.method || 'POST';
             sel.onchange = e => node.method = e.target.value;
             el.querySelector('.end-inp').oninput = e => node.endpoint = e.target.value;
             el.querySelector('.act-inp').oninput = e => node.action = e.target.value;
             el.querySelector('.stat-inp').oninput = e => node.expectedStatus = parseInt(e.target.value);
-            const bindJson = (cls, key) => {
-                const a = el.querySelector(cls);
-                a.oninput = e => { try { node[key] = e.target.value ? JSON.parse(e.target.value) : undefined; a.style.borderColor = ''; } catch { a.style.borderColor = 'var(--danger)'; } };
+
+            // Универсальная привязка JSON полей
+            const setupJsonField = (selector, key) => {
+                const area = el.querySelector(selector);
+                area.oninput = e => {
+                    try {
+                        node[key] = e.target.value ? JSON.parse(e.target.value) : undefined;
+                        area.style.borderColor = '';
+                    } catch {
+                        area.style.borderColor = 'var(--danger)';
+                    }
+                };
+
+                // Кнопка форматирования
+                const btn = el.querySelector(`.btn-format[data-key="${key}"]`);
+                if (btn) {
+                    btn.onclick = () => {
+                        try {
+                            if (area.value.trim()) {
+                                const obj = JSON.parse(area.value);
+                                area.value = JSON.stringify(obj, null, 2);
+                                node[key] = obj;
+                                area.style.borderColor = '';
+                            }
+                        } catch (err) {
+                            area.style.borderColor = 'var(--danger)';
+                            alert("Ошибка в JSON: " + err.message);
+                        }
+                    };
+                }
             };
-            bindJson('.body-area', 'body'); bindJson('.exp-area', 'expectedValues');
+
+            setupJsonField('.params-area', 'params');
+            setupJsonField('.body-area', 'body');
+            setupJsonField('.exp-area', 'expectedValues');
+
+            // Тэги (haveFields)
             const tBox = el.querySelector('.tags-container'), tInp = el.querySelector('.tag-input');
             if (!node.haveFields) node.haveFields = [];
             const drawTags = () => {
@@ -543,7 +612,7 @@
             drawTags();
         }
 
-     function bindUiEvents(el, node) {
+        function bindUiEvents(el, node) {
             const list = el.querySelector('.steps-list');
             if (!node.steps) node.steps = [];
             const pTop = el.querySelector('.paste-top-step');
