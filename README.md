@@ -20,3 +20,16 @@
 | PACK_ALL_DISPATCHES | Подставляет dispatch_code в params.                                                      | —                                                    | Извлекает (shift) из dispatch_code_for_packing.                 |
 | GENERATE_PDF_ALL    | Подставляет correspondence_code в params.                                                | —                                                    | Извлекает (shift) из correspondence_codes.                      |
 | TEST_API            | Выводит лог ""Executing before"".                                                        | Выводит лог ответа.                                  | Только логирование.                                             |
+
+
+
+Команда,Описание
+
+npx playwright test: Запуск всех тестов во всех браузерах (headless).
+npx playwright test --ui: Запуск тестов с видимым окном браузера.
+npx playwright test --project=chromium: "Запуск только в одном браузере (chromium, firefox или webkit)."
+npx playwright test tests/my-test.spec.ts: Запуск конкретного файла с тестами.
+npx playwright test -g ""CREATE_BAG""":"Запуск тестов, содержащих в названии текст (grep)."
+
+npx playwright test Regression_sg_stag --ui --workers=1 - запуск тестов из раздела регресии
+
