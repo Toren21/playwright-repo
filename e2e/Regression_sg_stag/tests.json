@@ -1,8 +1,8 @@
 {
     "authData": {
         "api": {
-            "login": "sg-staging-api",
-            "password": "qutkFLet2gJv",
+            "login": "auto-test",
+            "password": "ZsAUc8nwcIy4",
             "endpoint": "https://sg.staging.kep.kg/API/user/login",
             "baseUrl": "https://sg.staging.kep.kg"
         },
@@ -19,374 +19,356 @@
             "name": "Regression",
             "children": [
                 {
-                    "type": "test",
-                    "testCategory": "API",
-                    "name": "Api check for test",
-                    "method": "POST",
-                    "endpoint": "/API/logistics/list",
-                    "action": "TEST_API",
-                    "expectedStatus": 200,
-                    "stopOnFailure": false,
-                    "haveFields": [
-                        "0.logistic_code",
-                        "0.departure_airport_code",
-                        "0.destination_airport_code"
-                    ],
-                    "expectedValues": {
-                        "0.logistic_code": "KEPBKLGT000951",
-                        "0.departure_airport_code": "SIN",
-                        "0.destination_airport_code": "SVO"
-                    },
-                    "body": {
-                        "offset": 0,
-                        "rows": 10
-                    }
-                },
-                {
-                    "type": "test",
-                    "testCategory": "UI",
-                    "name": "@KepRegression UX FR Correspondence create",
-                    "steps": [
+                    "type": "suite",
+                    "name": "Create UX FR",
+                    "children": [
                         {
-                            "action": "goto",
-                            "selector": "",
-                            "value": "correspondence/add",
-                            "assertion": ""
+                            "type": "test",
+                            "testCategory": "UI",
+                            "name": "@KepRegression UX FR Correspondence create",
+                            "steps": [
+                                {
+                                    "action": "goto",
+                                    "selector": "",
+                                    "value": "correspondence/add",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "#registration",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "#buttonEditCorrspondece",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#buttonEditCorrspondece",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "visible",
+                                    "selector": "div.errorMessage.hiddenArea",
+                                    "value": "display: block",
+                                    "assertion": "toHaveCSS"
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "div.errorMessage.hiddenArea > div",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "div.errorMessage.hiddenArea > div",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "openDropdown",
+                                    "selector": "#registration > div:nth-child(3) > div:nth-child(3) > div > div > div",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "#registration > div:nth-child(3) > div:nth-child(3) ul",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "#registration > div:nth-child(3) > div:nth-child(3) input",
+                                    "value": "France",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#registration ul > li.active",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "openDropdown",
+                                    "selector": "#registration > div:nth-child(5) > div.col-md-5 > div > div",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "#registration > div:nth-child(5) > div.col-md-5 ul",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#registration > div:nth-child(5) > div.col-md-5 ul [data-original-index='1']",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "check",
+                                    "selector": "[data-sys-name='Envelope']",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "check",
+                                    "selector": "[data-sys-name='UX']",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "label.error|0",
+                                    "value": "Поле обязательно для заполнения",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "openDropdown",
+                                    "selector": "td:nth-child(3) > div",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "td:nth-child(3) ul",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "td:nth-child(3) ul [data-original-index='1']",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[correspondence_phones][][phone]']",
+                                    "value": "+33123456789",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#buttonEditCorrspondece",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "label.error|0",
+                                    "value": "Введите данные",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "label.error|1",
+                                    "value": "Введите данные",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "label.error|2",
+                                    "value": "Введите данные",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "label.error|3",
+                                    "value": "Введите данные",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "label.error|4",
+                                    "value": "Введите данные",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "#SenderFName",
+                                    "value": "Costa Rodriguez",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "#DestinationFName",
+                                    "value": "Mibombo Luis",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "#DestinationAddress",
+                                    "value": "Bomboclat Street 69",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "#DestinationCity",
+                                    "value": "Paris",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "#DestinationZip",
+                                    "value": "75001",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#buttonEditCorrspondece",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "div.errorMessage.hiddenArea > p",
+                                    "value": "Вложения обязательны для заполнения",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[attachments][0][description]']",
+                                    "value": "Important documents",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[attachments][0][quantity]']",
+                                    "value": "3",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[attachments][0][weight]']",
+                                    "value": "10",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[attachments][0][price]']",
+                                    "value": "15",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[attachments][0][tn_ved_group_code]']",
+                                    "value": "252728",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#buttonEditCorrspondece",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "div.errorMessage.hiddenArea > p",
+                                    "value": "ERR_FIELD_WIDTH_REQUIRED",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[length]']",
+                                    "value": "7",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[width]']",
+                                    "value": "7",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[height]']",
+                                    "value": "7",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#buttonEditCorrspondece",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "#correspondenceOutgoingTable",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "barecodeAssign",
+                                    "selector": "",
+                                    "value": ""
+                                }
+                            ]
                         },
                         {
-                            "action": "see",
-                            "selector": "#registration",
-                            "value": "",
-                            "assertion": "toBeVisible"
+                            "type": "test",
+                            "testCategory": "UI",
+                            "name": "@KepRegression UX FR Dispatches create",
+                            "steps": [
+                                {
+                                    "action": "createDispatchService",
+                                    "selector": "",
+                                    "value": "{                 \"recepitCountry\": \"France\",                 \"receptionCenter\": \"ROISSY CDG\",                 \"dispatchCategory\": \"B\",                 \"typeMail\": \"UX\",                 \"sendClass\": \"U\",             }"
+                                }
+                            ]
                         },
                         {
-                            "action": "see",
-                            "selector": "#buttonEditCorrspondece",
-                            "value": "",
-                            "assertion": "toBeVisible"
+                            "type": "test",
+                            "testCategory": "UI",
+                            "name": "@KepRegression UX FR Bag create",
+                            "method": "POST",
+                            "endpoint": "",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "steps": [
+                                {
+                                    "action": "createBag",
+                                    "selector": "",
+                                    "value": "{                 \"recepitCountry\": \"France\",                 \"typeMail\": \"UX\",             }"
+                                }
+                            ]
                         },
                         {
-                            "action": "click",
-                            "selector": "#buttonEditCorrspondece",
-                            "value": "",
-                            "assertion": ""
+                            "type": "test",
+                            "testCategory": "UI",
+                            "name": "@KepRegression UX FR Bags packing",
+                            "method": "POST",
+                            "endpoint": "",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "steps": [
+                                {
+                                    "action": "bagsPacking",
+                                    "selector": "",
+                                    "value": ""
+                                }
+                            ]
                         },
                         {
-                            "action": "visible",
-                            "selector": "div.errorMessage.hiddenArea",
-                            "value": "display: block",
-                            "assertion": "toHaveCSS"
-                        },
-                        {
-                            "action": "see",
-                            "selector": "div.errorMessage.hiddenArea > div",
-                            "value": "",
-                            "assertion": "toBeVisible"
-                        },
-                        {
-                            "action": "click",
-                            "selector": "div.errorMessage.hiddenArea > div",
-                            "value": "",
-                            "assertion": ""
-                        },
-                        {
-                            "action": "openDropdown",
-                            "selector": "#registration > div:nth-child(3) > div:nth-child(3) > div > div > div",
-                            "value": "",
-                            "assertion": ""
-                        },
-                        {
-                            "action": "see",
-                            "selector": "#registration > div:nth-child(3) > div:nth-child(3) ul",
-                            "value": "",
-                            "assertion": "toBeVisible"
-                        },
-                        {
-                            "action": "fill",
-                            "selector": "#registration > div:nth-child(3) > div:nth-child(3) input",
-                            "value": "France",
-                            "assertion": ""
-                        },
-                        {
-                            "action": "click",
-                            "selector": "#registration ul > li.active",
-                            "value": "",
-                            "assertion": ""
-                        },
-                        {
-                            "action": "openDropdown",
-                            "selector": "#registration > div:nth-child(5) > div.col-md-5 > div > div",
-                            "value": "",
-                            "assertion": ""
-                        },
-                        {
-                            "action": "see",
-                            "selector": "#registration > div:nth-child(5) > div.col-md-5 ul",
-                            "value": "",
-                            "assertion": "toBeVisible"
-                        },
-                        {
-                            "action": "click",
-                            "selector": "#registration > div:nth-child(5) > div.col-md-5 ul [data-original-index='1']",
-                            "value": "",
-                            "assertion": ""
-                        },
-                        {
-                            "action": "check",
-                            "selector": "[data-sys-name='Envelope']",
-                            "value": "",
-                            "assertion": ""
-                        },
-                        {
-                            "action": "check",
-                            "selector": "[data-sys-name='UX']",
-                            "value": "",
-                            "assertion": ""
-                        },
-                        {
-                            "action": "see",
-                            "selector": "label.error|0",
-                            "value": "Поле обязательно для заполнения",
-                            "assertion": "toHaveText"
-                        },
-                        {
-                            "action": "openDropdown",
-                            "selector": "td:nth-child(3) > div",
-                            "value": "",
-                            "assertion": ""
-                        },
-                        {
-                            "action": "see",
-                            "selector": "td:nth-child(3) ul",
-                            "value": "",
-                            "assertion": "toBeVisible"
-                        },
-                        {
-                            "action": "click",
-                            "selector": "td:nth-child(3) ul [data-original-index='1']",
-                            "value": "",
-                            "assertion": ""
-                        },
-                        {
-                            "action": "fill",
-                            "selector": "[name='data[correspondence_phones][][phone]']",
-                            "value": "+33123456789",
-                            "assertion": ""
-                        },
-                        {
-                            "action": "click",
-                            "selector": "#buttonEditCorrspondece",
-                            "value": "",
-                            "assertion": ""
-                        },
-                        {
-                            "action": "see",
-                            "selector": "label.error|0",
-                            "value": "Введите данные",
-                            "assertion": "toHaveText"
-                        },
-                        {
-                            "action": "see",
-                            "selector": "label.error|1",
-                            "value": "Введите данные",
-                            "assertion": "toHaveText"
-                        },
-                        {
-                            "action": "see",
-                            "selector": "label.error|2",
-                            "value": "Введите данные",
-                            "assertion": "toHaveText"
-                        },
-                        {
-                            "action": "see",
-                            "selector": "label.error|3",
-                            "value": "Введите данные",
-                            "assertion": "toHaveText"
-                        },
-                        {
-                            "action": "see",
-                            "selector": "label.error|4",
-                            "value": "Введите данные",
-                            "assertion": "toHaveText"
-                        },
-                        {
-                            "action": "fill",
-                            "selector": "#SenderFName",
-                            "value": "Costa Rodriguez",
-                            "assertion": ""
-                        },
-                        {
-                            "action": "fill",
-                            "selector": "#DestinationFName",
-                            "value": "Mibombo Luis",
-                            "assertion": ""
-                        },
-                        {
-                            "action": "fill",
-                            "selector": "#DestinationAddress",
-                            "value": "Bomboclat Street 69",
-                            "assertion": ""
-                        },
-                        {
-                            "action": "fill",
-                            "selector": "#DestinationCity",
-                            "value": "Paris",
-                            "assertion": ""
-                        },
-                        {
-                            "action": "fill",
-                            "selector": "#DestinationZip",
-                            "value": "75001",
-                            "assertion": ""
-                        },
-                        {
-                            "action": "click",
-                            "selector": "#buttonEditCorrspondece",
-                            "value": "",
-                            "assertion": ""
-                        },
-                        {
-                            "action": "see",
-                            "selector": "div.errorMessage.hiddenArea > p",
-                            "value": "Вложения обязательны для заполнения",
-                            "assertion": "toHaveText"
-                        },
-                        {
-                            "action": "fill",
-                            "selector": "[name='data[attachments][0][description]']",
-                            "value": "Important documents",
-                            "assertion": ""
-                        },
-                        {
-                            "action": "fill",
-                            "selector": "[name='data[attachments][0][quantity]']",
-                            "value": "3",
-                            "assertion": ""
-                        },
-                        {
-                            "action": "fill",
-                            "selector": "[name='data[attachments][0][weight]']",
-                            "value": "10",
-                            "assertion": ""
-                        },
-                        {
-                            "action": "fill",
-                            "selector": "[name='data[attachments][0][price]']",
-                            "value": "15",
-                            "assertion": ""
-                        },
-                        {
-                            "action": "fill",
-                            "selector": "[name='data[attachments][0][tn_ved_group_code]']",
-                            "value": "252728",
-                            "assertion": ""
-                        },
-                        {
-                            "action": "click",
-                            "selector": "#buttonEditCorrspondece",
-                            "value": "",
-                            "assertion": ""
-                        },
-                        {
-                            "action": "see",
-                            "selector": "div.errorMessage.hiddenArea > p",
-                            "value": "ERR_FIELD_WIDTH_REQUIRED",
-                            "assertion": "toHaveText"
-                        },
-                        {
-                            "action": "fill",
-                            "selector": "[name='data[length]']",
-                            "value": "7",
-                            "assertion": ""
-                        },
-                        {
-                            "action": "fill",
-                            "selector": "[name='data[width]']",
-                            "value": "7",
-                            "assertion": ""
-                        },
-                        {
-                            "action": "fill",
-                            "selector": "[name='data[height]']",
-                            "value": "7",
-                            "assertion": ""
-                        },
-                        {
-                            "action": "click",
-                            "selector": "#buttonEditCorrspondece",
-                            "value": "",
-                            "assertion": ""
-                        },
-                        {
-                            "action": "see",
-                            "selector": "#correspondenceOutgoingTable",
-                            "value": "",
-                            "assertion": "toBeVisible"
-                        },
-                        {
-                            "action": "barecodeAssign",
-                            "selector": "",
-                            "value": ""
-                        }
-                    ]
-                },
-                {
-                    "type": "test",
-                    "testCategory": "UI",
-                    "name": "@KepRegression UX FR Dispatches create",
-                    "steps": [
-                        {
-                            "action": "createDispatchService",
-                            "selector": "",
-                            "value": "{                 \"recepitCountry\": \"France\",                 \"receptionCenter\": \"ROISSY CDG\",                 \"dispatchCategory\": \"B\",                 \"typeMail\": \"UX\",                 \"sendClass\": \"U\",             }"
-                        }
-                    ]
-                },
-                {
-                    "type": "test",
-                    "testCategory": "UI",
-                    "name": "@KepRegression UX FR Bag create",
-                    "method": "POST",
-                    "endpoint": "",
-                    "stopOnFailure": false,
-                    "haveFields": [],
-                    "steps": [
-                        {
-                            "action": "createBag",
-                            "selector": "",
-                            "value": "{                 \"recepitCountry\": \"France\",                 \"typeMail\": \"UX\",             }"
-                        }
-                    ]
-                },
-                {
-                    "type": "test",
-                    "testCategory": "UI",
-                    "name": "@KepRegression UX FR Bags packing",
-                    "method": "POST",
-                    "endpoint": "",
-                    "stopOnFailure": false,
-                    "haveFields": [],
-                    "steps": [
-                        {
-                            "action": "bagsPacking",
-                            "selector": "",
-                            "value": ""
-                        }
-                    ]
-                },
-                {
-                    "type": "test",
-                    "testCategory": "UI",
-                    "name": "@KepRegression UX FR Dispatch packing",
-                    "method": "POST",
-                    "endpoint": "",
-                    "stopOnFailure": false,
-                    "haveFields": [],
-                    "steps": [
-                        {
-                            "action": "dispatchsPacking",
-                            "selector": "",
-                            "value": ""
+                            "type": "test",
+                            "testCategory": "UI",
+                            "name": "@KepRegression UX FR Dispatch packing",
+                            "method": "POST",
+                            "endpoint": "",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "steps": [
+                                {
+                                    "action": "dispatchsPacking",
+                                    "selector": "",
+                                    "value": ""
+                                }
+                            ]
                         }
                     ]
                 }
@@ -487,6 +469,133 @@
                             },
                             "action": "PACK_DISPATCH",
                             "expectedStatus": 200
+                        }
+                    ]
+                },
+                {
+                    "type": "suite",
+                    "name": "Consignment API",
+                    "children": [
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "GET Consigment",
+                            "method": "GET",
+                            "endpoint": "/API/consignment/{consignment_code}",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "params": {
+                                "consignment_code": "KEPSGCON29446666630627903"
+                            },
+                            "expectedStatus": 200
+                        }
+                    ]
+                },
+                {
+                    "type": "suite",
+                    "name": "CN from Dispatch / Bags",
+                    "children": [
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Corr CN -> RU UX",
+                            "method": "POST",
+                            "endpoint": "/API/correspondence",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "body": {
+                                "sender_country_code": "CN",
+                                "service_code": "ru_a_ux_rumowv",
+                                "attachments_currency_code": "RUB",
+                                "attachments": [
+                                    {
+                                        "country_of_origin": "CN"
+                                    }
+                                ],
+                                "attachments_type": 1,
+                                "aliases": []
+                            },
+                            "expectedStatus": 200,
+                            "action": "CREATE_CORR"
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Dispatch UX",
+                            "method": "POST",
+                            "endpoint": "/API/dispatch",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "expectedStatus": 201,
+                            "body": {
+                                "service_code": "ru_a_ux_rumowa",
+                                "logistic_code": "KEPBKLGT000044",
+                                "sent_date": "2026-02-25"
+                            },
+                            "action": "CREATE_DISPATCH"
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Bag UX",
+                            "method": "POST",
+                            "endpoint": "/API/bag",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "expectedStatus": 201,
+                            "action": "CREATE_BAG_SERIAL",
+                            "body": {
+                                "dispatch_code": "",
+                                "stamp_number": "bag123",
+                                "is_final": 1,
+                                "weight": 0,
+                                "weight_net": 0,
+                                "unregistered_items_count": 0,
+                                "mail_format": "X",
+                                "correspondence": []
+                            }
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Pack bag",
+                            "method": "PATCH",
+                            "endpoint": "/API/bag/{bag_code}/pack",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "expectedStatus": 200,
+                            "action": "PACK_BAG",
+                            "params": {
+                                "bag_code": ""
+                            }
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Pack dispatch",
+                            "method": "PATCH",
+                            "endpoint": "/API/dispatch/{dispatch_code}/pack",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "params": {
+                                "dispatch_code": ""
+                            },
+                            "action": "PACK_DISPATCH_SERIAL",
+                            "expectedStatus": 200
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Get Dispatch info",
+                            "method": "GET",
+                            "endpoint": "/API/dispatch/{dispatch_code}",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "action": "GET_DISPATCH_INFO_CNs",
+                            "expectedStatus": 200,
+                            "params": {
+                                "dispatch_code": ""
+                            }
                         }
                     ]
                 }

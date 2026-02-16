@@ -1,6 +1,6 @@
 import { faker } from '@faker-js/faker';
 
-// Экспортируем хранилище, чтобы оно было доступно везде
+
 export const apiStorage = {
     batch_uuid: "",
     item_uuids: [] as string[],
@@ -9,7 +9,32 @@ export const apiStorage = {
     bag_codes: [] as string[],
     correspondence_codes: [] as string[],
     current_dispatch_bag_count: 0,
-    dispatch_code_for_packing: [] as string[]
+    dispatch_code_for_packing: [] as string[],
+    data_to_verify: {
+        CN31: {
+            impc_from_code: "",
+            impc_to_code: "",
+            service_code: {
+                category: "",
+                subclass: ""
+            },
+        },
+        CN33: {
+
+        },
+        CN35: {
+
+        },
+        CN36: {
+
+        },
+        CN38: {
+
+        },
+        CN45: {
+
+        }
+    }
 };
 
 const generateRandomAttachment = () => ({
@@ -129,9 +154,27 @@ export const apiActions: Record<string, {
         after: (res) => { apiStorage.bag_codes.push(res.bag_code); }
     },
     'PACK_BAG': { before: (body, params) => { params.bag_code = apiStorage.bag_codes.shift(); } },
-    'PACK_DISPATCH': { before: (body, params) => { 
-            console.log(apiStorage);
-        params.dispatch_code = apiStorage.dispatch_codes.shift(); } },
+    'PACK_DISPATCH': {
+        before: (body, params) => {
+
+            params.dispatch_code = apiStorage.dispatch_codes.shift();
+        }
+    },
+    'PACK_DISPATCH_SERIAL': {
+        before: (body, params) => {
+            params.dispatch_code = apiStorage.dispatch_codes[0];
+        }
+    },
+    'GET_DISPATCH_INFO_CNs': {
+        before: (body, params) => {
+            params.dispatch_code = apiStorage.dispatch_codes.shift();
+        },
+        after: (res) => {
+            console.log(res);
+
+          
+        }
+    },
     'LOAD_DISPATCH': {
         after: (res) => {
             apiStorage.dispatch_codes.push(res.dispatch_code);

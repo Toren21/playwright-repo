@@ -38,7 +38,7 @@ const buildHybridTests = (nodes: any[]) => {
                 test.info().annotations.push({ type: 'important', description: 'Stop execution on failure' });
             }
 
-            test.setTimeout(180 * 1000 * (node.iterations || 1));
+            test.setTimeout(30 * 1000 * (node.iterations || 1));
 
             if (node.testCategory === 'UI') {
                 const uiConfig = testData.authData.ui;
@@ -68,13 +68,28 @@ const buildHybridTests = (nodes: any[]) => {
                                 if (action?.before) action.before(body, params);
 
                                 let endpoint = node.endpoint;
-                                if (params) Object.keys(params).forEach(key => endpoint = endpoint.replace(`{${key}}`, params[key]));
+                      
+
+                                const queryParams = { ...params };
+
+                                if (queryParams) {
+                                    Object.keys(queryParams).forEach(key => {
+                                        const placeholder = `{${key}}`;
+
+                                        if (endpoint.includes(placeholder)) {
+                                            endpoint = endpoint.replace(placeholder, queryParams[key]);
+
+                                            delete queryParams[key];
+                                        }
+                                    });
+                                }
 
                                 const response = await (request as any)[(node.method || 'POST').toLowerCase()](
                                     `${apiConfig.baseUrl}${endpoint}`,
                                     {
                                         data: body,
-                                        params,
+                            
+                                        params: queryParams,
                                         headers: {
                                             'Authorization': `Bearer ${process.env.AUTH_TOKEN}`,
                                             'Accept': 'application/json'
