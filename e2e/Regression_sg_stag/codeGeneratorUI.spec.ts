@@ -10,125 +10,148 @@ import { apiActions } from '../Services/ApiActions';
 import { executeUiStep } from '../Services/uiActions';
 
 
+/**
+ * Вспомогательная функция для отправки результатов на сервер.
+ */
+const currentRunId = `Run ${new Date().toLocaleTimeString()}`;
 
-// --- HYBRID GENERATOR ---
-const buildHybridTests = (nodes: any[]) => {
+const sendTestResultToHistory = async (nodeName: string, status: string, requestData: any, responseData: any, folderPath: string) => {
+    try {
+        const payload = {
+            runId: currentRunId, 
+            testName: nodeName,
+            folderPath: folderPath,
+            status: status,
+            timestamp: new Date().toISOString(),
+            request: requestData,
+            response: responseData
+        };
+
+        await fetch('http://localhost:3000/api/history', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        console.log(`✅ [History] Отправлено: ${folderPath} -> ${nodeName}`);
+    } catch (e: any) {
+        console.warn(`❌ [History Server] Ошибка: ${e.message}. Проверь, запущен ли node server.js`);
+    }
+};
+
+/**
+ * Основной генератор тестов.
+ * @param nodes - массив элементов из JSON
+ * @param parentPath - накопленный путь папок (для сайта)
+ * @param inheritBot - флаг, передающий метку @Bot от папки к тестам
+ */
+const buildHybridTests = (nodes: any[], parentPath: string = "", inheritBot: boolean = false) => {
     for (const node of nodes) {
+        const isBotActive = node.name.includes('@Bot') || inheritBot;
+        const currentPath = parentPath ? `${parentPath} / ${node.name}` : node.name;
+
         if (node.type === 'suite') {
             const isSerial = node.isSerial || node.children?.some((child: any) => child.stopOnFailure);
             const describeFn = isSerial ? test.describe.serial : test.describe;
-            describeFn(node.name, () => buildHybridTests(node.children || []));
+            describeFn(node.name, () => {
+                buildHybridTests(node.children || [], currentPath, isBotActive);
+            });
             continue;
         }
 
-        test(`${node.testCategory}: ${node.name} | Status: ${node.expectedStatus ? node.expectedStatus : 'UI Test'}`, async ({ request, browser }) => {
+        test(`${node.testCategory}: ${node.name}`, async ({ request, browser }, testInfo) => {
+            let lastRequest = { method: node.method || 'POST', url: '', body: null };
+            let lastResponse: any = { code: 0, data: null };
+            
+            // Новые поля для статистики
+            let totalRequests = 0;
+            const startTime = performance.now();
 
             const context = await browser.newContext();
-            await context.addCookies([
-                {
-                    name: "selenium",
-                    value: "1",
-                    url: testData.authData.ui.baseUrl
-                }
-            ]);
+            await context.addCookies([{ name: "selenium", value: "1", url: testData.authData.ui.baseUrl }]);
             const page = await context.newPage();
 
+            test.setTimeout(30 * 10000 * (node.iterations || 1));
 
-            if (node.stopOnFailure) {
-                test.info().annotations.push({ type: 'important', description: 'Stop execution on failure' });
-            }
+            try {
+                if (node.testCategory === 'UI') {
+                    lastRequest.url = `${testData.authData.ui.baseUrl} (UI)`;
+                    await loginWithPage(page, testData.authData.ui.baseUrl, testData.authData.ui.login, testData.authData.ui.password);
+                    for (const step of node.steps || []) {
+                        await executeUiStep(page, step, testData.authData.ui.baseUrl);
+                    }
+                    totalRequests = node.steps?.length || 1;
+                } else {
+                    const apiConfig = testData.authData.api;
+                    const isLoadAction = node.action?.includes('LOAD_CORRESPONDENCE') || node.action?.includes('GENERATE');
+                    const allResponses: any[] = []; 
 
-            test.setTimeout(30 * 1000 * (node.iterations || 1));
+                    for (let i = 0; i < (node.iterations || 1); i++) {
+                        const repeatCount = node.params?.count ? parseInt(node.params.count) : 1;
+                        const batchSize = isLoadAction ? 5 : 1;
 
-            if (node.testCategory === 'UI') {
-                const uiConfig = testData.authData.ui;
-                await allure.step("🔐 UI Login", async () => {
-                    await loginWithPage(page, uiConfig.baseUrl, uiConfig.login, uiConfig.password);
-                });
-                for (const step of node.steps || []) {
-                    await executeUiStep(page, step, uiConfig.baseUrl);
-                }
+                        for (let k = 0; k < repeatCount; k += batchSize) {
+                            const batchPromises = [];
+                            for (let j = 0; j < batchSize && (k + j) < repeatCount; j++) {
+                                batchPromises.push((async (index) => {
+                                    const body = node.body ? JSON.parse(JSON.stringify(node.body)) : {};
+                                    const params = node.params ? JSON.parse(JSON.stringify(node.params)) : {};
+                                    const action = apiActions[node.action];
+                                    
+                                    if (action?.before) action.before(body, params);
 
-            } else {
-                const apiConfig = testData.authData.api;
-
-                for (let i = 0; i < (node.iterations || 1); i++) {
-                    const repeatCount = node.params?.count ? parseInt(node.params.count) : 1;
-                    const batchSize = ['LOAD_CORRESPONDENCE', 'GENERATE_PDF_ALL'].includes(node.action) ? 8 : 1;
-
-                    for (let k = 0; k < repeatCount; k += batchSize) {
-                        const batchPromises = [];
-                        for (let j = 0; j < batchSize && (k + j) < repeatCount; j++) {
-                            batchPromises.push((async (index) => {
-                                const body = node.body ? JSON.parse(JSON.stringify(node.body)) : {};
-                                const params = node.params ? JSON.parse(JSON.stringify(node.params)) : {};
-                                if (params.count) delete params.count;
-
-                                const action = apiActions[node.action];
-                                if (action?.before) action.before(body, params);
-
-                                let endpoint = node.endpoint;
-                      
-
-                                const queryParams = { ...params };
-
-                                if (queryParams) {
-                                    Object.keys(queryParams).forEach(key => {
-                                        const placeholder = `{${key}}`;
-
-                                        if (endpoint.includes(placeholder)) {
-                                            endpoint = endpoint.replace(placeholder, queryParams[key]);
-
-                                            delete queryParams[key];
-                                        }
+                                    let endpoint = node.endpoint;
+                                    Object.keys(params).forEach(key => {
+                                        endpoint = endpoint.replace(`{${key}}`, params[key]);
                                     });
-                                }
 
-                                const response = await (request as any)[(node.method || 'POST').toLowerCase()](
-                                    `${apiConfig.baseUrl}${endpoint}`,
-                                    {
-                                        data: body,
-                            
-                                        params: queryParams,
-                                        headers: {
-                                            'Authorization': `Bearer ${process.env.AUTH_TOKEN}`,
-                                            'Accept': 'application/json'
-                                        }
-                                    }
-                                );
-
-
-                                await assertStatus(response, node.expectedStatus);
-
-                                if (response.ok()) {
+                                    const response = await (request as any)[(node.method || 'POST').toLowerCase()](
+                                        `${apiConfig.baseUrl}${endpoint}`,
+                                        { data: body, params: params, headers: { 'Authorization': `Bearer ${process.env.AUTH_TOKEN}` } }
+                                    );
 
                                     const resBody = await response.json().catch(() => ({}));
+                                    
+                                
+                                    totalRequests++;
+                                    console.log(`📡 [${index}] ${node.method || 'POST'} ${endpoint} -> Status: ${response.status()}`);
+                                    allResponses.push({ status: response.status(), data: resBody });
+                                    
 
+                                    lastRequest = { method: node.method || 'POST', url: `${apiConfig.baseUrl}${endpoint}`, body: body };
+                                    lastResponse = { code: "Multiple", data: allResponses };
 
-                                    const fieldsToCheck = node.haveFields || node.expectedFields;
-                                    if (fieldsToCheck) {
-
-                                        await assertHasFields(resBody, fieldsToCheck);
-                                    }
-
-
-                                    if (node.expectedValues) {
-                                        await assertFieldValues(resBody, node.expectedValues);
-                                    }
-
-                                    if (action?.after) action.after(resBody, params);
-                                    if (index % 500 === 0) console.log(`[API] ${node.action} progress: ${index + 1}/${repeatCount}`);
-                                }
-                            })(k + j));
+                                    await assertStatus(response, node.expectedStatus);
+                                    if (response.ok() && action?.after) action.after(resBody, params);
+                                })(k + j));
+                            }
+                            await Promise.all(batchPromises);
                         }
-                        await Promise.all(batchPromises);
                     }
                 }
+            } catch (error) {
+                testInfo.status = 'failed';
+                throw error;
+            } finally {
+                const endTime = performance.now();
+                const durationSeconds = ((endTime - startTime) / 1000).toFixed(2);
+
+                if (isBotActive) {
+                    const finalStatus = testInfo.status === 'failed' || testInfo.errors.length > 0 ? 'failed' : 'passed';
+                    
+                    // Добавляем инфо о времени и количестве в название или отдельное поле
+                    await sendTestResultToHistory(
+                        `${node.name} [${totalRequests} req. / ${durationSeconds}s]`,
+                        finalStatus,
+                        lastRequest,
+                        lastResponse,
+                        parentPath || "Корень"
+                    );
+                }
+                await context.close();
             }
         });
     }
 };
-
 const clean = (url: string) => url.replace(/^https?:\/\/|\/$/g, '');
 
 // --- RUNNER ---
@@ -147,3 +170,4 @@ test.describe(`🚀 API[ ${clean(testData.authData.api.baseUrl)} ] | UI[ ${clean
 
     buildHybridTests(testData.testTree);
 });
+

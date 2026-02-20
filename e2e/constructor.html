@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Test Constructor Pro (Hybrid + Evaluate)</title>
+    <title>Test Constructor Pro (Fixed)</title>
     <style>
         :root {
             --bg: #1e1e1e;
@@ -56,25 +56,10 @@
             opacity: 0.9;
         }
 
-        .btn-new {
-            background: var(--success);
-            color: white;
-        }
-
-        .btn-connect {
-            background: var(--warning);
-            color: #000;
-        }
-
-        .btn-save {
-            background: var(--accent);
-            color: white;
-        }
-
-        .btn-secondary {
-            background: #444;
-            color: white;
-        }
+        .btn-new { background: var(--success); color: white; }
+        .btn-connect { background: var(--warning); color: #000; }
+        .btn-save { background: var(--accent); color: white; }
+        .btn-secondary { background: #444; color: white; }
 
         .btn-add {
             background: #444;
@@ -84,26 +69,9 @@
             border: 1px solid #555;
         }
 
-        .btn-del {
-            background: var(--danger);
-            color: white;
-            padding: 4px 8px;
-            margin-left: 5px;
-        }
-
-        .btn-copy {
-            background: var(--copy);
-            color: white;
-            padding: 4px 8px;
-            margin-left: 5px;
-        }
-
-        .btn-paste {
-            background: var(--success);
-            color: white;
-            font-size: 11px;
-            margin-right: 5px;
-        }
+        .btn-del { background: var(--danger); color: white; padding: 4px 8px; margin-left: 5px; }
+        .btn-copy { background: var(--copy); color: white; padding: 4px 8px; margin-left: 5px; }
+        .btn-paste { background: var(--success); color: white; font-size: 11px; margin-right: 5px; }
 
         .node {
             margin-left: 20px;
@@ -116,44 +84,15 @@
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
         }
 
-        .type-suite {
-            border-left-color: var(--warning);
-        }
+        .type-suite { border-left-color: var(--warning); }
+        .type-test-api { border-left-color: var(--accent); }
+        .type-test-ui { border-left-color: var(--ui-accent); }
 
-        .type-test-api {
-            border-left-color: var(--accent);
-        }
+        .grid-3 { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 10px; margin-bottom: 10px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+        .grid-auth { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; background: #2a2a2a; padding: 10px; border-radius: 4px; }
 
-        .type-test-ui {
-            border-left-color: var(--ui-accent);
-        }
-
-        .grid-3 {
-            display: grid;
-            grid-template-columns: 1fr 2fr 1fr;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-
-        .grid-auth {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            background: #2a2a2a;
-            padding: 10px;
-            border-radius: 4px;
-        }
-
-        input,
-        select,
-        textarea {
+        input, select, textarea {
             background: var(--input-bg);
             border: 1px solid var(--border);
             color: white;
@@ -165,10 +104,7 @@
             font-size: 13px;
         }
 
-        textarea {
-            min-height: 80px;
-            resize: vertical;
-        }
+        textarea { min-height: 80px; resize: vertical; }
 
         label {
             display: block;
@@ -197,18 +133,9 @@
             color: white;
         }
 
-        .category-btn.active {
-            opacity: 1;
-            font-weight: bold;
-        }
-
-        .api-active {
-            background: var(--accent);
-        }
-
-        .ui-active {
-            background: var(--ui-accent);
-        }
+        .category-btn.active { opacity: 1; font-weight: bold; }
+        .api-active { background: var(--accent); }
+        .ui-active { background: var(--ui-accent); }
 
         .tags-container {
             display: flex;
@@ -232,29 +159,10 @@
             gap: 5px;
         }
 
-        .tag span {
-            cursor: pointer;
-            font-weight: bold;
-            opacity: 0.7;
-        }
-
-        .collapsed .content-body {
-            display: none;
-        }
-
-        .header {
-            display: flex;
-            align-items: center;
-            width: 100%;
-            margin-bottom: 5px;
-        }
-
-        .textarea-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 3px;
-        }
+        .tag span { cursor: pointer; font-weight: bold; opacity: 0.7; }
+        .collapsed .content-body { display: none; }
+        .header { display: flex; align-items: center; width: 100%; margin-bottom: 5px; }
+        .textarea-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
 
         .btn-format {
             background: #444;
@@ -265,61 +173,16 @@
             border-radius: 3px;
             cursor: pointer;
         }
+        .btn-format:hover { background: #555; }
 
-        .btn-format:hover {
-            background: #555;
-        }
+        .grid-3-area { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+        .expander { cursor: pointer; margin-right: 10px; font-weight: bold; color: var(--warning); width: 15px; text-align: center; }
+        .step-row { background: #2d2d2d; padding: 10px; border-radius: 4px; border: 1px solid #3d3d3d; margin-bottom: 5px; }
 
-        .grid-3-area {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 10px;
-        }
-
-        .expander {
-            cursor: pointer;
-            margin-right: 10px;
-            font-weight: bold;
-            color: var(--warning);
-            width: 15px;
-            text-align: center;
-        }
-
-        .step-row {
-            background: #2d2d2d;
-            padding: 10px;
-            border-radius: 4px;
-            border: 1px solid #3d3d3d;
-            margin-bottom: 5px;
-        }
-
-        hr {
-            border: 0;
-            border-top: 1px solid #333;
-            margin: 20px 0;
-        }
-
-        .section-title {
-            font-size: 12px;
-            color: var(--warning);
-            margin-bottom: 10px;
-            border-bottom: 1px solid #444;
-            padding-bottom: 5px;
-        }
-
-        .chk-wrap {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 11px;
-            color: #aaa;
-            margin-right: 10px;
-        }
-
-        .chk-wrap input {
-            width: auto;
-            margin: 0;
-        }
+        hr { border: 0; border-top: 1px solid #333; margin: 20px 0; }
+        .section-title { font-size: 12px; color: var(--warning); margin-bottom: 10px; border-bottom: 1px solid #444; padding-bottom: 5px; }
+        .chk-wrap { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #aaa; margin-right: 10px; }
+        .chk-wrap input { width: auto; margin: 0; }
     </style>
 </head>
 
@@ -351,6 +214,10 @@
         };
         let fileHandle = null;
         let clipboard = null;
+
+        // --- Helpers для определения типа в буфере обмена ---
+        const isClipboardNode = () => clipboard && (clipboard.type === 'suite' || clipboard.type === 'test');
+        const isClipboardStep = () => clipboard && clipboard.action !== undefined;
 
         function createNewProject() {
             jsonData = { authData: { api: { login: '', password: '', endpoint: '', baseUrl: '' }, ui: { login: '', password: '', baseUrl: '' } }, testTree: [] };
@@ -402,7 +269,8 @@
             addSuiteBtn.onclick = () => { jsonData.testTree.push({ type: 'suite', name: 'New Suite', children: [] }); renderApp(); };
             btnRow.appendChild(addSuiteBtn);
 
-            if (clipboard && !clipboard.selector) {
+            // Кнопка вставки в корень (только для Suites/Tests)
+            if (isClipboardNode()) {
                 const pasteBtn = document.createElement('button');
                 pasteBtn.className = 'btn-paste';
                 pasteBtn.innerText = '📥 Вставить в корень';
@@ -471,7 +339,7 @@
                 <div style="margin-top:10px">
                     <button class="btn-add add-t">+ Тест</button>
                     <button class="btn-add add-s">+ Папка</button>
-                    ${clipboard && !clipboard.selector ? `<button class="btn-paste">📥 Вставить сюда</button>` : ''}
+                    ${isClipboardNode() ? `<button class="btn-paste">📥 Вставить сюда</button>` : ''}
                 </div>
             </div>
         `;
@@ -481,7 +349,10 @@
             el.querySelector('.btn-del').onclick = () => { if (confirm('Удалить папку?')) { parentList.splice(idx, 1); renderApp(); } };
             el.querySelector('.add-t').onclick = () => { if (!node.children) node.children = []; node.children.push({ type: 'test', testCategory: 'API', name: 'New Test', method: 'POST', endpoint: '', stopOnFailure: false }); renderApp(); };
             el.querySelector('.add-s').onclick = () => { if (!node.children) node.children = []; node.children.push({ type: 'suite', name: 'Folder', children: [] }); renderApp(); };
-            if (el.querySelector('.btn-paste')) el.querySelector('.btn-paste').onclick = () => { node.children.push(JSON.parse(JSON.stringify(clipboard))); renderApp(); };
+            
+            const pBtn = el.querySelector('.btn-paste');
+            if (pBtn) pBtn.onclick = () => { node.children.push(JSON.parse(JSON.stringify(clipboard))); renderApp(); };
+            
             renderList(node.children, el.querySelector('.children-box'));
         }
 
@@ -510,9 +381,17 @@
             el.querySelector('.ui-btn').onclick = () => { node.testCategory = 'UI'; renderApp(); };
             el.querySelector('.name-inp').oninput = e => node.name = e.target.value;
             el.querySelector('.expander').onclick = () => { node._collapsed = !node._collapsed; renderApp(); };
-            el.querySelector('.btn-copy').onclick = () => { clipboard = JSON.parse(JSON.stringify(node)); showStatus("Тест скопирован", "success"); renderApp(); };
+            
+            // Копирование ВСЕГО теста
+            el.querySelector('.btn-copy').onclick = () => { 
+                clipboard = JSON.parse(JSON.stringify(node)); 
+                showStatus("Тест скопирован", "success"); 
+                renderApp(); 
+            };
+            
             el.querySelector('.btn-del').onclick = () => { parentList.splice(idx, 1); renderApp(); };
             el.querySelector('.stop-chk').onchange = e => node.stopOnFailure = e.target.checked;
+            
             if (node.testCategory === 'API') bindApiEvents(el, node);
             else bindUiEvents(el, node);
         }
@@ -549,7 +428,7 @@
             <div class="steps-list"></div>
             <div style="margin-top:10px">
                 <button class="btn-add add-step" style="background:var(--ui-accent); color:white;">+ Шаг</button>
-                ${clipboard && clipboard.selector ? `<button class="btn-paste paste-top-step">📥 В начало</button>` : ''}
+                ${isClipboardStep() ? `<button class="btn-paste paste-top-step">📥 В начало</button>` : ''}
             </div>
         `;
         }
@@ -562,19 +441,14 @@
             el.querySelector('.act-inp').oninput = e => node.action = e.target.value;
             el.querySelector('.stat-inp').oninput = e => node.expectedStatus = parseInt(e.target.value);
 
-            // Универсальная привязка JSON полей
             const setupJsonField = (selector, key) => {
                 const area = el.querySelector(selector);
                 area.oninput = e => {
                     try {
                         node[key] = e.target.value ? JSON.parse(e.target.value) : undefined;
                         area.style.borderColor = '';
-                    } catch {
-                        area.style.borderColor = 'var(--danger)';
-                    }
+                    } catch { area.style.borderColor = 'var(--danger)'; }
                 };
-
-                // Кнопка форматирования
                 const btn = el.querySelector(`.btn-format[data-key="${key}"]`);
                 if (btn) {
                     btn.onclick = () => {
@@ -585,10 +459,7 @@
                                 node[key] = obj;
                                 area.style.borderColor = '';
                             }
-                        } catch (err) {
-                            area.style.borderColor = 'var(--danger)';
-                            alert("Ошибка в JSON: " + err.message);
-                        }
+                        } catch (err) { alert("Ошибка в JSON: " + err.message); }
                     };
                 }
             };
@@ -597,7 +468,6 @@
             setupJsonField('.body-area', 'body');
             setupJsonField('.exp-area', 'expectedValues');
 
-            // Тэги (haveFields)
             const tBox = el.querySelector('.tags-container'), tInp = el.querySelector('.tag-input');
             if (!node.haveFields) node.haveFields = [];
             const drawTags = () => {
@@ -615,6 +485,7 @@
         function bindUiEvents(el, node) {
             const list = el.querySelector('.steps-list');
             if (!node.steps) node.steps = [];
+            
             const pTop = el.querySelector('.paste-top-step');
             if (pTop) pTop.onclick = () => {
                 node.steps.unshift(JSON.parse(JSON.stringify(clipboard)));
@@ -629,7 +500,6 @@
                 row.style.gap = '8px';
                 row.style.marginBottom = '8px';
 
-                // Определяем, является ли действие кастомным
                 const standardActions = ['click', 'fill', 'goto', 'see', 'visible', 'waitFor', 'press', 'evaluate', 'hover', 'check'];
                 const isCustom = s.action && !standardActions.includes(s.action);
 
@@ -653,7 +523,6 @@
                    value="${isCustom ? s.action : ''}">
             
             <input placeholder="Selector" class="s-sel" style="flex: 2; min-width: 150px;" value="${s.selector || ''}">
-            
             <input placeholder="Value / Key" class="s-val" style="flex: 1; min-width: 100px;" value="${s.value || ''}">
             
             <select class="s-ass" style="width: 150px; flex-shrink: 0;">
@@ -669,7 +538,7 @@
             
             <div style="display:flex; gap:4px; flex-shrink: 0; width: 105px; justify-content: flex-end;">
                 <button class="btn-copy btn-step-copy" title="Копировать" style="padding: 4px 8px;">📋</button>
-                ${clipboard && clipboard.selector ? `<button class="btn-paste btn-step-paste" title="Вставить" style="padding: 4px 8px;">📥</button>` : ''}
+                ${isClipboardStep() ? `<button class="btn-paste btn-step-paste" title="Вставить" style="padding: 4px 8px;">📥</button>` : ''}
                 <button class="btn-del btn-step-del" title="Удалить" style="padding: 4px 8px;">✖</button>
             </div>
         `;
@@ -678,15 +547,13 @@
                 const sas = row.querySelector('.s-ass');
                 const customInp = row.querySelector('.s-custom-name');
 
-                // --- КРИТИЧЕСКОЕ ИСПРАВЛЕНИЕ ТУТ ---
-                // Принудительно устанавливаем значение селектов из данных объекта
+                // Логика установки значения select
                 if (isCustom) {
                     sa.value = 'custom';
                 } else {
                     sa.value = s.action || 'click';
                 }
                 sas.value = s.assertion || '';
-                // ----------------------------------
 
                 sa.onchange = e => {
                     if (e.target.value === 'custom') {
@@ -697,7 +564,6 @@
                         s.action = e.target.value;
                     }
                 };
-
                 customInp.oninput = e => { s.action = e.target.value; };
                 row.querySelector('.s-sel').oninput = e => s.selector = e.target.value;
                 row.querySelector('.s-val').oninput = e => s.value = e.target.value;
@@ -734,5 +600,4 @@
         }
     </script>
 </body>
-
 </html>

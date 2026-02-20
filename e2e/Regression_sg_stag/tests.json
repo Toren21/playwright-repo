@@ -380,7 +380,7 @@
             "children": [
                 {
                     "type": "suite",
-                    "name": "Create UX Corr -> Bag Pack",
+                    "name": "Create UX Corr -> Dispatch Pack",
                     "children": [
                         {
                             "type": "test",
@@ -416,7 +416,7 @@
                             "expectedStatus": 201,
                             "body": {
                                 "service_code": "ru_a_ux_rumowv",
-                                "logistic_code": "KEPBKLGT000951",
+                                "logistic_code": "KEPBKLGT000958",
                                 "sent_date": "2026-02-25"
                             },
                             "action": "CREATE_DISPATCH"
@@ -474,20 +474,156 @@
                 },
                 {
                     "type": "suite",
-                    "name": "Consignment API",
+                    "name": "Consignment API CREATE -> DELETE FULL FLOW",
                     "children": [
                         {
                             "type": "test",
                             "testCategory": "API",
-                            "name": "GET Consigment",
+                            "name": "Corr CN -> RU UX",
+                            "method": "POST",
+                            "endpoint": "/API/correspondence",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "body": {
+                                "sender_country_code": "CN",
+                                "service_code": "ru_a_ux_rumowv",
+                                "attachments_currency_code": "RUB",
+                                "attachments": [
+                                    {
+                                        "country_of_origin": "CN"
+                                    }
+                                ],
+                                "attachments_type": 1,
+                                "aliases": []
+                            },
+                            "expectedStatus": 200,
+                            "action": "CREATE_CORR"
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Dispatch UX",
+                            "method": "POST",
+                            "endpoint": "/API/dispatch",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "expectedStatus": 201,
+                            "body": {
+                                "service_code": "ru_a_ux_rumowv",
+                                "logistic_code": "KEPBKLGT000958",
+                                "sent_date": "2026-02-25"
+                            },
+                            "action": "CREATE_DISPATCH"
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Bag UX",
+                            "method": "POST",
+                            "endpoint": "/API/bag",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "expectedStatus": 201,
+                            "action": "CREATE_BAG_SERIAL",
+                            "body": {
+                                "dispatch_code": "",
+                                "stamp_number": "bag123",
+                                "is_final": 1,
+                                "weight": 0,
+                                "weight_net": 0,
+                                "unregistered_items_count": 0,
+                                "mail_format": "X",
+                                "correspondence": []
+                            }
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Pack bag",
+                            "method": "PATCH",
+                            "endpoint": "/API/bag/{bag_code}/pack",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "expectedStatus": 200,
+                            "action": "PACK_BAG_SERIAL",
+                            "params": {
+                                "bag_code": ""
+                            }
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Pack dispatch",
+                            "method": "PATCH",
+                            "endpoint": "/API/dispatch/{dispatch_code}/pack",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "params": {
+                                "dispatch_code": ""
+                            },
+                            "action": "PACK_DISPATCH",
+                            "expectedStatus": 200
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Create Consignation",
+                            "method": "POST",
+                            "endpoint": "/API/consignment",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "action": "CREATE_CONSIGNATION",
+                            "body": {
+                                "service_code": "ru_a_ux_rumowv",
+                                "logistic_code": "KEPBKLGT000958",
+                                "transport_type": "PL",
+                                "transport_number": "TESTO69",
+                                "date_sent": "2026-02-24",
+                                "bags": []
+                            },
+                            "expectedStatus": 201
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Get Consign",
                             "method": "GET",
                             "endpoint": "/API/consignment/{consignment_code}",
                             "stopOnFailure": false,
                             "haveFields": [],
+                            "expectedStatus": 200,
                             "params": {
-                                "consignment_code": "KEPSGCON29446666630627903"
+                                "consignment_code": ""
                             },
-                            "expectedStatus": 200
+                            "action": "GET_CONSIGNMENT_INFO_SERIAL"
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Get Consign List",
+                            "method": "POST",
+                            "endpoint": "/API/consignment/list",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "expectedStatus": 200,
+                            "params": {
+                                "consignment_code": ""
+                            },
+                            "action": "GET_CONSIGMENT_LIST_SERIAL"
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Delete Consignation",
+                            "method": "DELETE",
+                            "endpoint": "/API/consignment/{consignment_code}",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "expectedStatus": 204,
+                            "params": {
+                                "consignment_code": ""
+                            },
+                            "action": "DELETE_CONSIGNATION"
                         }
                     ]
                 },
@@ -595,9 +731,552 @@
                             "expectedStatus": 200,
                             "params": {
                                 "dispatch_code": ""
-                            }
+                            },
+                            "steps": []
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "UI",
+                            "name": "Check All CNs",
+                            "method": "POST",
+                            "endpoint": "",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "steps": []
                         }
                     ]
+                },
+                {
+                    "type": "suite",
+                    "name": "Consignment API CREATE -> UNPACKED DISPATCh",
+                    "children": [
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Corr CN -> RU UX",
+                            "method": "POST",
+                            "endpoint": "/API/correspondence",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "body": {
+                                "sender_country_code": "CN",
+                                "service_code": "ru_a_ux_rumowv",
+                                "attachments_currency_code": "RUB",
+                                "attachments": [
+                                    {
+                                        "country_of_origin": "CN"
+                                    }
+                                ],
+                                "attachments_type": 1,
+                                "aliases": []
+                            },
+                            "expectedStatus": 200,
+                            "action": "CREATE_CORR"
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Dispatch UX",
+                            "method": "POST",
+                            "endpoint": "/API/dispatch",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "expectedStatus": 201,
+                            "body": {
+                                "service_code": "ru_a_ux_rumowv",
+                                "logistic_code": "KEPBKLGT000958",
+                                "sent_date": "2026-02-25"
+                            },
+                            "action": "CREATE_DISPATCH"
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Bag UX",
+                            "method": "POST",
+                            "endpoint": "/API/bag",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "expectedStatus": 201,
+                            "action": "CREATE_BAG",
+                            "body": {
+                                "dispatch_code": "",
+                                "stamp_number": "bag123",
+                                "is_final": 1,
+                                "weight": 0,
+                                "weight_net": 0,
+                                "unregistered_items_count": 0,
+                                "mail_format": "X",
+                                "correspondence": []
+                            }
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Pack bag",
+                            "method": "PATCH",
+                            "endpoint": "/API/bag/{bag_code}/pack",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "expectedStatus": 200,
+                            "action": "PACK_BAG_SERIAL",
+                            "params": {
+                                "bag_code": ""
+                            }
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Create Consignation",
+                            "method": "POST",
+                            "endpoint": "/API/consignment",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "action": "CREATE_CONSIGNATION",
+                            "body": {
+                                "service_code": "ru_a_ux_rumowv",
+                                "logistic_code": "KEPBKLGT000958",
+                                "transport_type": "PL",
+                                "transport_number": "TESTO69",
+                                "date_sent": "2026-02-24",
+                                "bags": []
+                            },
+                            "expectedStatus": 422
+                        }
+                    ]
+                },
+                {
+                    "type": "suite",
+                    "name": "@Bot Consignment API CREATE -> TWO LOGISTICS",
+                    "children": [
+                        {
+                            "type": "suite",
+                            "name": "Create RU UX Corr -> Dispatch Pack",
+                            "children": [
+                                {
+                                    "type": "test",
+                                    "testCategory": "API",
+                                    "name": "Corr CN -> RU UX",
+                                    "method": "POST",
+                                    "endpoint": "/API/correspondence",
+                                    "stopOnFailure": false,
+                                    "haveFields": [],
+                                    "body": {
+                                        "sender_country_code": "CN",
+                                        "service_code": "ru_a_ux_rumowv",
+                                        "attachments_currency_code": "RUB",
+                                        "attachments": [
+                                            {
+                                                "country_of_origin": "CN"
+                                            }
+                                        ],
+                                        "attachments_type": 1,
+                                        "aliases": []
+                                    },
+                                    "expectedStatus": 200,
+                                    "action": "CREATE_CORR"
+                                },
+                                {
+                                    "type": "test",
+                                    "testCategory": "API",
+                                    "name": "Dispatch UX",
+                                    "method": "POST",
+                                    "endpoint": "/API/dispatch",
+                                    "stopOnFailure": false,
+                                    "haveFields": [],
+                                    "expectedStatus": 201,
+                                    "body": {
+                                        "service_code": "ru_a_ux_rumowv",
+                                        "logistic_code": "KEPBKLGT000958",
+                                        "sent_date": "2026-02-25"
+                                    },
+                                    "action": "CREATE_DISPATCH"
+                                },
+                                {
+                                    "type": "test",
+                                    "testCategory": "API",
+                                    "name": "Bag UX",
+                                    "method": "POST",
+                                    "endpoint": "/API/bag",
+                                    "stopOnFailure": false,
+                                    "haveFields": [],
+                                    "expectedStatus": 201,
+                                    "action": "CREATE_BAG_SERIAL",
+                                    "body": {
+                                        "dispatch_code": "",
+                                        "stamp_number": "bag123",
+                                        "is_final": 1,
+                                        "weight": 0,
+                                        "weight_net": 0,
+                                        "unregistered_items_count": 0,
+                                        "mail_format": "X",
+                                        "correspondence": []
+                                    }
+                                },
+                                {
+                                    "type": "test",
+                                    "testCategory": "API",
+                                    "name": "Pack bag",
+                                    "method": "PATCH",
+                                    "endpoint": "/API/bag/{bag_code}/pack",
+                                    "stopOnFailure": false,
+                                    "haveFields": [],
+                                    "expectedStatus": 200,
+                                    "action": "PACK_BAG",
+                                    "params": {
+                                        "bag_code": ""
+                                    }
+                                },
+                                {
+                                    "type": "test",
+                                    "testCategory": "API",
+                                    "name": "Pack dispatch",
+                                    "method": "PATCH",
+                                    "endpoint": "/API/dispatch/{dispatch_code}/pack",
+                                    "stopOnFailure": false,
+                                    "haveFields": [],
+                                    "params": {
+                                        "dispatch_code": ""
+                                    },
+                                    "action": "PACK_DISPATCH",
+                                    "expectedStatus": 200
+                                }
+                            ]
+                        },
+                        {
+                            "type": "suite",
+                            "name": "Create FR UX Corr -> Dispatch Pack",
+                            "children": [
+                                {
+                                    "type": "test",
+                                    "testCategory": "API",
+                                    "name": "Corr CN -> RU UX",
+                                    "method": "POST",
+                                    "endpoint": "/API/correspondence",
+                                    "stopOnFailure": false,
+                                    "haveFields": [],
+                                    "body": {
+                                        "sender_country_code": "CN",
+                                        "service_code": "fr_a_ux_frroia",
+                                        "attachments_currency_code": "EUR",
+                                        "attachments": [
+                                            {
+                                                "country_of_origin": "CN"
+                                            }
+                                        ],
+                                        "attachments_type": 1,
+                                        "aliases": []
+                                    },
+                                    "expectedStatus": 200,
+                                    "action": "CREATE_CORR"
+                                },
+                                {
+                                    "type": "test",
+                                    "testCategory": "API",
+                                    "name": "Dispatch UX",
+                                    "method": "POST",
+                                    "endpoint": "/API/dispatch",
+                                    "stopOnFailure": false,
+                                    "haveFields": [],
+                                    "expectedStatus": 201,
+                                    "body": {
+                                        "service_code": "fr_a_ux_frroia",
+                                        "logistic_code": "KEPBKLGT000894",
+                                        "sent_date": "2026-02-25"
+                                    },
+                                    "action": "CREATE_DISPATCH"
+                                },
+                                {
+                                    "type": "test",
+                                    "testCategory": "API",
+                                    "name": "Bag UX",
+                                    "method": "POST",
+                                    "endpoint": "/API/bag",
+                                    "stopOnFailure": false,
+                                    "haveFields": [],
+                                    "expectedStatus": 201,
+                                    "action": "CREATE_BAG_SERIAL",
+                                    "body": {
+                                        "dispatch_code": "",
+                                        "stamp_number": "bag123",
+                                        "is_final": 1,
+                                        "weight": 0,
+                                        "weight_net": 0,
+                                        "unregistered_items_count": 0,
+                                        "mail_format": "X",
+                                        "correspondence": []
+                                    }
+                                },
+                                {
+                                    "type": "test",
+                                    "testCategory": "API",
+                                    "name": "Pack bag",
+                                    "method": "PATCH",
+                                    "endpoint": "/API/bag/{bag_code}/pack",
+                                    "stopOnFailure": false,
+                                    "haveFields": [],
+                                    "expectedStatus": 200,
+                                    "action": "PACK_BAG",
+                                    "params": {
+                                        "bag_code": ""
+                                    }
+                                },
+                                {
+                                    "type": "test",
+                                    "testCategory": "API",
+                                    "name": "Pack dispatch",
+                                    "method": "PATCH",
+                                    "endpoint": "/API/dispatch/{dispatch_code}/pack",
+                                    "stopOnFailure": false,
+                                    "haveFields": [],
+                                    "params": {
+                                        "dispatch_code": ""
+                                    },
+                                    "action": "PACK_DISPATCH",
+                                    "expectedStatus": 200
+                                }
+                            ]
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Create Consignation",
+                            "method": "POST",
+                            "endpoint": "/API/consignment",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "action": "CREATE_CONSIGNATION",
+                            "body": {
+                                "service_code": "fr_a_ux_frroia",
+                                "logistic_code": "KEPBKLGT000894",
+                                "transport_type": "PL",
+                                "transport_number": "TESTO69",
+                                "date_sent": "2026-02-24",
+                                "bags": []
+                            },
+                            "expectedStatus": 422
+                        }
+                    ]
+                },
+                {
+                    "type": "suite",
+                    "name": "Consignment API CREATE",
+                    "children": [
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Corr CN -> RU UX",
+                            "method": "POST",
+                            "endpoint": "/API/correspondence",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "body": {
+                                "sender_country_code": "CN",
+                                "service_code": "ru_a_ux_rumowv",
+                                "attachments_currency_code": "RUB",
+                                "attachments": [
+                                    {
+                                        "country_of_origin": "CN"
+                                    }
+                                ],
+                                "attachments_type": 1,
+                                "aliases": []
+                            },
+                            "expectedStatus": 200,
+                            "action": "CREATE_CORR"
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Dispatch UX",
+                            "method": "POST",
+                            "endpoint": "/API/dispatch",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "expectedStatus": 201,
+                            "body": {
+                                "service_code": "ru_a_ux_rumowv",
+                                "logistic_code": "KEPBKLGT000958",
+                                "sent_date": "2026-02-25"
+                            },
+                            "action": "CREATE_DISPATCH"
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Bag UX",
+                            "method": "POST",
+                            "endpoint": "/API/bag",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "expectedStatus": 201,
+                            "action": "CREATE_BAG_SERIAL",
+                            "body": {
+                                "dispatch_code": "",
+                                "stamp_number": "bag123",
+                                "is_final": 1,
+                                "weight": 0,
+                                "weight_net": 0,
+                                "unregistered_items_count": 0,
+                                "mail_format": "X",
+                                "correspondence": []
+                            }
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Pack bag",
+                            "method": "PATCH",
+                            "endpoint": "/API/bag/{bag_code}/pack",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "expectedStatus": 200,
+                            "action": "PACK_BAG_SERIAL",
+                            "params": {
+                                "bag_code": ""
+                            }
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Pack dispatch",
+                            "method": "PATCH",
+                            "endpoint": "/API/dispatch/{dispatch_code}/pack",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "params": {
+                                "dispatch_code": ""
+                            },
+                            "action": "PACK_DISPATCH",
+                            "expectedStatus": 200
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Create Consignation",
+                            "method": "POST",
+                            "endpoint": "/API/consignment",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "action": "CREATE_CONSIGNATION",
+                            "body": {
+                                "service_code": "ru_a_ux_rumowv",
+                                "logistic_code": "KEPBKLGT000958",
+                                "transport_type": "PL",
+                                "transport_number": "TESTO69",
+                                "date_sent": "2026-02-24",
+                                "bags": []
+                            },
+                            "expectedStatus": 201
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "suite",
+            "name": "@Bot2 Api Load Tests",
+            "children": [
+                {
+                    "type": "test",
+                    "testCategory": "API",
+                    "name": "Create Corr Load",
+                    "method": "POST",
+                    "endpoint": "/API/correspondence",
+                    "stopOnFailure": false,
+                    "haveFields": [],
+                    "body": {
+                        "sender_country_code": "CN",
+                        "service_code": "ru_a_ux_rumowv",
+                        "attachments_currency_code": "RUB",
+                        "attachments": [
+                            {
+                                "country_of_origin": "CN"
+                            }
+                        ],
+                        "attachments_type": 1,
+                        "aliases": []
+                    },
+                    "expectedStatus": 200,
+                    "action": "LOAD_CORRESPONDENCE",
+                    "params": {
+                        "count": 100
+                    }
+                },
+                {
+                    "type": "test",
+                    "testCategory": "API",
+                    "name": "Dispatch UX",
+                    "method": "POST",
+                    "endpoint": "/API/dispatch",
+                    "stopOnFailure": false,
+                    "haveFields": [],
+                    "expectedStatus": 201,
+                    "body": {
+                        "service_code": "ru_a_ux_rumowv",
+                        "logistic_code": "KEPBKLGT000958",
+                        "sent_date": "2026-02-25"
+                    },
+                    "action": "LOAD_DISPATCH",
+                    "params": {
+                        "count": 5
+                    }
+                },
+                {
+                    "type": "test",
+                    "testCategory": "API",
+                    "name": "Bag UX",
+                    "method": "POST",
+                    "endpoint": "/API/bag",
+                    "stopOnFailure": false,
+                    "haveFields": [],
+                    "expectedStatus": 201,
+                    "action": "LOAD_BAG",
+                    "body": {
+                        "dispatch_code": "",
+                        "stamp_number": "bag123",
+                        "is_final": 0,
+                        "weight": 0,
+                        "weight_net": 0,
+                        "unregistered_items_count": 0,
+                        "mail_format": "X",
+                        "correspondence": []
+                    },
+                    "params": {
+                        "corr_count": 10,
+                        "bags_per_dispatch": 2,
+                        "count": 10
+                    }
+                },
+                {
+                    "type": "test",
+                    "testCategory": "API",
+                    "name": "Pack All Bags",
+                    "method": "PATCH",
+                    "endpoint": "/API/bag/{bag_code}/pack",
+                    "stopOnFailure": false,
+                    "haveFields": [],
+                    "expectedStatus": 200,
+                    "action": "PACK_ALL_BAGS",
+                    "params": {
+                        "bag_code": "",
+                        "count": 10
+                    }
+                },
+                {
+                    "type": "test",
+                    "testCategory": "API",
+                    "name": "Pack All Dispatches",
+                    "method": "PATCH",
+                    "endpoint": "/API/dispatch/{dispatch_code}/pack",
+                    "stopOnFailure": false,
+                    "haveFields": [],
+                    "params": {
+                        "dispatch_code": "",
+                        "count": 5
+                    },
+                    "action": "PACK_ALL_DISPATCHES",
+                    "expectedStatus": 200
                 }
             ]
         }
