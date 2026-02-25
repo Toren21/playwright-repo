@@ -37,3 +37,4 @@ npx playwright test -g "CREATE_BAG":"Запуск тестов, содержащ
 
 npx playwright test Regression_sg_stag --ui --workers=1 - запуск тестов из раздела регресии
 
+npx playwright test Regression_sg_stag --grep='@Bot1' --workers=1 --project=chromium

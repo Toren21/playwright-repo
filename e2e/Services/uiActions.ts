@@ -18,7 +18,7 @@ export async function executeUiStep(page: Page, step: any, baseUrl: string = '')
 
     let locator: Locator | null = null;
 
- 
+
     if (step.selector) {
         if (step.selector.includes('|')) {
             const [selector, index] = step.selector.split('|');
@@ -40,7 +40,7 @@ export async function executeUiStep(page: Page, step: any, baseUrl: string = '')
                 await locator?.check();
                 break;
             case 'goto':
-                
+                console.log(uiStorage);
                 const url = step.value.startsWith('http') ? step.value : (baseUrl + step.value);
                 await page.goto(url);
                 break;
@@ -95,7 +95,7 @@ export async function executeUiStep(page: Page, step: any, baseUrl: string = '')
                     throw new Error("Не удалось прочитать данные для создания депеши.");
                 }
 
-              
+
                 uiStorage.dispatchCodes = await createDispatch(page, dispatchData, baseUrl);
                 console.log("Dispatch codes saved to uiStorage:", uiStorage.dispatchCodes);
                 break;
@@ -113,18 +113,23 @@ export async function executeUiStep(page: Page, step: any, baseUrl: string = '')
                     throw new Error("Не удалось прочитать данные для создания мешка.");
                 }
 
-           
+
                 uiStorage.bagCode = await createBag(page, bagData, uiStorage, baseUrl);
                 break;
             }
             case 'bagsPacking': {
-               
+
                 await bagsPack(page, baseUrl);
                 break;
             }
             case 'dispatchsPacking': {
-          
+
                 await dispatchesPack(page, baseUrl);
+                break;
+            }
+            case 'fillInput': {
+                await page.locator(step.selector).fill(uiStorage.letterBarecode);
+                
                 break;
             }
         }
