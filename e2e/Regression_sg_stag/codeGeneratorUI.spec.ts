@@ -118,7 +118,7 @@ const buildHybridTests = (nodes: any[], parentPath: string = "", inheritBot: boo
             await context.addCookies([{ name: "selenium", value: "1", url: testData.authData.ui.baseUrl }]);
             const page = await context.newPage();
 
-            test.setTimeout(24 * 3600000 * (node.iterations || 1));
+            test.setTimeout(2 * 30000 * (node.iterations || 1));
           
             try {
                 if (node.testCategory === 'UI') {
