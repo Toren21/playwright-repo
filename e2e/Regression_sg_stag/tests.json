@@ -807,7 +807,7 @@
         },
         {
             "type": "suite",
-            "name": "API Tests",
+            "name": "@Api API Tests",
             "children": [
                 {
                     "type": "suite",
@@ -816,7 +816,7 @@
                         {
                             "type": "test",
                             "testCategory": "API",
-                            "name": "@Api Corr CN -> RU UX",
+                            "name": "Corr CN -> RU UX",
                             "method": "POST",
                             "endpoint": "/API/correspondence",
                             "stopOnFailure": false,
