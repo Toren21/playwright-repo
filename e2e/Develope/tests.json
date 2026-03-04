@@ -41,7 +41,7 @@
                     "expectedStatus": 200,
                     "action": "LOAD_CORRESPONDENCE",
                     "params": {
-                        "count": 100
+                        "count": 10
                     }
                 },
                 {
@@ -60,7 +60,7 @@
                     },
                     "action": "LOAD_DISPATCH",
                     "params": {
-                        "count": 5
+                        "count": 10
                     }
                 },
                 {
@@ -84,9 +84,9 @@
                         "correspondence": []
                     },
                     "params": {
-                        "corr_count": 10,
-                        "bags_per_dispatch": 2,
-                        "count": 10
+                        "corr_count": 1000,
+                        "bags_per_dispatch": 10,
+                        "count": 100
                     }
                 },
                 {
@@ -101,7 +101,7 @@
                     "action": "PACK_ALL_BAGS",
                     "params": {
                         "bag_code": "",
-                        "count": 10
+                        "count": 100
                     }
                 },
                 {
@@ -114,10 +114,34 @@
                     "haveFields": [],
                     "params": {
                         "dispatch_code": "",
-                        "count": 5
+                        "count": 10
                     },
                     "action": "PACK_ALL_DISPATCHES",
                     "expectedStatus": 200
+                }
+            ]
+        },
+        {
+            "type": "suite",
+            "name": "@Dev1 Api Load Tracking",
+            "children": [
+                {
+                    "type": "test",
+                    "testCategory": "API",
+                    "name": "Tracking get by correspondence",
+                    "method": "GET",
+                    "endpoint": "/API/tracking/{barcode}",
+                    "stopOnFailure": false,
+                    "haveFields": [
+                        "events",
+                        "events.0.event_code"
+                    ],
+                    "params": {
+                        "barcode": "",
+                        "count": 75000
+                    },
+                    "expectedStatus": 200,
+                    "action": "TRACK_GET"
                 }
             ]
         }

@@ -119,7 +119,7 @@ const buildHybridTests = (nodes: any[], parentPath: string = "", inheritBot: boo
             const page = await context.newPage();
 
             test.setTimeout(24 * 3600000 * (node.iterations || 1));
-          
+
             try {
                 if (node.testCategory === 'UI') {
                     lastRequest.url = `${testData.authData.ui.baseUrl} (UI)`;
@@ -130,7 +130,7 @@ const buildHybridTests = (nodes: any[], parentPath: string = "", inheritBot: boo
                     totalRequests = node.steps?.length || 1;
                 } else {
                     const apiConfig = testData.authData.api;
-                    const isLoadAction = node.action?.includes('LOAD_CORRESPONDENCE') || node.action?.includes('GENERATE');
+                    const isLoadAction = node.action?.includes('TRACK_GET') || node.action?.includes('GENERATE');
 
                     for (let i = 0; i < (node.iterations || 1); i++) {
                         const repeatCount = node.params?.count ? parseInt(node.params.count) : 1;
@@ -144,7 +144,10 @@ const buildHybridTests = (nodes: any[], parentPath: string = "", inheritBot: boo
                                     const params = node.params ? JSON.parse(JSON.stringify(node.params)) : {};
                                     const action = apiActions[node.action];
 
-                                    if (action?.before) action.before(body, params);
+                                    //if (action?.before) action.before(body, params);
+                                    if (action?.before) {
+                                        await action.before(body, params, request); // Добавляем await и передаем request
+                                    }
 
                                     let endpoint = node.endpoint;
                                     Object.keys(params).forEach(key => {
@@ -158,7 +161,7 @@ const buildHybridTests = (nodes: any[], parentPath: string = "", inheritBot: boo
                                         {
                                             data: body,
                                             params: params,
-                                            headers: { 
+                                            headers: {
                                                 'Authorization': `Bearer ${process.env.AUTH_TOKEN}`,
                                                 'Content-Type': 'application/json',
                                                 'accept': 'application/json'
@@ -182,7 +185,7 @@ const buildHybridTests = (nodes: any[], parentPath: string = "", inheritBot: boo
 
                                         const titleMatch = rawText.match(/<title>(.*?)<\/title>/i);
                                         const errorTitle = titleMatch ? titleMatch[1] : "HTML Error Page";
-                                        
+
                                         console.log(`🔎 Заголовок ошибки из HTML: ${errorTitle}`);
                                         console.log("--- ПОЛНЫЙ HTML ОТВЕТ ---");
                                         console.log(rawText);
@@ -191,7 +194,7 @@ const buildHybridTests = (nodes: any[], parentPath: string = "", inheritBot: boo
                                         resBody = {
                                             type: 'HTML_ERROR',
                                             title: errorTitle,
-                                            content: rawText 
+                                            content: rawText
                                         };
                                     } else {
                                         resBody = rawText || "Empty Response Body";
@@ -200,15 +203,30 @@ const buildHybridTests = (nodes: any[], parentPath: string = "", inheritBot: boo
                                     totalRequests++;
                                     console.log(`📡 [${index}] ${node.method || 'POST'} ${endpoint} -> Status: ${response.status()}`);
 
-                                    // --- ИЗМЕНЕНИЕ ЗДЕСЬ ---
-                                    // Записываем только первый успешный или первый попавшийся запрос/ответ, 
-                                    // чтобы не раздувать JSON в history-сервере.
+
                                     if (totalRequests === 1) {
                                         lastRequest = { method: node.method || 'POST', url: fullUrl, body: body };
                                         lastResponse = { code: response.status(), data: resBody };
                                     }
 
+                                    // ========================================= Assertions ========================================
                                     await assertStatus(response, node.expectedStatus);
+
+
+                                    if (response.ok() && typeof resBody === 'object') {
+
+                                        if (node.haveFields) {
+                                            assertHasFields(resBody, node.haveFields || []);
+                                        }
+
+
+                                        if (node.expectedValues) {
+                                            assertFieldValues(resBody, node.expectedValues);
+                                        }
+                                    }
+
+                                    // ========================================= Post-actions ========================================
+
                                     if (response.ok() && action?.after) action.after(resBody, params);
                                 })(k + j));
                             }

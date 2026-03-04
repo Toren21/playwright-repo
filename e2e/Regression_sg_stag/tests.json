@@ -1,10 +1,10 @@
 {
     "authData": {
         "api": {
-            "login": "uni-sg-api",
-            "password": "zx9eOwyU2zpj",
-            "endpoint": "https://sg.kep.kg/API/user/login",
-            "baseUrl": "https://sg.kep.kg"
+            "login": "auto-test",
+            "password": "ZsAUc8nwcIy4",
+            "endpoint": "https://sg.staging.kep.kg/API/user/login",
+            "baseUrl": "https://sg.staging.kep.kg"
         },
         "ui": {
             "login": "test-agent",
@@ -290,6 +290,12 @@
                                     "selector": "[name='data[height]']",
                                     "value": "7",
                                     "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "#Weight",
+                                    "value": "400",
+                                    "assertion": "toBeVisible"
                                 },
                                 {
                                     "action": "click",
@@ -650,6 +656,12 @@
                                             "assertion": ""
                                         },
                                         {
+                                            "action": "fill",
+                                            "selector": "#Weight",
+                                            "value": "400",
+                                            "assertion": "toBeVisible"
+                                        },
+                                        {
                                             "action": "click",
                                             "selector": "#buttonEditCorrspondece",
                                             "value": "",
@@ -733,7 +745,7 @@
                         {
                             "type": "test",
                             "testCategory": "UI",
-                            "name": "Go to correspondence search",
+                            "name": "Go to all search categories",
                             "method": "POST",
                             "endpoint": "",
                             "stopOnFailure": false,
@@ -753,7 +765,39 @@
                                 {
                                     "action": "fillInput",
                                     "selector": "[name='barcode']",
-                                    "value": ""
+                                    "value": "barecode"
+                                },
+                                {
+                                    "action": "goto",
+                                    "selector": "",
+                                    "value": "bags_history/view"
+                                },
+                                {
+                                    "action": "visible",
+                                    "selector": "#filter-form > div:nth-child(1) > div:nth-child(2) > input",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "fillInput",
+                                    "selector": "#filter-form > div:nth-child(1) > div:nth-child(2) > input",
+                                    "value": "bagcode"
+                                },
+                                {
+                                    "action": "goto",
+                                    "selector": "",
+                                    "value": "dispatches_history/view"
+                                },
+                                {
+                                    "action": "visible",
+                                    "selector": "#filter-form > div:nth-child(1) > div:nth-child(1) > input",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "fillInput",
+                                    "selector": "#filter-form > div:nth-child(1) > div:nth-child(1) > input",
+                                    "value": "dispatchcode"
                                 }
                             ]
                         }
@@ -822,8 +866,6 @@
                                 "dispatch_code": "",
                                 "stamp_number": "bag123",
                                 "is_final": 1,
-                                "weight": 0,
-                                "weight_net": 0,
                                 "unregistered_items_count": 0,
                                 "mail_format": "X",
                                 "correspondence": []
@@ -1562,313 +1604,26 @@
         },
         {
             "type": "suite",
-            "name": "@Bot Api Load Tests",
+            "name": "Cleaning",
             "children": [
                 {
                     "type": "test",
-                    "testCategory": "API",
-                    "name": "Create Corr Load",
+                    "testCategory": "UI",
+                    "name": "@Clean",
                     "method": "POST",
-                    "endpoint": "/API/correspondence",
+                    "endpoint": "",
                     "stopOnFailure": false,
                     "haveFields": [],
-                    "body": {
-                        "sender_country_code": "CN",
-                        "service_code": "ru_ul_c_ruovbb",
-                        "attachments_currency_code": "RUB",
-                        "attachments": [
-                            {
-                                "country_of_origin": "CN"
-                            }
-                        ],
-                        "attachments_type": 1,
-                        "aliases": []
-                    },
-                    "expectedStatus": 200,
-                    "action": "LOAD_CORRESPONDENCE",
-                    "params": {
-                        "count": 500000
-                    }
-                },
-                {
-                    "type": "test",
-                    "testCategory": "API",
-                    "name": "Dispatch UX",
-                    "method": "POST",
-                    "endpoint": "/API/dispatch",
-                    "stopOnFailure": false,
-                    "haveFields": [],
-                    "expectedStatus": 201,
-                    "body": {
-                        "service_code": "ru_ul_c_ruovbb",
-                        "logistic_code": "KEPBKLGT001703",
-                        "sent_date": "2026-02-25"
-                    },
-                    "action": "LOAD_DISPATCH",
-                    "params": {
-                        "count": 34
-                    }
-                },
-                {
-                    "type": "test",
-                    "testCategory": "API",
-                    "name": "Bag UX",
-                    "method": "POST",
-                    "endpoint": "/API/bag",
-                    "stopOnFailure": false,
-                    "haveFields": [],
-                    "expectedStatus": 201,
-                    "action": "LOAD_BAG",
-                    "body": {
-                        "dispatch_code": "",
-                        "stamp_number": "bag123",
-                        "is_final": 0,
-                        "weight": 0,
-                        "weight_net": 0,
-                        "unregistered_items_count": 0,
-                        "mail_format": "X",
-                        "correspondence": []
-                    },
-                    "params": {
-                        "corr_count": 100,
-                        "bags_per_dispatch": 100,
-                        "count": 5000
-                    }
-                },
-                {
-                    "type": "test",
-                    "testCategory": "API",
-                    "name": "Pack All Bags",
-                    "method": "PATCH",
-                    "endpoint": "/API/bag/{bag_code}/pack",
-                    "stopOnFailure": false,
-                    "haveFields": [],
-                    "expectedStatus": 200,
-                    "action": "PACK_ALL_BAGS",
-                    "params": {
-                        "bag_code": "",
-                        "count": 5100
-                    }
-                },
-                {
-                    "type": "test",
-                    "testCategory": "API",
-                    "name": "Pack All Dispatches",
-                    "method": "PATCH",
-                    "endpoint": "/API/dispatch/{dispatch_code}/pack",
-                    "stopOnFailure": false,
-                    "haveFields": [],
-                    "params": {
-                        "dispatch_code": "",
-                        "count": 34
-                    },
-                    "action": "PACK_ALL_DISPATCHES",
-                    "expectedStatus": 200
-                }
-            ]
-        },
-        {
-            "type": "suite",
-            "name": "Test Field",
-            "children": [
-                {
-                    "type": "suite",
-                    "name": "Create UX Corr -> Dispatch Pack",
-                    "children": [
+                    "steps": [
                         {
-                            "type": "test",
-                            "testCategory": "API",
-                            "name": "Corr CN -> RU UX",
-                            "method": "POST",
-                            "endpoint": "/API/correspondence",
-                            "stopOnFailure": false,
-                            "haveFields": [],
-                            "body": {
-                                "sender_country_code": "SG",
-                                "service_code": "ru_ul_c_ruovbb",
-                                "attachments_currency_code": "RUB",
-                                "attachments": [
-                                    {
-                                        "country_of_origin": "CN"
-                                    }
-                                ],
-                                "attachments_type": 1,
-                                "aliases": []
-                            },
-                            "expectedStatus": 200,
-                            "action": "CREATE_CORR"
+                            "action": "goto",
+                            "selector": "",
+                            "value": "correspondence/index"
                         },
                         {
-                            "type": "test",
-                            "testCategory": "API",
-                            "name": "Dispatch UX",
-                            "method": "POST",
-                            "endpoint": "/API/dispatch",
-                            "stopOnFailure": false,
-                            "haveFields": [],
-                            "expectedStatus": 201,
-                            "body": {
-                                "service_code": "ru_ul_c_ruovbb",
-                                "logistic_code": "KEPBKLGT001703",
-                                "sent_date": "2026-02-25"
-                            },
-                            "action": "CREATE_DISPATCH"
-                        },
-                        {
-                            "type": "test",
-                            "testCategory": "API",
-                            "name": "Bag UX",
-                            "method": "POST",
-                            "endpoint": "/API/bag",
-                            "stopOnFailure": false,
-                            "haveFields": [],
-                            "expectedStatus": 201,
-                            "action": "CREATE_BAG_SERIAL",
-                            "body": {
-                                "dispatch_code": "",
-                                "stamp_number": "bag123",
-                                "is_final": 1,
-                                "weight": 0,
-                                "weight_net": 0,
-                                "unregistered_items_count": 0,
-                                "mail_format": "X",
-                                "correspondence": []
-                            }
-                        },
-                        {
-                            "type": "test",
-                            "testCategory": "API",
-                            "name": "Pack bag",
-                            "method": "PATCH",
-                            "endpoint": "/API/bag/{bag_code}/pack",
-                            "stopOnFailure": false,
-                            "haveFields": [],
-                            "expectedStatus": 200,
-                            "action": "PACK_BAG",
-                            "params": {
-                                "bag_code": ""
-                            }
-                        },
-                        {
-                            "type": "test",
-                            "testCategory": "API",
-                            "name": "Pack dispatch",
-                            "method": "PATCH",
-                            "endpoint": "/API/dispatch/{dispatch_code}/pack",
-                            "stopOnFailure": false,
-                            "haveFields": [],
-                            "params": {
-                                "dispatch_code": ""
-                            },
-                            "action": "PACK_DISPATCH",
-                            "expectedStatus": 200
-                        }
-                    ]
-                },
-                {
-                    "type": "suite",
-                    "name": "@Bot1 Api Load Tests",
-                    "children": [
-                        {
-                            "type": "test",
-                            "testCategory": "API",
-                            "name": "Create Corr Load",
-                            "method": "POST",
-                            "endpoint": "/API/correspondence",
-                            "stopOnFailure": false,
-                            "haveFields": [],
-                            "body": {
-                                "sender_country_code": "CN",
-                                "service_code": "ru_ul_c_ruovbb",
-                                "attachments_currency_code": "RUB",
-                                "attachments": [
-                                    {
-                                        "country_of_origin": "CN"
-                                    }
-                                ],
-                                "attachments_type": 1,
-                                "aliases": []
-                            },
-                            "expectedStatus": 200,
-                            "action": "LOAD_CORRESPONDENCE",
-                            "params": {
-                                "count": 50000
-                            }
-                        },
-                        {
-                            "type": "test",
-                            "testCategory": "API",
-                            "name": "Dispatch UX",
-                            "method": "POST",
-                            "endpoint": "/API/dispatch",
-                            "stopOnFailure": false,
-                            "haveFields": [],
-                            "expectedStatus": 201,
-                            "body": {
-                                "service_code": "ru_ul_c_ruovbb",
-                                "logistic_code": "KEPBKLGT001703",
-                                "sent_date": "2026-02-25"
-                            },
-                            "action": "LOAD_DISPATCH",
-                            "params": {
-                                "count": 50
-                            }
-                        },
-                        {
-                            "type": "test",
-                            "testCategory": "API",
-                            "name": "Bag UX",
-                            "method": "POST",
-                            "endpoint": "/API/bag",
-                            "stopOnFailure": false,
-                            "haveFields": [],
-                            "expectedStatus": 201,
-                            "action": "LOAD_BAG",
-                            "body": {
-                                "dispatch_code": "",
-                                "stamp_number": "bag123",
-                                "is_final": 0,
-                                "weight": 0,
-                                "weight_net": 0,
-                                "unregistered_items_count": 0,
-                                "mail_format": "X",
-                                "correspondence": []
-                            },
-                            "params": {
-                                "corr_count": 10,
-                                "bags_per_dispatch": 100,
-                                "count": 5000
-                            }
-                        },
-                        {
-                            "type": "test",
-                            "testCategory": "API",
-                            "name": "Pack All Bags",
-                            "method": "PATCH",
-                            "endpoint": "/API/bag/{bag_code}/pack",
-                            "stopOnFailure": false,
-                            "haveFields": [],
-                            "expectedStatus": 200,
-                            "action": "PACK_ALL_BAGS",
-                            "params": {
-                                "bag_code": "",
-                                "count": 5000
-                            }
-                        },
-                        {
-                            "type": "test",
-                            "testCategory": "API",
-                            "name": "Pack All Dispatches",
-                            "method": "PATCH",
-                            "endpoint": "/API/dispatch/{dispatch_code}/pack",
-                            "stopOnFailure": false,
-                            "haveFields": [],
-                            "params": {
-                                "dispatch_code": "",
-                                "count": 50
-                            },
-                            "action": "PACK_ALL_DISPATCHES",
-                            "expectedStatus": 200
+                            "action": "cleaning",
+                            "selector": "",
+                            "value": ""
                         }
                     ]
                 }

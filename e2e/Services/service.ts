@@ -115,7 +115,7 @@ export async function createBag(page: any, data: BagData, temp: any, baseUrl: st
         await page.locator('#tmp_barcode').press('Enter');
 
 
-        await page.fill('#bagWeight', '50');
+        await page.fill('#bagWeight', '500');
 
 
         await page.waitForTimeout(1000);
@@ -445,7 +445,7 @@ export async function dispatchesPack(page: Page, baseUrl: string) {
 
         await expect(page.locator('#btnConfirm')).toBeVisible();
         await page.click('#btnConfirm');
-
+        await page.click('#btnConfirm');
         await expect(page.locator('#flashMessage')).toBeVisible();
         console.log(closeButtons.count());
 

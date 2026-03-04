@@ -128,8 +128,56 @@ export async function executeUiStep(page: Page, step: any, baseUrl: string = '')
                 break;
             }
             case 'fillInput': {
-                await page.locator(step.selector).fill(uiStorage.letterBarecode);
-                
+                console.log('Filling input with value:', step.value);
+                switch (step.value) {
+                    case 'barecode':
+                        {
+                            await page.locator(step.selector).fill(uiStorage.letterBarecode);
+                            await page.locator(step.selector).press('Enter');
+                            const recordsCount = await page.locator('#correspondenceTable > tbody > tr').count();
+                            expect(recordsCount).toBe(2);
+                            await expect(page.locator('#correspondenceTable > tbody > tr:nth-child(1) > td:nth-child(2)')).toContainText(uiStorage.letterBarecode);
+                            break;
+                        }
+
+                    case 'bagcode':
+                        {
+                            await page.locator(step.selector).fill(uiStorage.bagCode);
+                            await page.locator(step.selector).press('Enter');
+                            const recordsCount = await page.locator('#bagsTable > tbody > tr').count();
+                            expect(recordsCount).toBe(2);
+
+                            break;
+                        }
+
+                    case 'dispatchcode':
+                        {
+                            await page.locator(step.selector).fill(uiStorage.dispatchCodes.dispatchCode);
+                            await page.locator(step.selector).press('Enter');
+                            const recordsCount = await page.locator('#dispatchTable > tbody > tr').count();
+                            expect(recordsCount).toBe(2);
+
+                            break;
+                        }
+
+                }
+
+
+
+
+                break;
+
+            }
+            case 'cleaning': {
+                let i = 0
+                while (true) {
+                    await expect(page.locator('#correspondenceOutgoingTbody > tr:nth-child(1) > td:nth-child(6) > div')).toBeVisible();
+                    await page.click('#correspondenceOutgoingTbody > tr:nth-child(1) > td:nth-child(6) > div');
+                    await page.fill('#confirm_message', 'cleaning-delete');
+                    await page.click('#btnPromptConfirm');
+                    console.log('Удаление записи...' + i++);
+                }
+
                 break;
             }
         }
