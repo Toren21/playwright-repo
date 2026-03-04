@@ -1601,33 +1601,6 @@
                     ]
                 }
             ]
-        },
-        {
-            "type": "suite",
-            "name": "Cleaning",
-            "children": [
-                {
-                    "type": "test",
-                    "testCategory": "UI",
-                    "name": "@Clean",
-                    "method": "POST",
-                    "endpoint": "",
-                    "stopOnFailure": false,
-                    "haveFields": [],
-                    "steps": [
-                        {
-                            "action": "goto",
-                            "selector": "",
-                            "value": "correspondence/index"
-                        },
-                        {
-                            "action": "cleaning",
-                            "selector": "",
-                            "value": ""
-                        }
-                    ]
-                }
-            ]
         }
     ]
 }
