@@ -1,16 +1,23 @@
 import { expect, Page, Locator } from '@playwright/test';
 import * as allure from "allure-js-commons";
-
+import { Storage } from './testStorage';
 import { bagsPack, createBag, createDispatch, dispatchesPack } from './service';
+import { request } from 'http';
 
-export const uiStorage = {
-    letterBarecode: '',
-    letterCode: '',
-    dispatchCodes: {
-        dispatchCode: '',
-        dispatchS8: ''
-    },
-    bagCode: ''
+
+
+const getBagData = async (baseUrl: string, bagCode: string) => {
+
+    const response = await fetch(`${baseUrl}/API/bags/${bagCode}`, {
+        method: 'GET'
+    });
+
+    if (!response.ok) {
+        throw new Error(`Ошибка при запросе: ${response.status}`);
+    }
+
+    const bagData = await response.json();
+    return bagData;
 };
 
 
@@ -40,7 +47,7 @@ export async function executeUiStep(page: Page, step: any, baseUrl: string = '')
                 await locator?.check();
                 break;
             case 'goto':
-                console.log(uiStorage);
+                console.log(Storage.uiStorage);
                 const url = step.value.startsWith('http') ? step.value : (baseUrl + step.value);
                 await page.goto(url);
                 break;
@@ -77,9 +84,9 @@ export async function executeUiStep(page: Page, step: any, baseUrl: string = '')
                 console.log(letterCode);
                 letterCode = letterCode.trim().replace(/\n/g, '');
                 letterBarecode = letterBarecode.trim().replace(/\n/g, '');
-                uiStorage.letterBarecode = letterBarecode;
-                uiStorage.letterCode = letterCode;
-                console.log(uiStorage);
+                Storage.uiStorage.letterBarecode = letterBarecode;
+                Storage.uiStorage.letterCode = letterCode;
+
                 break;
             }
             case 'createDispatchService': {
@@ -96,8 +103,8 @@ export async function executeUiStep(page: Page, step: any, baseUrl: string = '')
                 }
 
 
-                uiStorage.dispatchCodes = await createDispatch(page, dispatchData, baseUrl);
-                console.log("Dispatch codes saved to uiStorage:", uiStorage.dispatchCodes);
+                Storage.uiStorage.dispatchCodes = await createDispatch(page, dispatchData, baseUrl);
+                console.log("Dispatch codes saved to Storage.uiStorage:", Storage.uiStorage.dispatchCodes);
                 break;
             }
             case 'createBag': {
@@ -114,7 +121,7 @@ export async function executeUiStep(page: Page, step: any, baseUrl: string = '')
                 }
 
 
-                uiStorage.bagCode = await createBag(page, bagData, uiStorage, baseUrl);
+                Storage.uiStorage.bagCode = await createBag(page, bagData, Storage.uiStorage, baseUrl);
                 break;
             }
             case 'bagsPacking': {
@@ -125,6 +132,8 @@ export async function executeUiStep(page: Page, step: any, baseUrl: string = '')
             case 'dispatchsPacking': {
 
                 await dispatchesPack(page, baseUrl);
+                console.log(Storage.uiStorage);
+
                 break;
             }
             case 'fillInput': {
@@ -132,17 +141,17 @@ export async function executeUiStep(page: Page, step: any, baseUrl: string = '')
                 switch (step.value) {
                     case 'barecode':
                         {
-                            await page.locator(step.selector).fill(uiStorage.letterBarecode);
+                            await page.locator(step.selector).fill(Storage.uiStorage.letterBarecode);
                             await page.locator(step.selector).press('Enter');
                             const recordsCount = await page.locator('#correspondenceTable > tbody > tr').count();
                             expect(recordsCount).toBe(2);
-                            await expect(page.locator('#correspondenceTable > tbody > tr:nth-child(1) > td:nth-child(2)')).toContainText(uiStorage.letterBarecode);
+                            await expect(page.locator('#correspondenceTable > tbody > tr:nth-child(1) > td:nth-child(2)')).toContainText(Storage.uiStorage.letterBarecode);
                             break;
                         }
 
                     case 'bagcode':
                         {
-                            await page.locator(step.selector).fill(uiStorage.bagCode);
+                            await page.locator(step.selector).fill(Storage.uiStorage.bagCode);
                             await page.locator(step.selector).press('Enter');
                             const recordsCount = await page.locator('#bagsTable > tbody > tr').count();
                             expect(recordsCount).toBe(2);
@@ -152,7 +161,7 @@ export async function executeUiStep(page: Page, step: any, baseUrl: string = '')
 
                     case 'dispatchcode':
                         {
-                            await page.locator(step.selector).fill(uiStorage.dispatchCodes.dispatchCode);
+                            await page.locator(step.selector).fill(Storage.uiStorage.dispatchCodes.dispatchCode);
                             await page.locator(step.selector).press('Enter');
                             const recordsCount = await page.locator('#dispatchTable > tbody > tr').count();
                             expect(recordsCount).toBe(2);
@@ -179,6 +188,15 @@ export async function executeUiStep(page: Page, step: any, baseUrl: string = '')
                 }
 
                 break;
+            }
+            case 'checkDocuments': {
+
+                const docs = await page.locator(step.selector + ' a').all();
+                
+                
+                docs.forEach(async element => {
+                    console.log(await element.getAttribute('href'));
+                });
             }
         }
 

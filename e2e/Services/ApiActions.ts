@@ -1,40 +1,10 @@
 import { faker } from '@faker-js/faker';
 import { get } from 'http';
-
+import { Storage } from './testStorage'
 // ==========================================
 // UTILS & HELPERS
 // ==========================================
-export const apiStorage = {
-    // Identifiers
-    batch_uuid: "",
-    item_uuids: [] as string[],
-    barcodes: [] as string[],
-    correspondence_codes: [] as string[],
-    weight_correspondence: 0,
-    // Grouping Identifiers
-    dispatch_codes: [] as string[],
-    bag_codes: [] as string[],
-    s9bag_codes: [] as string[],
-    consignment_codes: [] as string[],
 
-    // Operational State
-    current_dispatch_bag_count: 0,
-    dispatch_code_for_packing: [] as string[],
-
-    // Verification Data
-    data_to_verify: {
-        CN31: {
-            impc_from_code: "",
-            impc_to_code: "",
-            service_code: { category: "", subclass: "" },
-        },
-        CN33: {},
-        CN35: {},
-        CN36: {},
-        CN38: {},
-        CN45: {}
-    }
-};
 
 /**
  * Проверка значения на "пустоту" (undefined, null, пустая строка, пустой массив/объект)
@@ -75,13 +45,13 @@ export const fillCorrespondence = (input: any = {}) => {
     const inputAttachments = Array.isArray(input.attachments) && input.attachments.length > 0
         ? input.attachments
         : [{}];
-    apiStorage.weight_correspondence = getVal(faker.number.int({ min: 100, max: 600 }), input.weight_correspondence);
+    Storage.apiStorage.weight_correspondence = getVal(faker.number.int({ min: 100, max: 600 }), input.weight_correspondence);
 
 
     const processedAttachments = inputAttachments.map((att: any) => ({
         description: getVal(att.description, faker.commerce.productName()),
         quantity: getVal(att.quantity, faker.number.int({ min: 1, max: 5 })),
-        weight: apiStorage.weight_correspondence,
+        weight: Storage.apiStorage.weight_correspondence,
        
         price: getVal(att.price, parseFloat(faker.commerce.price({ min: 10, max: 500 }))),
         tn_ved_group_code: getVal(att.tn_ved_group_code, faker.string.numeric(6)),
@@ -107,7 +77,7 @@ export const fillCorrespondence = (input: any = {}) => {
         destination_province: getVal(input.destination_province, faker.location.state()),
 
         // Package Details
-        weight: getVal(input.weight, apiStorage.weight_correspondence + 2),
+        weight: getVal(input.weight, Storage.apiStorage.weight_correspondence + 2),
         length: getVal(input.length, 1),
         width: getVal(input.width, 1),
         height: getVal(input.height, 1),
@@ -157,23 +127,23 @@ export const apiActions: Record<string, ApiActionHooks> = {
             }
             body.flight_number = `FL-${faker.number.int({ min: 100, max: 999 })}`;
         },
-        after: (res) => { apiStorage.batch_uuid = res.batch_uuid; }
+        after: (res) => { Storage.apiStorage.batch_uuid = res.batch_uuid; }
     },
 
-    'PACK_BATCH': { before: (body) => { body.batch_uuid = apiStorage.batch_uuid; } },
-    'DELETE_BATCH': { before: (body) => { body.batch_uuid = apiStorage.batch_uuid; } },
-    'CHECK_STATUS': { before: (_, params) => { params.batch_uuid = apiStorage.batch_uuid; } },
+    'PACK_BATCH': { before: (body) => { body.batch_uuid = Storage.apiStorage.batch_uuid; } },
+    'DELETE_BATCH': { before: (body) => { body.batch_uuid = Storage.apiStorage.batch_uuid; } },
+    'CHECK_STATUS': { before: (_, params) => { params.batch_uuid = Storage.apiStorage.batch_uuid; } },
 
     // ------------------------------------------------------------------
     // ITEM Operations (Посылки/Товары)
     // ------------------------------------------------------------------
     'CREATE_ITEM': {
         before: (body) => {
-            body.batch_uuid = apiStorage.batch_uuid;
+            body.batch_uuid = Storage.apiStorage.batch_uuid;
             body.tracking_number = generateTrackingNumber();
             body.attachments = [generateRandomAttachment()];
         },
-        after: (res) => { apiStorage.item_uuids.push(res.item_uuid); }
+        after: (res) => { Storage.apiStorage.item_uuids.push(res.item_uuid); }
     },
 
     'CREATE_ITEM_NOBATCH': {
@@ -185,7 +155,7 @@ export const apiActions: Record<string, ApiActionHooks> = {
 
     'GET_CREATED_ITEM': {
         before: (_, params) => {
-            params.item_uuid = apiStorage.item_uuids.shift();
+            params.item_uuid = Storage.apiStorage.item_uuids.shift();
         }
     },
 
@@ -195,8 +165,8 @@ export const apiActions: Record<string, ApiActionHooks> = {
     'CREATE_CORR': {
         before: (body) => { Object.assign(body, fillCorrespondence(body)); },
         after: (res) => {
-            apiStorage.barcodes.push(res.barcode);
-            apiStorage.correspondence_codes.push(res.correspondence_code);
+            Storage.apiStorage.barcodes.push(res.barcode);
+            Storage.apiStorage.correspondence_codes.push(res.correspondence_code);
 
 
         }
@@ -205,20 +175,20 @@ export const apiActions: Record<string, ApiActionHooks> = {
     'LOAD_CORRESPONDENCE': {
         before: (body) => { Object.assign(body, fillCorrespondence(body)); },
         after: (res) => {
-            apiStorage.barcodes.push(res.barcode);
-            apiStorage.correspondence_codes.push(res.correspondence_code);
+            Storage.apiStorage.barcodes.push(res.barcode);
+            Storage.apiStorage.correspondence_codes.push(res.correspondence_code);
         }
     },
 
     'GENERATE_PDF': {
         before: (_, params) => {
-            params.correspondence_code = apiStorage.correspondence_codes.shift();
+            params.correspondence_code = Storage.apiStorage.correspondence_codes.shift();
         }
     },
 
     'GENERATE_PDF_ALL': {
         before: (_, params) => {
-            params.correspondence_code = apiStorage.correspondence_codes.shift();
+            params.correspondence_code = Storage.apiStorage.correspondence_codes.shift();
         }
     },
 
@@ -226,54 +196,54 @@ export const apiActions: Record<string, ApiActionHooks> = {
     // DISPATCH Operations (Диспатчи/Депеши)
     // ------------------------------------------------------------------
     'CREATE_DISPATCH': {
-        after: (res) => { apiStorage.dispatch_codes.push(res.dispatch_code); }
+        after: (res) => { Storage.apiStorage.dispatch_codes.push(res.dispatch_code); }
     },
 
     'LOAD_DISPATCH': {
         after: (res) => {
-            apiStorage.dispatch_codes.push(res.dispatch_code);
-            apiStorage.dispatch_code_for_packing.push(res.dispatch_code);
+            Storage.apiStorage.dispatch_codes.push(res.dispatch_code);
+            Storage.apiStorage.dispatch_code_for_packing.push(res.dispatch_code);
         }
     },
 
     'PACK_DISPATCH': {
         before: (_, params) => {
-            params.dispatch_code = apiStorage.dispatch_codes.shift();
+            params.dispatch_code = Storage.apiStorage.dispatch_codes.shift();
 
-            console.log(apiStorage);
+            console.log(Storage.apiStorage);
         }
     },
 
     'PACK_DISPATCH_SERIAL': {
         before: (_, params) => {
             // Использует первый диспатч, но не удаляет его (для многократного добавления)
-            params.dispatch_code = apiStorage.dispatch_codes[0];
+            params.dispatch_code = Storage.apiStorage.dispatch_codes[0];
         }
     },
 
     'PACK_ALL_DISPATCHES': {
         before: (_, params) => {
-            params.dispatch_code = apiStorage.dispatch_code_for_packing.shift();
+            params.dispatch_code = Storage.apiStorage.dispatch_code_for_packing.shift();
         }
     },
 
     'GET_DISPATCH_INFO_CNs': {
-        before: (_, params) => {
-            params.dispatch_code = apiStorage.dispatch_codes.shift();
-        },
-        after: (res) => {
-            console.log("Dispatch Info:", res);
+        // before: (_, params) => {
+        //     params.dispatch_code = Storage.apiStorage.dispatch_codes.shift();
+        // },
+        // after: (res) => {
+        //     console.log("Dispatch Info:", res);
 
-            apiStorage.data_to_verify.CN31.impc_from_code = res.impc_from_code;
-            apiStorage.data_to_verify.CN31.impc_to_code = res.impc_to_code;
+        //     Storage.apiStorage.data_to_verify.CN31.impc_from_code = res.impc_from_code;
+        //     Storage.apiStorage.data_to_verify.CN31.impc_to_code = res.impc_to_code;
 
-            // Безопасный парсинг service_code
-            const serviceParts = (res.service_code || "").split("_");
-            apiStorage.data_to_verify.CN31.service_code.category = serviceParts[1]?.toUpperCase() || "";
-            apiStorage.data_to_verify.CN31.service_code.subclass = serviceParts[2]?.toUpperCase() || "";
+        //     // Безопасный парсинг service_code
+        //     const serviceParts = (res.service_code || "").split("_");
+        //     Storage.apiStorage.data_to_verify.CN31.service_code.category = serviceParts[1]?.toUpperCase() || "";
+        //     Storage.apiStorage.data_to_verify.CN31.service_code.subclass = serviceParts[2]?.toUpperCase() || "";
 
-            console.log("Verified CN31 Data:", apiStorage.data_to_verify.CN31);
-        }
+        //     console.log("Verified CN31 Data:", Storage.apiStorage.data_to_verify.CN31);
+        // }
     },
 
     // ------------------------------------------------------------------
@@ -281,90 +251,90 @@ export const apiActions: Record<string, ApiActionHooks> = {
     // ------------------------------------------------------------------
     'CREATE_BAG': {
         before: (body) => {
-            body.dispatch_code = apiStorage.dispatch_codes.shift();
+            body.dispatch_code = Storage.apiStorage.dispatch_codes.shift();
 
             
-            body.correspondence.push(...apiStorage.correspondence_codes);
-            body.weight = apiStorage.weight_correspondence + 2;
+            body.correspondence.push(...Storage.apiStorage.correspondence_codes);
+            body.weight = Storage.apiStorage.weight_correspondence + 2;
             body.weight_net = 2;
-            apiStorage.correspondence_codes = [];
+            Storage.apiStorage.correspondence_codes = [];
         },
         after: (res) => {
-            apiStorage.bag_codes.push(res.bag_code);
-            apiStorage.s9bag_codes.push(res.bag_code);
+            Storage.apiStorage.bag_codes.push(res.bag_code);
+            Storage.apiStorage.s9bag_codes.push(res.bag_code);
         }
     },
 
     'CREATE_BAG_SERIAL': {
         before: (body) => {
 
-            console.log(apiStorage);
-            body.weight = apiStorage.weight_correspondence + 2;
+            console.log(Storage.apiStorage);
+            body.weight = Storage.apiStorage.weight_correspondence + 2;
             body.weight_net = 2;
 
-            body.dispatch_code = apiStorage.dispatch_codes[0];
-            body.correspondence.push(...apiStorage.correspondence_codes);
-            apiStorage.correspondence_codes = [];
+            body.dispatch_code = Storage.apiStorage.dispatch_codes[0];
+            body.correspondence.push(...Storage.apiStorage.correspondence_codes);
+            Storage.apiStorage.correspondence_codes = [];
         },
         after: (res) => {
-            apiStorage.bag_codes.push(res.bag_code);
+            Storage.apiStorage.bag_codes.push(res.bag_code);
 
         }
     },
 
     'LOAD_BAG': {
         before: (body, params) => {
-            if (apiStorage.dispatch_codes.length === 0) {
-                throw new Error("No dispatch_codes in apiStorage to load bag into!");
+            if (Storage.apiStorage.dispatch_codes.length === 0) {
+                throw new Error("No dispatch_codes in Storage.apiStorage to load bag into!");
             }
-            body.dispatch_code = apiStorage.dispatch_codes[0];
-            body.weight = apiStorage.weight_correspondence + 2;
+            body.dispatch_code = Storage.apiStorage.dispatch_codes[0];
+            body.weight = Storage.apiStorage.weight_correspondence + 2;
             body.weight_net = 2;
             const corrPerBag = params.corr_count ? parseInt(params.corr_count, 10) : 1;
-            body.correspondence.push(...apiStorage.correspondence_codes.splice(0, corrPerBag));
+            body.correspondence.push(...Storage.apiStorage.correspondence_codes.splice(0, corrPerBag));
 
-            apiStorage.current_dispatch_bag_count++;
+            Storage.apiStorage.current_dispatch_bag_count++;
 
             // Проверка финализации диспатча
             const bagsPerDispatch = params.bags_per_dispatch ? parseInt(params.bags_per_dispatch, 10) : 1;
-            if (apiStorage.current_dispatch_bag_count >= bagsPerDispatch) {
+            if (Storage.apiStorage.current_dispatch_bag_count >= bagsPerDispatch) {
                 body.is_final = 1;
             }
         },
         after: (res, params) => {
-            apiStorage.bag_codes.push(res.bag_code);
+            Storage.apiStorage.bag_codes.push(res.bag_code);
 
             // Ротация диспатчей при достижении лимита мешков
             const bagsPerDispatch = params.bags_per_dispatch ? parseInt(params.bags_per_dispatch, 10) : 1;
-            if (apiStorage.current_dispatch_bag_count >= bagsPerDispatch) {
-                apiStorage.dispatch_codes.shift();
-                apiStorage.current_dispatch_bag_count = 0;
+            if (Storage.apiStorage.current_dispatch_bag_count >= bagsPerDispatch) {
+                Storage.apiStorage.dispatch_codes.shift();
+                Storage.apiStorage.current_dispatch_bag_count = 0;
             }
         }
     },
 
     'PACK_BAG': {
         before: (_, params) => {
-            console.log("Available bags to pack:", apiStorage.bag_codes);
-            params.bag_code = apiStorage.bag_codes.shift();
+            console.log("Available bags to pack:", Storage.apiStorage.bag_codes);
+            params.bag_code = Storage.apiStorage.bag_codes.shift();
         },
         after: (res) => {
-            apiStorage.s9bag_codes.push(res.s9_code);
+            Storage.apiStorage.s9bag_codes.push(res.s9_code);
         }
     },
 
     'PACK_BAG_SERIAL': {
         before: (_, params) => {
-            params.bag_code = apiStorage.bag_codes[0];
+            params.bag_code = Storage.apiStorage.bag_codes[0];
         },
         after: (res) => {
-            apiStorage.s9bag_codes.push(res.s9_code);
+            Storage.apiStorage.s9bag_codes.push(res.s9_code);
         }
     },
 
     'PACK_ALL_BAGS': {
         before: (_, params) => {
-            params.bag_code = apiStorage.bag_codes.shift();
+            params.bag_code = Storage.apiStorage.bag_codes.shift();
         }
     },
 
@@ -374,28 +344,28 @@ export const apiActions: Record<string, ApiActionHooks> = {
 
     'GET_CONSIGMENT_LIST_SERIAL': {
         before: (_, params) => {
-            params.consignment_code = apiStorage.consignment_codes[0];
+            params.consignment_code = Storage.apiStorage.consignment_codes[0];
         }
     },
     'GET_CONSIGNMENT_INFO_SERIAL': {
         before: (_, params) => {
-            params.consignment_code = apiStorage.consignment_codes[0];
+            params.consignment_code = Storage.apiStorage.consignment_codes[0];
         }
     },
     'CREATE_CONSIGNATION': {
         before: (body) => {
-            body.bags = [...apiStorage.s9bag_codes];
-            apiStorage.s9bag_codes = [];
-            apiStorage.bag_codes = [];
+            body.bags = [...Storage.apiStorage.s9bag_codes];
+            Storage.apiStorage.s9bag_codes = [];
+            Storage.apiStorage.bag_codes = [];
         },
         after: (res) => {
-            apiStorage.consignment_codes.push(res.consignment_code);
+            Storage.apiStorage.consignment_codes.push(res.consignment_code);
         }
     },
 
     'DELETE_CONSIGNATION': {
         before: (_, params) => {
-            params.consignment_code = apiStorage.consignment_codes.shift();
+            params.consignment_code = Storage.apiStorage.consignment_codes.shift();
         }
     },
 

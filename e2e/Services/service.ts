@@ -115,7 +115,7 @@ export async function createBag(page: any, data: BagData, temp: any, baseUrl: st
         await page.locator('#tmp_barcode').press('Enter');
 
 
-        await page.fill('#bagWeight', '500');
+        await page.fill('#bagWeight', '210');
 
 
         await page.waitForTimeout(1000);

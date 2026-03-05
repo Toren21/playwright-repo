@@ -28,16 +28,16 @@ const sendTaggedTestsToHistory = async (testTree: TestNode[]) => {
     const buildFilteredTree = (nodes: TestNode[], isParentTagged = false): TestNode[] => {
         return nodes
             .map(node => {
-              
+
                 const currentIsTagged = node.name ? node.name.includes('@') : false;
-          
+
                 const shouldInclude = currentIsTagged || isParentTagged;
 
                 if (node.type === 'suite' && node.children) {
-                
+
                     const filteredChildren = buildFilteredTree(node.children, shouldInclude);
-                    
-                  
+
+
                     if (shouldInclude || filteredChildren.length > 0) {
                         return {
                             ...node,
@@ -45,7 +45,7 @@ const sendTaggedTestsToHistory = async (testTree: TestNode[]) => {
                         } as TestNode;
                     }
                 } else if (node.type === 'test' && shouldInclude) {
-                    
+
                     return { ...node } as TestNode;
                 }
                 return null;
@@ -96,43 +96,69 @@ const sendTestResultToHistory = async (nodeName: string, status: string, request
  * @param parentPath - накопленный путь папок (для сайта)
  * @param inheritBot - флаг, передающий метку @Bot от папки к тестам
  */
+
 const buildHybridTests = (nodes: any[], parentPath: string = "", inheritBot: boolean = false) => {
     for (const node of nodes) {
         const isBotActive = node.name.includes('@Bot') || inheritBot;
         const currentPath = parentPath ? `${parentPath} / ${node.name}` : node.name;
 
         if (node.type === 'suite') {
-            const isSerial = node.isSerial || node.children?.some((child: any) => child.stopOnFailure);
-            const describeFn = isSerial ? test.describe.serial : test.describe;
-            describeFn(node.name, () => {
-                buildHybridTests(node.children || [], currentPath, isBotActive);
-            });
+            const hasDirectTests = node.children?.some((child: any) => child.type === 'test');
+
+            if (hasDirectTests) {
+                test(`${node.name}`, async ({ request, browser }, testInfo) => {
+                    const context = await browser.newContext();
+                    // Добавляем куки один раз на весь тест
+                    await context.addCookies([{ name: "selenium", value: "1", url: testData.authData.ui.baseUrl }]);
+                    const page = await context.newPage();
+                    
+                    test.setTimeout(node.children.length * 60000 * (node.iterations || 1));
+
+                    // --- ЕДИНЫЙ ЛОГИН ПЕРЕД ШАГАМИ ---
+                    // Если в сценарии есть хотя бы один UI шаг, логинимся один раз тут
+                    const hasUiSteps = node.children.some((child: { testCategory: string; }) => child.testCategory === 'UI');
+                    if (hasUiSteps) {
+                        await test.step('Initial UI Login', async () => {
+                            await loginWithPage(page, testData.authData.ui.baseUrl, testData.authData.ui.login, testData.authData.ui.password);
+                        });
+                    }
+
+                    try {
+                        // Выполняем все шаги последовательно в рамках одной сессии
+                        await executeAsSteps(node.children || [], { request, page, currentPath, isBotActive, testInfo });
+                    } finally {
+                        await context.close();
+                    }
+                });
+            } else {
+                test.describe(node.name, () => {
+                    buildHybridTests(node.children || [], currentPath, isBotActive);
+                });
+            }
             continue;
         }
+    }
+};
 
-        test(`${node.testCategory}: ${node.name}`, async ({ request, browser }, testInfo) => {
+async function executeAsSteps(nodes: any[], context: any) {
+    const { request, page, currentPath, isBotActive } = context;
+
+    for (const node of nodes) {
+        await test.step(`${node.testCategory || 'API'}: ${node.name}`, async () => {
             let lastRequest: any = { method: node.method || 'POST', url: '', body: null };
             let lastResponse: any = { code: 0, data: null };
-
-            // Новые поля для статистики
             let totalRequests = 0;
             const startTime = performance.now();
 
-            const context = await browser.newContext();
-            await context.addCookies([{ name: "selenium", value: "1", url: testData.authData.ui.baseUrl }]);
-            const page = await context.newPage();
-
-            test.setTimeout(2 * 30000 * (node.iterations || 1));
-          
             try {
                 if (node.testCategory === 'UI') {
-                    lastRequest.url = `${testData.authData.ui.baseUrl} (UI)`;
-                    await loginWithPage(page, testData.authData.ui.baseUrl, testData.authData.ui.login, testData.authData.ui.password);
+                    // Теперь здесь ТОЛЬКО действия, без повторного логина
                     for (const step of node.steps || []) {
                         await executeUiStep(page, step, testData.authData.ui.baseUrl);
                     }
                     totalRequests = node.steps?.length || 1;
                 } else {
+                    // --- ЛОГИКА API (BATTCH / LOAD / ITERATIONS) ---
                     const apiConfig = testData.authData.api;
                     const isLoadAction = node.action?.includes('LOAD_CORRESPONDENCE') || node.action?.includes('GENERATE');
 
@@ -150,7 +176,7 @@ const buildHybridTests = (nodes: any[], parentPath: string = "", inheritBot: boo
 
                                     if (action?.before) action.before(body, params);
 
-                                    let endpoint = node.endpoint;
+                                    let endpoint = node.endpoint || '';
                                     Object.keys(params).forEach(key => {
                                         endpoint = endpoint.replace(`{${key}}`, params[key]);
                                     });
@@ -162,7 +188,7 @@ const buildHybridTests = (nodes: any[], parentPath: string = "", inheritBot: boo
                                         {
                                             data: body,
                                             params: params,
-                                            headers: { 
+                                            headers: {
                                                 'Authorization': `Bearer ${process.env.AUTH_TOKEN}`,
                                                 'Content-Type': 'application/json',
                                                 'accept': 'application/json'
@@ -172,48 +198,27 @@ const buildHybridTests = (nodes: any[], parentPath: string = "", inheritBot: boo
 
                                     const rawText = await response.text();
                                     const contentType = response.headers()['content-type'] || '';
-
                                     let resBody;
 
                                     if (contentType.includes('application/json')) {
-                                        try {
-                                            resBody = JSON.parse(rawText);
-                                        } catch (e) {
-                                            resBody = { error: "Failed to parse JSON", raw: rawText };
-                                        }
+                                        try { resBody = JSON.parse(rawText); } catch { resBody = rawText; }
                                     } else if (contentType.includes('text/html')) {
-                                        console.warn(`⚠️ Сервер вернул ошибку в формате HTML (Status: ${response.status()})`);
-
                                         const titleMatch = rawText.match(/<title>(.*?)<\/title>/i);
-                                        const errorTitle = titleMatch ? titleMatch[1] : "HTML Error Page";
-                                        
-                                        console.log(`🔎 Заголовок ошибки из HTML: ${errorTitle}`);
-                                        console.log("--- ПОЛНЫЙ HTML ОТВЕТ ---");
-                                        console.log(rawText);
-                                        console.log("-------------------------");
-
-                                        resBody = {
-                                            type: 'HTML_ERROR',
-                                            title: errorTitle,
-                                            content: rawText 
-                                        };
+                                        resBody = { type: 'HTML_ERROR', title: titleMatch ? titleMatch[1] : "Error Page" };
                                     } else {
-                                        resBody = rawText || "Empty Response Body";
+                                        resBody = rawText || "Empty Response";
                                     }
 
                                     totalRequests++;
-                                    console.log(`📡 [${index}] ${node.method || 'POST'} ${endpoint} -> Status: ${response.status()}`);
-
-                                    // --- ИЗМЕНЕНИЕ ЗДЕСЬ ---
-                                    // Записываем только первый успешный или первый попавшийся запрос/ответ, 
-                                    // чтобы не раздувать JSON в history-сервере.
+                                    
                                     if (totalRequests === 1) {
-                                        lastRequest = { method: node.method || 'POST', url: fullUrl, body: body };
+                                        lastRequest = { method: node.method, url: fullUrl, body: body };
                                         lastResponse = { code: response.status(), data: resBody };
                                     }
 
                                     await assertStatus(response, node.expectedStatus);
                                     if (response.ok() && action?.after) action.after(resBody, params);
+                                    if (node.haveFields) await assertHasFields(response, node.haveFields);
                                 })(k + j));
                             }
                             await Promise.all(batchPromises);
@@ -221,29 +226,21 @@ const buildHybridTests = (nodes: any[], parentPath: string = "", inheritBot: boo
                     }
                 }
             } catch (error) {
-                testInfo.status = 'failed';
-                throw error;
+                await allure.attachment("Request Info", JSON.stringify(lastRequest, null, 2), "application/json");
+                await allure.attachment("Response Info", JSON.stringify(lastResponse, null, 2), "application/json");
+                throw error; 
             } finally {
                 const endTime = performance.now();
-                const durationSeconds = ((endTime - startTime) / 1000).toFixed(2);
-
                 if (isBotActive) {
-                    console.log(`📊 [Stats] ${node.name} - Total Requests: ${totalRequests}, Duration: ${durationSeconds}s`);
-                    const finalStatus = testInfo.status === 'failed' || testInfo.errors.length > 0 ? 'failed' : 'passed';
-
-                    // await sendTestResultToHistory(
-                    //     `${node.name} [${totalRequests} req. / ${durationSeconds}s]`,
-                    //     finalStatus,
-                    //     lastRequest,
-                    //     lastResponse,
-                    //     parentPath || "Корень"
-                    // );
+                    console.log(`📊 [Step] ${node.name} - Time: ${((endTime - startTime) / 1000).toFixed(2)}s`);
                 }
-                await context.close();
             }
         });
     }
-};
+}
+
+
+
 const clean = (url: string) => url.replace(/^https?:\/\/|\/$/g, '');
 
 // --- RUNNER ---
