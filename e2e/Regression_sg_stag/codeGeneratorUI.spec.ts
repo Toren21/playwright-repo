@@ -25,31 +25,35 @@ interface TestNode {
 
 const sendTaggedTestsToHistory = async (testTree: TestNode[]) => {
 
-    const buildFilteredTree = (nodes: TestNode[]): TestNode[] => {
+    const buildFilteredTree = (nodes: TestNode[], isParentTagged = false): TestNode[] => {
         return nodes
             .map(node => {
+              
+                const currentIsTagged = node.name ? node.name.includes('@') : false;
+          
+                const shouldInclude = currentIsTagged || isParentTagged;
 
                 if (node.type === 'suite' && node.children) {
-                    const filteredChildren = buildFilteredTree(node.children);
-                    if (filteredChildren.length > 0) {
+                
+                    const filteredChildren = buildFilteredTree(node.children, shouldInclude);
+                    
+                  
+                    if (shouldInclude || filteredChildren.length > 0) {
                         return {
-                            name: node.name,
-                            type: 'suite',
+                            ...node,
                             children: filteredChildren
                         } as TestNode;
                     }
-                } else if (node.name && node.name.includes('@')) {
-                    return {
-                        name: node.name,
-                        type: node.type || 'test'
-                    } as TestNode;
+                } else if (node.type === 'test' && shouldInclude) {
+                    
+                    return { ...node } as TestNode;
                 }
                 return null;
             })
             .filter((n): n is TestNode => n !== null);
     };
 
-    const treeData = buildFilteredTree(testTree as any);
+    const treeData = buildFilteredTree(testTree);
 
     try {
         await fetch('http://192.168.1.95:3000/api/tagged-tests', {
@@ -57,9 +61,9 @@ const sendTaggedTestsToHistory = async (testTree: TestNode[]) => {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ tree: treeData })
         });
-        console.log(`📋 [History] Структурная карта тегов отправлена`);
+        console.log(`📋 [History] Структурная карта тегов отправлена (с учетом вложенности)`);
     } catch (e: any) {
-        console.warn(`❌ [History Server] Ошибка: ${e.message}`);
+        console.warn(`❌ [History Server] Ошибка отправки дерева: ${e.message}`);
     }
 };
 
@@ -227,13 +231,13 @@ const buildHybridTests = (nodes: any[], parentPath: string = "", inheritBot: boo
                     console.log(`📊 [Stats] ${node.name} - Total Requests: ${totalRequests}, Duration: ${durationSeconds}s`);
                     const finalStatus = testInfo.status === 'failed' || testInfo.errors.length > 0 ? 'failed' : 'passed';
 
-                    await sendTestResultToHistory(
-                        `${node.name} [${totalRequests} req. / ${durationSeconds}s]`,
-                        finalStatus,
-                        lastRequest,
-                        lastResponse,
-                        parentPath || "Корень"
-                    );
+                    // await sendTestResultToHistory(
+                    //     `${node.name} [${totalRequests} req. / ${durationSeconds}s]`,
+                    //     finalStatus,
+                    //     lastRequest,
+                    //     lastResponse,
+                    //     parentPath || "Корень"
+                    // );
                 }
                 await context.close();
             }

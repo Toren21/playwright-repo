@@ -16,7 +16,7 @@
     "testTree": [
         {
             "type": "suite",
-            "name": "Regression",
+            "name": "@KepRegression Regression",
             "children": [
                 {
                     "type": "suite",
@@ -25,7 +25,7 @@
                         {
                             "type": "test",
                             "testCategory": "UI",
-                            "name": "@KepRegression UX FR Correspondence create",
+                            "name": "UX FR Correspondence create",
                             "steps": [
                                 {
                                     "action": "goto",
@@ -319,7 +319,7 @@
                         {
                             "type": "test",
                             "testCategory": "UI",
-                            "name": "@KepRegression UX FR Dispatches create",
+                            "name": "UX FR Dispatches create",
                             "steps": [
                                 {
                                     "action": "createDispatchService",
@@ -331,7 +331,7 @@
                         {
                             "type": "test",
                             "testCategory": "UI",
-                            "name": "@KepRegression UX FR Bag create",
+                            "name": "UX FR Bag create",
                             "method": "POST",
                             "endpoint": "",
                             "stopOnFailure": false,
@@ -347,7 +347,7 @@
                         {
                             "type": "test",
                             "testCategory": "UI",
-                            "name": "@KepRegression UX FR Bags packing",
+                            "name": "UX FR Bags packing",
                             "method": "POST",
                             "endpoint": "",
                             "stopOnFailure": false,
@@ -363,7 +363,7 @@
                         {
                             "type": "test",
                             "testCategory": "UI",
-                            "name": "@KepRegression UX FR Dispatch packing",
+                            "name": "UX FR Dispatch packing",
                             "method": "POST",
                             "endpoint": "",
                             "stopOnFailure": false,
@@ -389,7 +389,7 @@
                                 {
                                     "type": "test",
                                     "testCategory": "UI",
-                                    "name": "@KepRegression UX FR Correspondence create",
+                                    "name": "UX FR Correspondence create",
                                     "steps": [
                                         {
                                             "action": "goto",
@@ -683,7 +683,7 @@
                                 {
                                     "type": "test",
                                     "testCategory": "UI",
-                                    "name": "@KepRegression UX FR Dispatches create",
+                                    "name": "UX FR Dispatches create",
                                     "steps": [
                                         {
                                             "action": "createDispatchService",
@@ -695,7 +695,7 @@
                                 {
                                     "type": "test",
                                     "testCategory": "UI",
-                                    "name": "@KepRegression UX FR Bag create",
+                                    "name": "UX FR Bag create",
                                     "method": "POST",
                                     "endpoint": "",
                                     "stopOnFailure": false,
@@ -711,7 +711,7 @@
                                 {
                                     "type": "test",
                                     "testCategory": "UI",
-                                    "name": "@KepRegression UX FR Bags packing",
+                                    "name": "UX FR Bags packing",
                                     "method": "POST",
                                     "endpoint": "",
                                     "stopOnFailure": false,
@@ -727,7 +727,7 @@
                                 {
                                     "type": "test",
                                     "testCategory": "UI",
-                                    "name": "@KepRegression UX FR Dispatch packing",
+                                    "name": "UX FR Dispatch packing",
                                     "method": "POST",
                                     "endpoint": "",
                                     "stopOnFailure": false,
