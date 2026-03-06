@@ -658,7 +658,7 @@
                                         {
                                             "action": "fill",
                                             "selector": "#Weight",
-                                            "value": "400",
+                                            "value": "200",
                                             "assertion": "toBeVisible"
                                         },
                                         {
@@ -1751,7 +1751,7 @@
                                 {
                                     "action": "fill",
                                     "selector": "#Weight",
-                                    "value": "400",
+                                    "value": "200",
                                     "assertion": "toBeVisible"
                                 },
                                 {
@@ -1870,6 +1870,29 @@
                                     "value": ""
                                 }
                             ]
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Corr CN -> RU UX",
+                            "method": "POST",
+                            "endpoint": "/API/correspondence",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "body": {
+                                "sender_country_code": "CN",
+                                "service_code": "ru_a_ux_rumowv",
+                                "attachments_currency_code": "RUB",
+                                "attachments": [
+                                    {
+                                        "country_of_origin": "CN"
+                                    }
+                                ],
+                                "attachments_type": 1,
+                                "aliases": []
+                            },
+                            "expectedStatus": 200,
+                            "action": "CREATE_CORR"
                         }
                     ]
                 }

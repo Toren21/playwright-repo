@@ -153,9 +153,8 @@ export async function executeUiStep(page: Page, step: any, baseUrl: string = '')
                         {
                             await page.locator(step.selector).fill(Storage.uiStorage.bagCode);
                             await page.locator(step.selector).press('Enter');
-                            const recordsCount = await page.locator('#bagsTable > tbody > tr').count();
-                            expect(recordsCount).toBe(2);
-
+                            //const recordsCount = await page.locator('#bagsTable > tbody > tr').count();
+                            await expect(page.locator('#bagsTable > tbody > tr')).toHaveCount(2);
                             break;
                         }
 

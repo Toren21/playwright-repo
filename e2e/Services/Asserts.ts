@@ -26,16 +26,16 @@ export function getByPath(obj: any, path: string) {
 }
 
 
-export function assertHasFields(body: any, fields: string[]) {
+export function assertHasFields(body: any, fields: string[], testName: string = '') {
     for (const field of fields) {
         const value = getByPath(body, field);
         
      
      
-        expect(value, `Field "${field}" is missing in the response`).not.toBeUndefined();
+        expect(value, `${testName ? `[${testName}] ` : ''}Field "${field}" is missing in the response`).not.toBeUndefined();
         
        
-        expect(value, `Field "${field}" is null`).not.toBeNull();
+        expect(value, `${testName ? `[${testName}] ` : ''}Field "${field}" is null`).not.toBeNull();
     }
 }
 
@@ -44,7 +44,7 @@ export function assertFieldValues(body: any, expectedValues: Record<string, any>
     for (const [path, expectedValue] of Object.entries(expectedValues)) {
         let actualValue = getByPath(body, path);
         
-        // Приведение типов для сравнения чисел со строками
+      
         if (typeof expectedValue === 'number' && typeof actualValue === 'string') {
             const parsed = parseFloat(actualValue);
             if (!isNaN(parsed)) actualValue = parsed;
@@ -60,10 +60,10 @@ export function assertFieldValues(body: any, expectedValues: Record<string, any>
     }
 }
 
-export async function assertStatus(response: any, expectedStatus: number) {
+export async function assertStatus(response: any, expectedStatus: number, testName: string = '') {
     const status = typeof response.status === 'function' ? response.status() : response.status;
     expect(
         status,
-        `Expected status ${expectedStatus}, received ${status}`
+        `${testName ? `[${testName}] ` : ''}Expected status ${expectedStatus}, received ${status}`
     ).toBe(expectedStatus);
 }

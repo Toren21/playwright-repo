@@ -108,14 +108,13 @@ const buildHybridTests = (nodes: any[], parentPath: string = "", inheritBot: boo
             if (hasDirectTests) {
                 test(`${node.name}`, async ({ request, browser }, testInfo) => {
                     const context = await browser.newContext();
-                    // Добавляем куки один раз на весь тест
+               
                     await context.addCookies([{ name: "selenium", value: "1", url: testData.authData.ui.baseUrl }]);
                     const page = await context.newPage();
                     
                     test.setTimeout(node.children.length * 60000 * (node.iterations || 1));
 
-                    // --- ЕДИНЫЙ ЛОГИН ПЕРЕД ШАГАМИ ---
-                    // Если в сценарии есть хотя бы один UI шаг, логинимся один раз тут
+                 
                     const hasUiSteps = node.children.some((child: { testCategory: string; }) => child.testCategory === 'UI');
                     if (hasUiSteps) {
                         await test.step('Initial UI Login', async () => {
@@ -124,7 +123,7 @@ const buildHybridTests = (nodes: any[], parentPath: string = "", inheritBot: boo
                     }
 
                     try {
-                        // Выполняем все шаги последовательно в рамках одной сессии
+                       
                         await executeAsSteps(node.children || [], { request, page, currentPath, isBotActive, testInfo });
                     } finally {
                         await context.close();
@@ -144,6 +143,13 @@ async function executeAsSteps(nodes: any[], context: any) {
     const { request, page, currentPath, isBotActive } = context;
 
     for (const node of nodes) {
+        if (node.type === 'suite') {
+    
+            await test.step(`Folder: ${node.name}`, async () => {
+                await executeAsSteps(node.children || [], context);
+            });
+            continue;
+        }
         await test.step(`${node.testCategory || 'API'}: ${node.name}`, async () => {
             let lastRequest: any = { method: node.method || 'POST', url: '', body: null };
             let lastResponse: any = { code: 0, data: null };
@@ -152,13 +158,13 @@ async function executeAsSteps(nodes: any[], context: any) {
 
             try {
                 if (node.testCategory === 'UI') {
-                    // Теперь здесь ТОЛЬКО действия, без повторного логина
+                   
                     for (const step of node.steps || []) {
                         await executeUiStep(page, step, testData.authData.ui.baseUrl);
                     }
                     totalRequests = node.steps?.length || 1;
                 } else {
-                    // --- ЛОГИКА API (BATTCH / LOAD / ITERATIONS) ---
+               
                     const apiConfig = testData.authData.api;
                     const isLoadAction = node.action?.includes('LOAD_CORRESPONDENCE') || node.action?.includes('GENERATE');
 
@@ -216,9 +222,9 @@ async function executeAsSteps(nodes: any[], context: any) {
                                         lastResponse = { code: response.status(), data: resBody };
                                     }
 
-                                    await assertStatus(response, node.expectedStatus);
+                                    await assertStatus(response, node.expectedStatus, node.name);
                                     if (response.ok() && action?.after) action.after(resBody, params);
-                                    if (node.haveFields) await assertHasFields(response, node.haveFields);
+                                    if (node.haveFields) await assertHasFields(response, node.haveFields, node.name);
                                 })(k + j));
                             }
                             await Promise.all(batchPromises);
