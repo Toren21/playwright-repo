@@ -45,8 +45,9 @@ export const fillCorrespondence = (input: any = {}) => {
     const inputAttachments = Array.isArray(input.attachments) && input.attachments.length > 0
         ? input.attachments
         : [{}];
-    Storage.apiStorage.weight_correspondence = getVal(faker.number.int({ min: 100, max: 600 }), input.weight_correspondence);
+    // Storage.apiStorage.weight_correspondence = getVal(faker.number.int({ min: 100, max: 600 }), input.weight_correspondence);
 
+    Storage.apiStorage.weight_correspondence = 200;
 
     const processedAttachments = inputAttachments.map((att: any) => ({
         description: getVal(att.description, faker.commerce.productName()),
@@ -258,6 +259,7 @@ export const apiActions: Record<string, ApiActionHooks> = {
             body.weight = Storage.apiStorage.weight_correspondence + 2;
             body.weight_net = 2;
             Storage.apiStorage.correspondence_codes = [];
+           ;
         },
         after: (res) => {
             Storage.apiStorage.bag_codes.push(res.bag_code);
@@ -269,12 +271,14 @@ export const apiActions: Record<string, ApiActionHooks> = {
         before: (body) => {
 
             console.log(Storage.apiStorage);
-            body.weight = Storage.apiStorage.weight_correspondence + 2;
+            console.log(Storage.apiStorage.barcodes.length);
+            body.weight = (Storage.apiStorage.weight_correspondence + 2) * (Storage.apiStorage.barcodes.length);
             body.weight_net = 2;
 
             body.dispatch_code = Storage.apiStorage.dispatch_codes[0];
             body.correspondence.push(...Storage.apiStorage.correspondence_codes);
             Storage.apiStorage.correspondence_codes = [];
+             Storage.apiStorage.barcodes = [];
         },
         after: (res) => {
             Storage.apiStorage.bag_codes.push(res.bag_code);
@@ -357,6 +361,7 @@ export const apiActions: Record<string, ApiActionHooks> = {
             body.bags = [...Storage.apiStorage.s9bag_codes];
             Storage.apiStorage.s9bag_codes = [];
             Storage.apiStorage.bag_codes = [];
+            Storage.apiStorage.dispatch_codes = [];
         },
         after: (res) => {
             Storage.apiStorage.consignment_codes.push(res.consignment_code);

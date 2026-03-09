@@ -75,7 +75,7 @@ export async function executeUiStep(page: Page, step: any, baseUrl: string = '')
                 break;
             }
             case 'barecodeAssign': {
-                let letterBarecode = await page.locator('tr:nth-last-child(2) > td:first-child').innerText();
+                let letterBarecode = await page.locator('#correspondenceOutgoingTbody > tr:nth-child(1) > td:nth-child(1)').innerText();
                 let letterCode = (
                     await page
                         .locator('#correspondenceOutgoingTbody > tr:nth-last-child(2) > td:nth-child(6) [data-correspondence-code]')
@@ -166,6 +166,12 @@ export async function executeUiStep(page: Page, step: any, baseUrl: string = '')
                             expect(recordsCount).toBe(2);
 
                             break;
+                        }
+                    case 'search_corr' :
+                        {
+                            await page.locator(step.selector).fill(Storage.uiStorage.letterBarecode);
+                            await page.locator(step.selector).press('Enter');
+
                         }
 
                 }

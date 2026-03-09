@@ -802,6 +802,1049 @@
                             ]
                         }
                     ]
+                },
+                {
+                    "type": "suite",
+                    "name": "Packing dispatch with unpacked bag",
+                    "children": [
+                        {
+                            "type": "test",
+                            "testCategory": "UI",
+                            "name": "UX FR Correspondence create",
+                            "steps": [
+                                {
+                                    "action": "goto",
+                                    "selector": "",
+                                    "value": "correspondence/add",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "#registration",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "#buttonEditCorrspondece",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#buttonEditCorrspondece",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "visible",
+                                    "selector": "div.errorMessage.hiddenArea",
+                                    "value": "display: block",
+                                    "assertion": "toHaveCSS"
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "div.errorMessage.hiddenArea > div",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "div.errorMessage.hiddenArea > div",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "openDropdown",
+                                    "selector": "#registration > div:nth-child(3) > div:nth-child(3) > div > div > div",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "#registration > div:nth-child(3) > div:nth-child(3) ul",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "#registration > div:nth-child(3) > div:nth-child(3) input",
+                                    "value": "France",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#registration ul > li.active",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "openDropdown",
+                                    "selector": "#registration > div:nth-child(5) > div.col-md-5 > div > div",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "#registration > div:nth-child(5) > div.col-md-5 ul",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#registration > div:nth-child(5) > div.col-md-5 ul [data-original-index='1']",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "check",
+                                    "selector": "[data-sys-name='Envelope']",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "check",
+                                    "selector": "[data-sys-name='UX']",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "label.error|0",
+                                    "value": "Поле обязательно для заполнения",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "openDropdown",
+                                    "selector": "td:nth-child(3) > div",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "td:nth-child(3) ul",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "td:nth-child(3) ul [data-original-index='1']",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[correspondence_phones][][phone]']",
+                                    "value": "+33123456789",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#buttonEditCorrspondece",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "label.error|0",
+                                    "value": "Введите данные",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "label.error|1",
+                                    "value": "Введите данные",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "label.error|2",
+                                    "value": "Введите данные",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "label.error|3",
+                                    "value": "Введите данные",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "label.error|4",
+                                    "value": "Введите данные",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "#SenderFName",
+                                    "value": "Costa Rodriguez",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "#DestinationFName",
+                                    "value": "Mibombo Luis",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "#DestinationAddress",
+                                    "value": "Bomboclat Street 69",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "#DestinationCity",
+                                    "value": "Paris",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "#DestinationZip",
+                                    "value": "75001",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#buttonEditCorrspondece",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "div.errorMessage.hiddenArea > p",
+                                    "value": "Вложения обязательны для заполнения",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[attachments][0][description]']",
+                                    "value": "Important documents",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[attachments][0][quantity]']",
+                                    "value": "3",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[attachments][0][weight]']",
+                                    "value": "10",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[attachments][0][price]']",
+                                    "value": "15",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[attachments][0][tn_ved_group_code]']",
+                                    "value": "252728",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#buttonEditCorrspondece",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "div.errorMessage.hiddenArea > p",
+                                    "value": "ERR_FIELD_WIDTH_REQUIRED",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[length]']",
+                                    "value": "7",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[width]']",
+                                    "value": "7",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[height]']",
+                                    "value": "7",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "#Weight",
+                                    "value": "200",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#buttonEditCorrspondece",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "#correspondenceOutgoingTable",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "barecodeAssign",
+                                    "selector": "",
+                                    "value": ""
+                                }
+                            ]
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "UI",
+                            "name": "UX FR Dispatches create",
+                            "steps": [
+                                {
+                                    "action": "createDispatchService",
+                                    "selector": "",
+                                    "value": "{                 \"recepitCountry\": \"France\",                 \"receptionCenter\": \"ROISSY CDG\",                 \"dispatchCategory\": \"B\",                 \"typeMail\": \"UX\",                 \"sendClass\": \"U\",             }"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "UI",
+                            "name": "UX FR Bag create",
+                            "method": "POST",
+                            "endpoint": "",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "steps": [
+                                {
+                                    "action": "createBag",
+                                    "selector": "",
+                                    "value": "{                 \"recepitCountry\": \"France\",                 \"typeMail\": \"UX\",             }"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "UI",
+                            "name": "UX FR Dispatch packing with error",
+                            "method": "POST",
+                            "endpoint": "",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "steps": [
+                                {
+                                    "action": "dispatchsPacking",
+                                    "selector": "",
+                                    "value": ""
+                                },
+                                {
+                                    "action": "visible",
+                                    "selector": "#dispatchTbody > tr:nth-child(1) > td:nth-child(2) > span:nth-child(5)",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "suite",
+                    "name": "Check Сonsignation label for bag",
+                    "children": [
+                        {
+                            "type": "test",
+                            "testCategory": "UI",
+                            "name": "UX FR Correspondence create",
+                            "steps": [
+                                {
+                                    "action": "goto",
+                                    "selector": "",
+                                    "value": "correspondence/add",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "#registration",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "#buttonEditCorrspondece",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#buttonEditCorrspondece",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "visible",
+                                    "selector": "div.errorMessage.hiddenArea",
+                                    "value": "display: block",
+                                    "assertion": "toHaveCSS"
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "div.errorMessage.hiddenArea > div",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "div.errorMessage.hiddenArea > div",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "openDropdown",
+                                    "selector": "#registration > div:nth-child(3) > div:nth-child(3) > div > div > div",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "#registration > div:nth-child(3) > div:nth-child(3) ul",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "#registration > div:nth-child(3) > div:nth-child(3) input",
+                                    "value": "France",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#registration ul > li.active",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "openDropdown",
+                                    "selector": "#registration > div:nth-child(5) > div.col-md-5 > div > div",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "#registration > div:nth-child(5) > div.col-md-5 ul",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#registration > div:nth-child(5) > div.col-md-5 ul [data-original-index='1']",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "check",
+                                    "selector": "[data-sys-name='Envelope']",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "check",
+                                    "selector": "[data-sys-name='UX']",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "label.error|0",
+                                    "value": "Поле обязательно для заполнения",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "openDropdown",
+                                    "selector": "td:nth-child(3) > div",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "td:nth-child(3) ul",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "td:nth-child(3) ul [data-original-index='1']",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[correspondence_phones][][phone]']",
+                                    "value": "+33123456789",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#buttonEditCorrspondece",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "label.error|0",
+                                    "value": "Введите данные",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "label.error|1",
+                                    "value": "Введите данные",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "label.error|2",
+                                    "value": "Введите данные",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "label.error|3",
+                                    "value": "Введите данные",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "label.error|4",
+                                    "value": "Введите данные",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "#SenderFName",
+                                    "value": "Costa Rodriguez",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "#DestinationFName",
+                                    "value": "Mibombo Luis",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "#DestinationAddress",
+                                    "value": "Bomboclat Street 69",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "#DestinationCity",
+                                    "value": "Paris",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "#DestinationZip",
+                                    "value": "75001",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#buttonEditCorrspondece",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "div.errorMessage.hiddenArea > p",
+                                    "value": "Вложения обязательны для заполнения",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[attachments][0][description]']",
+                                    "value": "Important documents",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[attachments][0][quantity]']",
+                                    "value": "3",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[attachments][0][weight]']",
+                                    "value": "10",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[attachments][0][price]']",
+                                    "value": "15",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[attachments][0][tn_ved_group_code]']",
+                                    "value": "252728",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#buttonEditCorrspondece",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "div.errorMessage.hiddenArea > p",
+                                    "value": "ERR_FIELD_WIDTH_REQUIRED",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[length]']",
+                                    "value": "7",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[width]']",
+                                    "value": "7",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[height]']",
+                                    "value": "7",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "#Weight",
+                                    "value": "200",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#buttonEditCorrspondece",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "#correspondenceOutgoingTable",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "barecodeAssign",
+                                    "selector": "",
+                                    "value": ""
+                                }
+                            ]
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "UI",
+                            "name": "UX FR Dispatches create",
+                            "steps": [
+                                {
+                                    "action": "createDispatchService",
+                                    "selector": "",
+                                    "value": "{                 \"recepitCountry\": \"France\",                 \"receptionCenter\": \"ROISSY CDG\",                 \"dispatchCategory\": \"B\",                 \"typeMail\": \"UX\",                 \"sendClass\": \"U\",             }"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "UI",
+                            "name": "UX FR Bag create",
+                            "method": "POST",
+                            "endpoint": "",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "steps": [
+                                {
+                                    "action": "createBag",
+                                    "selector": "",
+                                    "value": "{                 \"recepitCountry\": \"France\",                 \"typeMail\": \"UX\",             }"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "UI",
+                            "name": "Check for label",
+                            "method": "POST",
+                            "endpoint": "",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "steps": [
+                                {
+                                    "action": "goto",
+                                    "selector": "",
+                                    "value": "dispatches"
+                                },
+                                {
+                                    "action": "visible",
+                                    "selector": "#dispatchTbody > tr:nth-child(1) > td:nth-child(2) > a",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#dispatchTbody > tr:nth-child(1) > td:nth-child(2) > a",
+                                    "value": ""
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "",
+                                    "value": ""
+                                },
+                                {
+                                    "action": "visible",
+                                    "selector": "#dataListContainer > table > tbody > tr:nth-child(2) > td:nth-child(3) > span",
+                                    "value": "Отсутствует в консигнации",
+                                    "assertion": "toHaveText"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "suite",
+                    "name": "Search correspondence",
+                    "children": [
+                        {
+                            "type": "test",
+                            "testCategory": "UI",
+                            "name": "UX FR Correspondence create",
+                            "steps": [
+                                {
+                                    "action": "goto",
+                                    "selector": "",
+                                    "value": "correspondence/add",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "#registration",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "#buttonEditCorrspondece",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#buttonEditCorrspondece",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "visible",
+                                    "selector": "div.errorMessage.hiddenArea",
+                                    "value": "display: block",
+                                    "assertion": "toHaveCSS"
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "div.errorMessage.hiddenArea > div",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "div.errorMessage.hiddenArea > div",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "openDropdown",
+                                    "selector": "#registration > div:nth-child(3) > div:nth-child(3) > div > div > div",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "#registration > div:nth-child(3) > div:nth-child(3) ul",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "#registration > div:nth-child(3) > div:nth-child(3) input",
+                                    "value": "France",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#registration ul > li.active",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "openDropdown",
+                                    "selector": "#registration > div:nth-child(5) > div.col-md-5 > div > div",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "#registration > div:nth-child(5) > div.col-md-5 ul",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#registration > div:nth-child(5) > div.col-md-5 ul [data-original-index='1']",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "check",
+                                    "selector": "[data-sys-name='Envelope']",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "check",
+                                    "selector": "[data-sys-name='UX']",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "label.error|0",
+                                    "value": "Поле обязательно для заполнения",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "openDropdown",
+                                    "selector": "td:nth-child(3) > div",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "td:nth-child(3) ul",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "td:nth-child(3) ul [data-original-index='1']",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[correspondence_phones][][phone]']",
+                                    "value": "+33123456789",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#buttonEditCorrspondece",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "label.error|0",
+                                    "value": "Введите данные",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "label.error|1",
+                                    "value": "Введите данные",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "label.error|2",
+                                    "value": "Введите данные",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "label.error|3",
+                                    "value": "Введите данные",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "label.error|4",
+                                    "value": "Введите данные",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "#SenderFName",
+                                    "value": "Costa Rodriguez",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "#DestinationFName",
+                                    "value": "Mibombo Luis",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "#DestinationAddress",
+                                    "value": "Bomboclat Street 69",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "#DestinationCity",
+                                    "value": "Paris",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "#DestinationZip",
+                                    "value": "75001",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#buttonEditCorrspondece",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "div.errorMessage.hiddenArea > p",
+                                    "value": "Вложения обязательны для заполнения",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[attachments][0][description]']",
+                                    "value": "Important documents",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[attachments][0][quantity]']",
+                                    "value": "3",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[attachments][0][weight]']",
+                                    "value": "10",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[attachments][0][price]']",
+                                    "value": "15",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[attachments][0][tn_ved_group_code]']",
+                                    "value": "252728",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#buttonEditCorrspondece",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "div.errorMessage.hiddenArea > p",
+                                    "value": "ERR_FIELD_WIDTH_REQUIRED",
+                                    "assertion": "toHaveText"
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[length]']",
+                                    "value": "7",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[width]']",
+                                    "value": "7",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "[name='data[height]']",
+                                    "value": "7",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "fill",
+                                    "selector": "#Weight",
+                                    "value": "200",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "click",
+                                    "selector": "#buttonEditCorrspondece",
+                                    "value": "",
+                                    "assertion": ""
+                                },
+                                {
+                                    "action": "see",
+                                    "selector": "#correspondenceOutgoingTable",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                },
+                                {
+                                    "action": "barecodeAssign",
+                                    "selector": "",
+                                    "value": ""
+                                }
+                            ]
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "UI",
+                            "name": "Check in search for Correspondence",
+                            "method": "POST",
+                            "endpoint": "",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "steps": [
+                                {
+                                    "action": "goto",
+                                    "selector": "",
+                                    "value": "search/view"
+                                },
+                                {
+                                    "action": "fillInput",
+                                    "selector": "#filter-form > div > div.col-md-6.col-md-offset-2 > input",
+                                    "value": "search_corr"
+                                },
+                                {
+                                    "action": "visible",
+                                    "selector": "#content > div > div > div > div.clearfix.brd_wht_cnt.km_tbl > div > div.row.wraper-block > div:nth-child(1) > section > div.module-footer.text-center > ul > li.last > span",
+                                    "value": "",
+                                    "assertion": "toBeVisible"
+                                }
+                            ]
+                        }
+                    ]
                 }
             ]
         },
@@ -1108,7 +2151,7 @@
                             "stopOnFailure": false,
                             "haveFields": [],
                             "expectedStatus": 201,
-                            "action": "CREATE_BAG",
+                            "action": "CREATE_BAG_SERIAL",
                             "body": {
                                 "dispatch_code": "",
                                 "stamp_number": "bag123",
@@ -1473,404 +2516,12 @@
         },
         {
             "type": "suite",
-            "name": "@CN All",
+            "name": "@Post Tests",
             "children": [
                 {
                     "type": "suite",
-                    "name": "Create UX FR Consignation",
+                    "name": "Consign Tracking Anton",
                     "children": [
-                        {
-                            "type": "test",
-                            "testCategory": "UI",
-                            "name": "UX FR Correspondence create",
-                            "steps": [
-                                {
-                                    "action": "goto",
-                                    "selector": "",
-                                    "value": "correspondence/add",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "see",
-                                    "selector": "#registration",
-                                    "value": "",
-                                    "assertion": "toBeVisible"
-                                },
-                                {
-                                    "action": "see",
-                                    "selector": "#buttonEditCorrspondece",
-                                    "value": "",
-                                    "assertion": "toBeVisible"
-                                },
-                                {
-                                    "action": "click",
-                                    "selector": "#buttonEditCorrspondece",
-                                    "value": "",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "visible",
-                                    "selector": "div.errorMessage.hiddenArea",
-                                    "value": "display: block",
-                                    "assertion": "toHaveCSS"
-                                },
-                                {
-                                    "action": "see",
-                                    "selector": "div.errorMessage.hiddenArea > div",
-                                    "value": "",
-                                    "assertion": "toBeVisible"
-                                },
-                                {
-                                    "action": "click",
-                                    "selector": "div.errorMessage.hiddenArea > div",
-                                    "value": "",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "openDropdown",
-                                    "selector": "#registration > div:nth-child(3) > div:nth-child(3) > div > div > div",
-                                    "value": "",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "see",
-                                    "selector": "#registration > div:nth-child(3) > div:nth-child(3) ul",
-                                    "value": "",
-                                    "assertion": "toBeVisible"
-                                },
-                                {
-                                    "action": "fill",
-                                    "selector": "#registration > div:nth-child(3) > div:nth-child(3) input",
-                                    "value": "France",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "click",
-                                    "selector": "#registration ul > li.active",
-                                    "value": "",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "openDropdown",
-                                    "selector": "#registration > div:nth-child(5) > div.col-md-5 > div > div",
-                                    "value": "",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "see",
-                                    "selector": "#registration > div:nth-child(5) > div.col-md-5 ul",
-                                    "value": "",
-                                    "assertion": "toBeVisible"
-                                },
-                                {
-                                    "action": "click",
-                                    "selector": "#registration > div:nth-child(5) > div.col-md-5 ul [data-original-index='1']",
-                                    "value": "",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "check",
-                                    "selector": "[data-sys-name='Envelope']",
-                                    "value": "",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "check",
-                                    "selector": "[data-sys-name='UX']",
-                                    "value": "",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "see",
-                                    "selector": "label.error|0",
-                                    "value": "Поле обязательно для заполнения",
-                                    "assertion": "toHaveText"
-                                },
-                                {
-                                    "action": "openDropdown",
-                                    "selector": "td:nth-child(3) > div",
-                                    "value": "",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "see",
-                                    "selector": "td:nth-child(3) ul",
-                                    "value": "",
-                                    "assertion": "toBeVisible"
-                                },
-                                {
-                                    "action": "click",
-                                    "selector": "td:nth-child(3) ul [data-original-index='1']",
-                                    "value": "",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "fill",
-                                    "selector": "[name='data[correspondence_phones][][phone]']",
-                                    "value": "+33123456789",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "click",
-                                    "selector": "#buttonEditCorrspondece",
-                                    "value": "",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "see",
-                                    "selector": "label.error|0",
-                                    "value": "Введите данные",
-                                    "assertion": "toHaveText"
-                                },
-                                {
-                                    "action": "see",
-                                    "selector": "label.error|1",
-                                    "value": "Введите данные",
-                                    "assertion": "toHaveText"
-                                },
-                                {
-                                    "action": "see",
-                                    "selector": "label.error|2",
-                                    "value": "Введите данные",
-                                    "assertion": "toHaveText"
-                                },
-                                {
-                                    "action": "see",
-                                    "selector": "label.error|3",
-                                    "value": "Введите данные",
-                                    "assertion": "toHaveText"
-                                },
-                                {
-                                    "action": "see",
-                                    "selector": "label.error|4",
-                                    "value": "Введите данные",
-                                    "assertion": "toHaveText"
-                                },
-                                {
-                                    "action": "fill",
-                                    "selector": "#SenderFName",
-                                    "value": "Costa Rodriguez",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "fill",
-                                    "selector": "#DestinationFName",
-                                    "value": "Mibombo Luis",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "fill",
-                                    "selector": "#DestinationAddress",
-                                    "value": "Bomboclat Street 69",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "fill",
-                                    "selector": "#DestinationCity",
-                                    "value": "Paris",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "fill",
-                                    "selector": "#DestinationZip",
-                                    "value": "75001",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "click",
-                                    "selector": "#buttonEditCorrspondece",
-                                    "value": "",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "see",
-                                    "selector": "div.errorMessage.hiddenArea > p",
-                                    "value": "Вложения обязательны для заполнения",
-                                    "assertion": "toHaveText"
-                                },
-                                {
-                                    "action": "fill",
-                                    "selector": "[name='data[attachments][0][description]']",
-                                    "value": "Important documents",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "fill",
-                                    "selector": "[name='data[attachments][0][quantity]']",
-                                    "value": "3",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "fill",
-                                    "selector": "[name='data[attachments][0][weight]']",
-                                    "value": "10",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "fill",
-                                    "selector": "[name='data[attachments][0][price]']",
-                                    "value": "15",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "fill",
-                                    "selector": "[name='data[attachments][0][tn_ved_group_code]']",
-                                    "value": "252728",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "click",
-                                    "selector": "#buttonEditCorrspondece",
-                                    "value": "",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "see",
-                                    "selector": "div.errorMessage.hiddenArea > p",
-                                    "value": "ERR_FIELD_WIDTH_REQUIRED",
-                                    "assertion": "toHaveText"
-                                },
-                                {
-                                    "action": "fill",
-                                    "selector": "[name='data[length]']",
-                                    "value": "7",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "fill",
-                                    "selector": "[name='data[width]']",
-                                    "value": "7",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "fill",
-                                    "selector": "[name='data[height]']",
-                                    "value": "7",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "fill",
-                                    "selector": "#Weight",
-                                    "value": "200",
-                                    "assertion": "toBeVisible"
-                                },
-                                {
-                                    "action": "click",
-                                    "selector": "#buttonEditCorrspondece",
-                                    "value": "",
-                                    "assertion": ""
-                                },
-                                {
-                                    "action": "see",
-                                    "selector": "#correspondenceOutgoingTable",
-                                    "value": "",
-                                    "assertion": "toBeVisible"
-                                },
-                                {
-                                    "action": "barecodeAssign",
-                                    "selector": "",
-                                    "value": ""
-                                }
-                            ]
-                        },
-                        {
-                            "type": "test",
-                            "testCategory": "UI",
-                            "name": "UX FR Dispatches create",
-                            "steps": [
-                                {
-                                    "action": "createDispatchService",
-                                    "selector": "",
-                                    "value": "{                 \"recepitCountry\": \"France\",                 \"receptionCenter\": \"ROISSY CDG\",                 \"dispatchCategory\": \"B\",                 \"typeMail\": \"UX\",                 \"sendClass\": \"U\",             }"
-                                }
-                            ]
-                        },
-                        {
-                            "type": "test",
-                            "testCategory": "UI",
-                            "name": "UX FR Bag create",
-                            "method": "POST",
-                            "endpoint": "",
-                            "stopOnFailure": false,
-                            "haveFields": [],
-                            "steps": [
-                                {
-                                    "action": "createBag",
-                                    "selector": "",
-                                    "value": "{                 \"recepitCountry\": \"France\",                 \"typeMail\": \"UX\",             }"
-                                }
-                            ]
-                        },
-                        {
-                            "type": "test",
-                            "testCategory": "UI",
-                            "name": "UX FR Bags packing",
-                            "method": "POST",
-                            "endpoint": "",
-                            "stopOnFailure": false,
-                            "haveFields": [],
-                            "steps": [
-                                {
-                                    "action": "bagsPacking",
-                                    "selector": "",
-                                    "value": ""
-                                }
-                            ]
-                        },
-                        {
-                            "type": "test",
-                            "testCategory": "UI",
-                            "name": "UX FR Dispatch packing",
-                            "method": "POST",
-                            "endpoint": "",
-                            "stopOnFailure": false,
-                            "haveFields": [],
-                            "steps": [
-                                {
-                                    "action": "dispatchsPacking",
-                                    "selector": "",
-                                    "value": ""
-                                }
-                            ]
-                        },
-                        {
-                            "type": "test",
-                            "testCategory": "UI",
-                            "name": "Open Automated created Consignation",
-                            "method": "POST",
-                            "endpoint": "",
-                            "stopOnFailure": false,
-                            "haveFields": [],
-                            "steps": [
-                                {
-                                    "action": "goto",
-                                    "selector": "",
-                                    "value": "consignment#lbl_tab2"
-                                },
-                                {
-                                    "action": "visible",
-                                    "selector": "#consignmentsPackedTbody > tr:nth-child(1) > td.text-right > div > div:nth-child(2) > input",
-                                    "value": "",
-                                    "assertion": "toBeVisible"
-                                },
-                                {
-                                    "action": "click",
-                                    "selector": "#consignmentsPackedTbody > tr:nth-child(1) > td.text-right > div > div:nth-child(2) > input",
-                                    "value": ""
-                                },
-                                {
-                                    "action": "visible",
-                                    "selector": "#ListOfDocuments",
-                                    "value": "",
-                                    "assertion": "toBeVisible"
-                                },
-                                {
-                                    "action": "checkDocuments",
-                                    "selector": "#ListOfDocuments",
-                                    "value": ""
-                                }
-                            ]
-                        },
                         {
                             "type": "test",
                             "testCategory": "API",
@@ -1881,7 +2532,7 @@
                             "haveFields": [],
                             "body": {
                                 "sender_country_code": "CN",
-                                "service_code": "ru_a_ux_rumowv",
+                                "service_code": "ru_ux_c_rumowv",
                                 "attachments_currency_code": "RUB",
                                 "attachments": [
                                     {
@@ -1892,7 +2543,94 @@
                                 "aliases": []
                             },
                             "expectedStatus": 200,
-                            "action": "CREATE_CORR"
+                            "action": "CREATE_CORR",
+                            "params": {
+                                "count": 10
+                            }
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Dispatch UX",
+                            "method": "POST",
+                            "endpoint": "/API/dispatch",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "expectedStatus": 201,
+                            "body": {
+                                "service_code": "ru_ux_c_rumowv",
+                                "logistic_code": "KEPBKLGT001534",
+                                "sent_date": "2026-03-09"
+                            },
+                            "action": "CREATE_DISPATCH"
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Bag UX",
+                            "method": "POST",
+                            "endpoint": "/API/bag",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "expectedStatus": 201,
+                            "action": "CREATE_BAG_SERIAL",
+                            "body": {
+                                "dispatch_code": "",
+                                "stamp_number": "bag123",
+                                "is_final": 1,
+                                "weight": 0,
+                                "weight_net": 0,
+                                "unregistered_items_count": 0,
+                                "mail_format": "X",
+                                "correspondence": []
+                            }
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Pack bag",
+                            "method": "PATCH",
+                            "endpoint": "/API/bag/{bag_code}/pack",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "expectedStatus": 200,
+                            "action": "PACK_BAG_SERIAL",
+                            "params": {
+                                "bag_code": ""
+                            }
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Pack dispatch",
+                            "method": "PATCH",
+                            "endpoint": "/API/dispatch/{dispatch_code}/pack",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "params": {
+                                "dispatch_code": ""
+                            },
+                            "action": "PACK_DISPATCH",
+                            "expectedStatus": 200
+                        },
+                        {
+                            "type": "test",
+                            "testCategory": "API",
+                            "name": "Create Consignation",
+                            "method": "POST",
+                            "endpoint": "/API/consignment",
+                            "stopOnFailure": false,
+                            "haveFields": [],
+                            "action": "CREATE_CONSIGNATION",
+                            "body": {
+                                "service_code": "ru_ux_c_rumowv",
+                                "logistic_code": "KEPBKLGT001534",
+                                "transport_type": "TR",
+                                "date_sent": "2026-03-09",
+                                "transport_number": "TESTO69",
+                                "bags": []
+                            },
+                            "expectedStatus": 201
                         }
                     ]
                 }
