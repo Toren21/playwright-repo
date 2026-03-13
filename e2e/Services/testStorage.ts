@@ -1,6 +1,7 @@
 export const Storage = {
 
     uiStorage: {
+        lastEntity: {} as any,
         letterBarecode: '',
         letterCode: '',
         dispatchCodes: {

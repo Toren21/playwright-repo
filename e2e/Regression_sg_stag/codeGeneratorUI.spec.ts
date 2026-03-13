@@ -67,28 +67,6 @@ const sendTaggedTestsToHistory = async (testTree: TestNode[]) => {
     }
 };
 
-const sendTestResultToHistory = async (nodeName: string, status: string, requestData: any, responseData: any, folderPath: string) => {
-    try {
-        const payload = {
-            runId: currentRunId,
-            testName: nodeName,
-            folderPath: folderPath,
-            status: status,
-            timestamp: new Date().toISOString(),
-            request: requestData,
-            response: responseData
-        };
-
-        await fetch('http://192.168.1.95:3000/api/history', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-        });
-        console.log(`✅ [History] Отправлено: ${folderPath} -> ${nodeName}`);
-    } catch (e: any) {
-        console.warn(`❌ [History Server] Ошибка: ${e.message}. Проверь, запущен ли node server.js`);
-    }
-};
 
 /**
  * Основной генератор тестов.
@@ -160,7 +138,7 @@ async function executeAsSteps(nodes: any[], context: any) {
                 if (node.testCategory === 'UI') {
                    
                     for (const step of node.steps || []) {
-                        await executeUiStep(page, step, testData.authData.ui.baseUrl);
+                        await executeUiStep(page, step, testData.authData.ui.baseUrl, request);
                     }
                     totalRequests = node.steps?.length || 1;
                 } else {
@@ -193,11 +171,14 @@ async function executeAsSteps(nodes: any[], context: any) {
                                         fullUrl,
                                         {
                                             data: body,
+                                            
                                             params: params,
                                             headers: {
                                                 'Authorization': `Bearer ${process.env.AUTH_TOKEN}`,
                                                 'Content-Type': 'application/json',
-                                                'accept': 'application/json'
+                                                'accept': 'application/json',
+                                                'Cookie' : 'selenium=1'
+                                                
                                             }
                                         }
                                     );

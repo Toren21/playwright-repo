@@ -41,7 +41,6 @@ export async function login(request: APIRequestContext, authData: any, endpoint:
     return body.access_token;
 }
 
-
 export interface CorrespondenceData {
     recepitCountry: string;
     corrtype: number;
@@ -52,9 +51,6 @@ export interface BagData {
     recepitCountry: string;
     typeMail: string;
 }
-
-
-
 interface DispatchData {
     recepitCountry: string;
     dispatchCategory: string;
@@ -426,73 +422,75 @@ export async function bagsPack(page: Page, baseUrl: string) {
         }
     });
 }
+
 export async function dispatchesPack(page: Page, baseUrl: string) {
 
     await allure.step("Close dispatches", async () => {
-      await page.goto(`${baseUrl}dispatches`);
-      await expect(page.locator('#content  h2')).toBeVisible();
-      await expect(page.locator('#content > div > div > div > ul > li:nth-child(1) > a')).toBeVisible();
-
-      const closeButtons = page.locator('#dispatchTbody button');
-
-      while (await closeButtons.count() > 0) {
+        await page.goto(`${baseUrl}dispatches`);
+        await expect(page.locator('#content  h2')).toBeVisible();
         await expect(page.locator('#content > div > div > div > ul > li:nth-child(1) > a')).toBeVisible();
-        //await page.click('#content > div > div > div > ul > li:nth-child(1) > a');
-        const button = closeButtons.first();
 
-        await expect(button).toBeVisible();
-        await button.click();
+        const closeButtons = page.locator('#dispatchTbody button');
 
-        await expect(page.locator('#btnConfirm')).toBeVisible();
-        await page.click('#btnConfirm');
-        await page.click('#btnConfirm');
-        await expect(page.locator('#flashMessage')).toBeVisible();
-        console.log(closeButtons.count());
+        while (await closeButtons.count() > 0) {
+            await expect(page.locator('#content > div > div > div > ul > li:nth-child(1) > a')).toBeVisible();
+            //await page.click('#content > div > div > div > ul > li:nth-child(1) > a');
+            const button = closeButtons.first();
 
-        await page.click('#content > div > div > div > ul > li:nth-child(1) > a');
+            await expect(button).toBeVisible();
+            await button.click();
 
-      }
+            await expect(page.locator('#btnConfirm')).toBeVisible();
+            await page.click('#btnConfirm');
+            await page.click('#btnConfirm');
+            await expect(page.locator('#flashMessage')).toBeVisible();
+            console.log(closeButtons.count());
 
+            await page.click('#content > div > div > div > ul > li:nth-child(1) > a');
 
-      // check dispatch documents
-    //   await expect(page.locator('#content > div > div > div > ul > li:nth-child(2) > a')).toBeVisible();
-    //   await page.click('#content > div > div > div > ul > li:nth-child(2) > a');
-
-    //   const docOpenButtons = page.locator('#dispatchPackedTbody  div:nth-child(2) > input');
-
-    //   let i = 0;
-    //   while (i < await docOpenButtons.count()) {
-    //     const button = docOpenButtons.nth(i++);
-
-    //     await expect(button).toBeVisible();
-    //     await button.click();
-    //     await expect(page.locator('a[data-document]').first()).toBeVisible();
-
-    //     const pdfNodes = await page
-    //       .locator('a[data-document]')
-    //       .elementHandles();
-
-    //     console.log('PDF count:', pdfNodes.length);
-
-    //     for (const pdfNode of pdfNodes) {
-    //       const [newPage] = await Promise.all([
-    //         page.context().waitForEvent('page'),
-    //         pdfNode.click(),
-    //       ]);
-
-    //       await newPage.waitForLoadState('load');
-    //       console.log('New page opened:', newPage.url());
-
-    //       await newPage.close();
-    //     }
+        }
 
 
-    //     await expect(page.locator('#closeModal')).toBeVisible();
-    //     await page.click('#closeModal');
-    //   }
+        // check dispatch documents
+        //   await expect(page.locator('#content > div > div > div > ul > li:nth-child(2) > a')).toBeVisible();
+        //   await page.click('#content > div > div > div > ul > li:nth-child(2) > a');
+
+        //   const docOpenButtons = page.locator('#dispatchPackedTbody  div:nth-child(2) > input');
+
+        //   let i = 0;
+        //   while (i < await docOpenButtons.count()) {
+        //     const button = docOpenButtons.nth(i++);
+
+        //     await expect(button).toBeVisible();
+        //     await button.click();
+        //     await expect(page.locator('a[data-document]').first()).toBeVisible();
+
+        //     const pdfNodes = await page
+        //       .locator('a[data-document]')
+        //       .elementHandles();
+
+        //     console.log('PDF count:', pdfNodes.length);
+
+        //     for (const pdfNode of pdfNodes) {
+        //       const [newPage] = await Promise.all([
+        //         page.context().waitForEvent('page'),
+        //         pdfNode.click(),
+        //       ]);
+
+        //       await newPage.waitForLoadState('load');
+        //       console.log('New page opened:', newPage.url());
+
+        //       await newPage.close();
+        //     }
+
+
+        //     await expect(page.locator('#closeModal')).toBeVisible();
+        //     await page.click('#closeModal');
+        //   }
 
     });
 }
+
 
 
 

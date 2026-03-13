@@ -53,7 +53,7 @@ export const fillCorrespondence = (input: any = {}) => {
         description: getVal(att.description, faker.commerce.productName()),
         quantity: getVal(att.quantity, faker.number.int({ min: 1, max: 5 })),
         weight: Storage.apiStorage.weight_correspondence,
-       
+
         price: getVal(att.price, parseFloat(faker.commerce.price({ min: 10, max: 500 }))),
         tn_ved_group_code: getVal(att.tn_ved_group_code, faker.string.numeric(6)),
         country_of_origin: getVal(att.country_of_origin, "US")
@@ -254,12 +254,12 @@ export const apiActions: Record<string, ApiActionHooks> = {
         before: (body) => {
             body.dispatch_code = Storage.apiStorage.dispatch_codes.shift();
 
-            
+
             body.correspondence.push(...Storage.apiStorage.correspondence_codes);
             body.weight = Storage.apiStorage.weight_correspondence + 2;
             body.weight_net = 2;
             Storage.apiStorage.correspondence_codes = [];
-           ;
+            ;
         },
         after: (res) => {
             Storage.apiStorage.bag_codes.push(res.bag_code);
@@ -278,7 +278,7 @@ export const apiActions: Record<string, ApiActionHooks> = {
             body.dispatch_code = Storage.apiStorage.dispatch_codes[0];
             body.correspondence.push(...Storage.apiStorage.correspondence_codes);
             Storage.apiStorage.correspondence_codes = [];
-             Storage.apiStorage.barcodes = [];
+            Storage.apiStorage.barcodes = [];
         },
         after: (res) => {
             Storage.apiStorage.bag_codes.push(res.bag_code);
@@ -368,6 +368,7 @@ export const apiActions: Record<string, ApiActionHooks> = {
         }
     },
 
+
     'DELETE_CONSIGNATION': {
         before: (_, params) => {
             params.consignment_code = Storage.apiStorage.consignment_codes.shift();
@@ -385,7 +386,6 @@ export const apiActions: Record<string, ApiActionHooks> = {
             console.log("TEST_API response received:", res);
         }
     },
-
 
 
 
