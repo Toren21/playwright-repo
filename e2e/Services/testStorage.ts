@@ -1,4 +1,5 @@
 export const Storage = {
+    logActions: [] as string[],
 
     uiStorage: {
         lastEntity: {} as any,

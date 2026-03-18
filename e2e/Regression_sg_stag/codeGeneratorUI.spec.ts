@@ -9,7 +9,7 @@ import testData from './tests.json';
 import { apiActions } from '../Services/ApiActions';
 import { executeUiStep } from '../Services/uiActions';
 import { log } from 'console';
-
+import { Storage } from '../Services/testStorage'
 
 /**
  * Вспомогательная функция для отправки результатов на сервер.
@@ -86,13 +86,13 @@ const buildHybridTests = (nodes: any[], parentPath: string = "", inheritBot: boo
             if (hasDirectTests) {
                 test(`${node.name}`, async ({ request, browser }, testInfo) => {
                     const context = await browser.newContext();
-               
+
                     await context.addCookies([{ name: "selenium", value: "1", url: testData.authData.ui.baseUrl }]);
                     const page = await context.newPage();
-                    
+
                     test.setTimeout(node.children.length * 60000 * (node.iterations || 1));
 
-                 
+
                     const hasUiSteps = node.children.some((child: { testCategory: string; }) => child.testCategory === 'UI');
                     if (hasUiSteps) {
                         await test.step('Initial UI Login', async () => {
@@ -101,7 +101,7 @@ const buildHybridTests = (nodes: any[], parentPath: string = "", inheritBot: boo
                     }
 
                     try {
-                       
+
                         await executeAsSteps(node.children || [], { request, page, currentPath, isBotActive, testInfo });
                     } finally {
                         await context.close();
@@ -122,7 +122,7 @@ async function executeAsSteps(nodes: any[], context: any) {
 
     for (const node of nodes) {
         if (node.type === 'suite') {
-    
+
             await test.step(`Folder: ${node.name}`, async () => {
                 await executeAsSteps(node.children || [], context);
             });
@@ -136,13 +136,13 @@ async function executeAsSteps(nodes: any[], context: any) {
 
             try {
                 if (node.testCategory === 'UI') {
-                   
+
                     for (const step of node.steps || []) {
                         await executeUiStep(page, step, testData.authData.ui.baseUrl, request);
                     }
                     totalRequests = node.steps?.length || 1;
                 } else {
-               
+
                     const apiConfig = testData.authData.api;
                     const isLoadAction = node.action?.includes('LOAD_CORRESPONDENCE') || node.action?.includes('GENERATE');
 
@@ -171,14 +171,14 @@ async function executeAsSteps(nodes: any[], context: any) {
                                         fullUrl,
                                         {
                                             data: body,
-                                            
+
                                             params: params,
                                             headers: {
                                                 'Authorization': `Bearer ${process.env.AUTH_TOKEN}`,
                                                 'Content-Type': 'application/json',
                                                 'accept': 'application/json',
-                                                'Cookie' : 'selenium=1'
-                                                
+                                                'Cookie': 'selenium=1'
+
                                             }
                                         }
                                     );
@@ -197,7 +197,7 @@ async function executeAsSteps(nodes: any[], context: any) {
                                     }
 
                                     totalRequests++;
-                                    
+
                                     if (totalRequests === 1) {
                                         lastRequest = { method: node.method, url: fullUrl, body: body };
                                         lastResponse = { code: response.status(), data: resBody };
@@ -215,7 +215,7 @@ async function executeAsSteps(nodes: any[], context: any) {
             } catch (error) {
                 await allure.attachment("Request Info", JSON.stringify(lastRequest, null, 2), "application/json");
                 await allure.attachment("Response Info", JSON.stringify(lastResponse, null, 2), "application/json");
-                throw error; 
+                throw error;
             } finally {
                 const endTime = performance.now();
                 if (isBotActive) {
@@ -246,5 +246,12 @@ test.describe(`🚀 API[ ${clean(testData.authData.api.baseUrl)} ] | UI[ ${clean
     });
 
     buildHybridTests(testData.testTree);
+});
+
+test.afterAll(async () => {
+    console.log("------------Actions log------------------");
+    Storage.logActions.forEach((action, index) => {
+        console.log(`${index + 1}. ${action} \n`);
+    });
 });
 

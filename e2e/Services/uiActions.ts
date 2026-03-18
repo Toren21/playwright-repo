@@ -44,6 +44,29 @@ export async function executeUiStep(page: Page, step: any, baseUrl: string = '',
         }
     };
 
+
+    //---------- Acions logs ------------
+
+    const standardPlaywrightActions = ['click', 'fill', 'check', 'goto', 'hover', 'press', 'evaluate', 'waitFor', 'see', 'openDropdown', 'visible',
+        'fillInput'];
+
+    if (!standardPlaywrightActions.includes(step.action)) {
+
+        if (!Storage.logActions) {
+            Storage.logActions = [];
+        }
+
+        Storage.logActions.push(
+            step.action,
+
+        );
+    }
+    //-----------------------------------
+
+
+
+
+
     await allure.step(`UI Action: ${step.action} | Selector: ${step.selector || 'N/A'}`, async () => {
         switch (step.action) {
             case 'click':
@@ -77,6 +100,9 @@ export async function executeUiStep(page: Page, step: any, baseUrl: string = '',
                 }
                 break;
             }
+
+            //----------------------------------------------
+
             case 'openDropdown': {
                 await expect(page.locator(step.selector)).toBeVisible();
                 await page.locator(step.selector).evaluate((node: any) => node.classList.add('open'));
@@ -243,6 +269,31 @@ export async function executeUiStep(page: Page, step: any, baseUrl: string = '',
                             }
                             break;
                         }
+                        case 'dispatch_code': {
+
+                            let safeDispatchCode = Storage.uiStorage.dispatchCodes.dispatchCode;
+                            if (typeof safeDispatchCode === 'object' && safeDispatchCode !== null) {
+                                safeDispatchCode = (safeDispatchCode as any).dispatchCode || (safeDispatchCode as any).dispatch_code;
+                            }
+
+                            const formData = {
+                                "action": "dispatch",
+                                [step.value]: safeDispatchCode
+                            };
+
+                            const resJson = await fetchEntity(request, apiUrl, formData, cookieString, userAgent);
+
+
+                            if (resJson?.success && resJson.data) {
+                                const entityData = Array.isArray(resJson.data) ? resJson.data[0] : resJson.data;
+                                console.log("Success Parsed Bag:", entityData?.bag_code);
+                                Storage.uiStorage.lastEntity = entityData;
+                            } else {
+                                console.error("Data parsing failed or success is false", resJson);
+                            }
+                            break;
+                        }
+
                     }
                 } catch (e: any) {
                     console.error(`[getEntity] Error for ${step.value}:`, e.message);
@@ -365,9 +416,93 @@ export async function executeUiStep(page: Page, step: any, baseUrl: string = '',
                 });
                 break;
             }
+            case 'dispatchModalSearch': {
+
+                await allure.step("Open search modal", async () => {
+                    await page.fill('#filter-form > div > div.col-md-6.col-md-offset-2 > input', Storage.uiStorage.letterBarecode);
+                    await page.press('#filter-form > div > div.col-md-6.col-md-offset-2 > input', 'Enter');
+                    await expect(page.locator(`#${Storage.uiStorage.letterCode} > td:nth-child(3) > a`)).toBeVisible();
+                    await page.click(`#${Storage.uiStorage.letterCode} > td:nth-child(4) > a`);
+                });
+
+                await allure.step("Testing search modal (Data verification)", async () => {
+                    const entity = Storage.uiStorage.lastEntity;
+
+                    await allure.step("Verify dispatch_code", async () => {
+                        await expect(page.locator('#dispatch_code')).toHaveText(String(entity.dispatch_code));
+                    });
+
+                    await allure.step("Verify agent_code", async () => {
+                        await expect(page.locator(`#tab_${entity.dispatch_code} > div > div.col-md-4.dividedRows.inp_form > div:nth-child(11) > div:nth-child(1) > div > p`)).toHaveText(String(entity.agent_code));
+                    });
+
+                    await allure.step("Verify s8_code", async () => {
+                        const s8 = String(entity.s8_code);
+
+                        const formattedS8Code = `${s8.slice(0, 6)} ${s8.slice(6, 12)} ${s8.slice(12, 13)} ${s8.slice(13, 15)} ${s8.slice(15, 16)} ${s8.slice(16)}`;
+
+                        await expect(page.locator(`#tab_${entity.dispatch_code} > div > div.col-md-4.dividedRows.inp_form > div.form-group.text-bold > p`))
+                            .toHaveText(formattedS8Code);
+                    });
+
+                    await allure.step("Verify dispatch_number", async () => {
+                        await expect(page.locator(`#tab_${entity.dispatch_code} > div > div.col-md-4.dividedRows.inp_form > div:nth-child(5) > div.col-md-6.dividedRows.inp_form > div > p`)).toHaveText(String(entity.dispatch_number));
+                    });
+
+                    await allure.step("Verify weight", async () => {
+
+                        const formattedWeight = String(Number(entity.weight));
+
+                        await expect(page.locator(`#tab_${entity.dispatch_code} > div > div.col-md-4.dividedRows.inp_form > div:nth-child(6) > div:nth-child(1) > div > p`))
+                            .toHaveText(formattedWeight);
+                    });
+
+
+                    await allure.step("Verify bags_count", async () => {
+                        await expect(page.locator(`#tab_${entity.dispatch_code} > div > div.col-md-4.dividedRows.inp_form > div:nth-child(6) > div:nth-child(2) > div > p`)).toHaveText(String(entity.bags_count));
+                    });
+
+                    await allure.step("Verify registered_date", async () => {
+                        await expect(page.locator(`#tab_${entity.dispatch_code} > div > div.col-md-4.dividedRows.inp_form > div:nth-child(8) > div:nth-child(1) > div > p`)).toHaveText(String(entity.registered_date));
+                    });
+
+                    await allure.step("Verify sent_date", async () => {
+                        await expect(page.locator(`#tab_${entity.dispatch_code} > div > div.col-md-4.dividedRows.inp_form > div:nth-child(8) > div:nth-child(2) > div > p`)).toHaveText(String(entity.sent_date));
+                    });
+
+                    await allure.step("Verify user_code", async () => {
+                        await expect(page.locator(`#tab_${entity.dispatch_code} > div > div.col-md-4.dividedRows.inp_form > div:nth-child(11) > div:nth-child(2) > div > p`)).toHaveText(String(entity.user_code));
+                    });
+
+                    await allure.step("Verify mail_format", async () => {
+                        await expect(page.locator(`#tab_${entity.dispatch_code} > div > div.col-md-4.dividedRows.inp_form > div:nth-child(9) > div:nth-child(2) > div > p > b`)).toHaveText(String(entity.mail_format));
+                    });
+
+                    await allure.step("Verify bulk_mail", async () => {
+
+                        const expectedText = entity.bulk_mail == '1' ? 'Да' : 'Нет';
+
+                        await expect(page.locator(`#bulk-mail > small`))
+                            .toHaveText(expectedText);
+                    });
+
+
+                });
+                break;
+
+
+            };
+            case 'consigmentModal': {
+
+
+                break;
+            }
         }
 
-        // --- Блок Ассерций ---
+
+
+
+
         if (step.assertion) {
             const pageAssertions = ['toHaveURL', 'toHaveTitle'];
             const isPageAssertion = pageAssertions.includes(step.assertion);

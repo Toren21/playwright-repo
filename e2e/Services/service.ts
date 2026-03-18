@@ -119,7 +119,7 @@ export async function createBag(page: any, data: BagData, temp: any, baseUrl: st
     });
 
     await allure.step("Verify and extract Bag ID", async () => {
-        const lastRow = page.locator('#bagsTbody > tr:nth-last-child(1)');
+        const lastRow = page.locator('#bagsTbody > tr:first-child');
         await expect(lastRow).toBeVisible();
 
         const bagCodeLocator = lastRow.locator('td:nth-child(2) a');
