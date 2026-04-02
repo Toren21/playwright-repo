@@ -1,0 +1,359 @@
+.mt-0, .my-0 {
+    margin-top: 0 !important;
+}
+
+.ml-3, .mx-3 {
+    margin-left: 1rem !important;
+}
+
+.pb-0, .py-0 {
+    padding-bottom: 0 !important;
+}
+
+.mr-3, .mx-3 {
+    margin-right: 1rem !important;
+}
+
+.mt-3, .my-3 {
+    margin-top: 2rem !important;
+}
+
+#dashboard {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1.7;
+    color: #23282c;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+.callout {
+    position: relative;
+    padding: 0 1rem;
+    margin: 1rem 0;
+    border-left: 4px solid #c8ced3;
+    border-radius: 0.25rem;
+}
+
+.callout-info {
+    border-left-color: #63c2de;
+}
+
+.callout-success {
+    border-left-color: #4dbd74;
+}
+
+.callout-danger {
+    border-left-color: #f86c6b;
+}
+
+.card.bg-warning {
+    border-color: #c69500;
+}
+
+.bg-warning {
+    background-color: #ffc107 !important;
+}
+
+.card.bg-success {
+    border-color: #379457;
+}
+
+#dashboard h1, #dashboard h2, #dashboard h3, #dashboard h4, #dashboard h5, #dashboard h6,
+#dashboard .h1, #dashboard .h2, #dashboard .h3, #dashboard .h4, #dashboard .h5, #dashboard .h6 {
+    margin-bottom: 0.5rem;
+    font-family: inherit;
+    font-weight: 500;
+    line-height: 1.2;
+    color: inherit;
+}
+
+.callout .chart-wrapper {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    float: right;
+    width: 50%;
+}
+
+.card {
+    word-wrap: break-word;
+}
+
+.chart-wrapper canvas {
+    width: 100%;
+    padding: 0;
+}
+
+.text-muted {
+    color: #73818f !important;
+}
+
+small.text-muted, .small {
+    font-size: 80%;
+    font-weight: 400;
+}
+
+
+hr {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    border: 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.progress-group {
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-flow: row wrap;
+    flex-flow: row wrap;
+    margin-bottom: 0;
+    border-bottom: 1px solid #cdcdcd;
+}
+
+.progress-group:hover {
+    background: rgba(0, 0, 21, 0.075);
+    cursor: pointer;
+}
+
+.progress-group-header {
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-preferred-size: 100%;
+    flex-basis: 100%;
+    -ms-flex-align: end;
+    align-items: flex-end;
+    padding: 4px 4px;
+}
+
+.align-items-end {
+    -ms-flex-align: end !important;
+    align-items: flex-end !important;
+}
+
+.progress-group-icon {
+    margin: 0 1rem 0 0.25rem;
+    font-size: 1.09375rem;
+}
+
+.icon-globe::before {
+    content: "\e037";
+}
+
+.font-weight-bold {
+    font-weight: 700 !important;
+}
+
+.ml-auto, .mx-auto {
+    margin-left: auto !important;
+}
+
+.mr-2, .mx-2 {
+    margin-right: 0.5rem !important;
+}
+
+.bg-danger {
+    background-color: #f86c6b !important;
+}
+
+.progress-group-header + .progress-group-bars {
+    -ms-flex-preferred-size: 100%;
+    flex-basis: 100%;
+}
+
+.progress-group-bars {
+    -ms-flex-positive: 1;
+    flex-grow: 1;
+    -ms-flex-item-align: center;
+    align-self: center;
+}
+
+.progress {
+    display: -ms-flexbox;
+    display: flex;
+    height: 1rem;
+    overflow: hidden;
+    font-size: 0.65625rem;
+    background-color: #f0f3f5;
+    border-radius: 0.25rem;
+}
+
+.progress-xs {
+    height: 4px;
+}
+
+.progress-bar {
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -ms-flex-pack: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+    white-space: nowrap;
+    background-color: #20a8d8;
+    transition: width 0.6s ease;
+}
+
+.bg-success {
+    background-color: #4dbd74 !important;
+}
+
+.bg-primary, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-dark {
+    color: #fff;
+}
+
+.progress-group .flag-icon {
+    display: inline-block;
+    font-size: 17px;
+    margin-right: 7px;
+    margin-bottom: 4px;
+}
+
+.card {
+    position: relative;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    min-width: 0;
+    word-wrap: break-word;
+    background-color: #fff;
+    background-clip: border-box;
+    border: 1px solid #c8ced3;
+    border-radius: 0.25rem;
+}
+
+.card-body {
+    -ms-flex: 1 1 auto;
+    flex: 1 1 auto;
+    padding: 20px;
+}
+
+.text-value {
+    font-size: 1.3125rem;
+    font-weight: 600;
+}
+
+#dashboard .card {
+    margin-bottom: 20px;
+}
+
+.card .text-value {
+
+}
+
+.card.bg-danger {
+    border-color: #f5302e;
+}
+
+.card-num {
+    font-size: 18px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.card-desc {
+    display: inline-block;
+    vertical-align: top;
+    line-height: 31px;
+    margin-left: 4px;
+}
+
+
+.chartjs-tooltip {
+    position: absolute;
+    z-index: 1021;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    padding: 0.5rem 0.75rem;
+    color: #fff;
+    pointer-events: none;
+    background: rgba(0, 0, 0, 0.7);
+    opacity: 0;
+    transition: all 0.25s ease;
+    -webkit-transform: translate(-50%, 0);
+    transform: translate(-50%, 0);
+    border-radius: 0.5rem;
+}
+
+.chartjs-tooltip .tooltip-header {
+    margin-bottom: 0.1rem;
+}
+
+.chartjs-tooltip .tooltip-header-item {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.chartjs-tooltip .tooltip-body-item {
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-align: center;
+    align-items: center;
+    font-size: 1.2rem;
+    white-space: nowrap;
+}
+
+.chartjs-tooltip .tooltip-body-item-color {
+    display: inline-block;
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-right: 1rem;
+}
+
+.chartjs-tooltip .tooltip-body-item-value {
+    padding-left: 1.3rem;
+    margin-left: auto;
+    font-weight: 700;
+}
+
+.time-ico {
+    font-size: 28px;
+    padding: 15px;
+    position: absolute;
+    right: 0;
+    font-weight: normal;
+    opacity: 0.9;
+}
+
+.bg-success .chart-wrapper:before {
+    content: "\e013";
+    font-family: 'Glyphicons Halflings';
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1;
+    font-size: 7rem;
+    text-align: center;
+    width: 100%;
+    display: block;
+    /*margin-top: 0px;*/
+    opacity: 0.8;
+}
+
+#correspondecne-d a.progress-group-header {
+    color: inherit;
+    text-decoration: none;
+    cursor: default;
+}
+
+#correspondecne-d a[href].progress-group-header {
+    /*color: #273b77;*/
+}
+
+#correspondecne-d a[href].progress-group-header:hover {
+    cursor: pointer;
+}
+
+#correspondecne-d a[href].progress-group-header:hover .country_name {
+    text-decoration: underline;
+}
+
+.general-d h2 {
+    float: none;
+    clear: both;
+}

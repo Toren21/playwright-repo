@@ -1,0 +1,487 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - navigation [ref=e8]:
+    - 'link "version: 2.260331 2.260331"':
+      - /url: /
+      - generic [ref=e9] [cursor=pointer]: "version: 2.260331"
+      - img "2.260331" [ref=e10] [cursor=pointer]
+    - list [ref=e11]:
+      - listitem [ref=e12] [cursor=pointer]:
+        - link "Исходящая почта" [ref=e13]:
+          - /url: /correspondence/index
+      - listitem [ref=e14] [cursor=pointer]:
+        - link "История" [ref=e15]:
+          - /url: /correspondences_history/view
+      - listitem [ref=e16] [cursor=pointer]:
+        - link "Страна" [ref=e17]:
+          - /url: /country/view
+      - listitem [ref=e18] [cursor=pointer]:
+        - link "Выход" [ref=e19]:
+          - /url: /logout
+      - listitem [ref=e20] [cursor=pointer]:
+        - link "AUTO-TEST‣auto-test-web" [ref=e21]:
+          - /url: "#"
+          - generic [ref=e22]: 
+          - text: AUTO-TEST‣auto-test-web
+  - generic [ref=e26]:
+    - generic [ref=e29]:
+      - heading "Депеши" [level=2] [ref=e30]
+      - button "+ Добавить депешу" [ref=e32] [cursor=pointer]
+    - list [ref=e33]:
+      - listitem [ref=e34]:
+        - link "В работе" [ref=e35] [cursor=pointer]:
+          - /url: "#"
+      - listitem [ref=e36]:
+        - link "Закрытые" [ref=e37] [cursor=pointer]:
+          - /url: "#"
+    - generic [ref=e38]:
+      - table [ref=e41]:
+        - rowgroup [ref=e42]:
+          - row "Код депеши Дата отправки Пункт назначения Мешки Вес (кг):" [ref=e43]:
+            - columnheader [ref=e44]
+            - columnheader "Код депеши" [ref=e45]
+            - columnheader "Дата отправки" [ref=e46]
+            - columnheader "Пункт назначения" [ref=e47]
+            - columnheader [ref=e48]
+            - columnheader "Мешки" [ref=e49]
+            - columnheader "Вес (кг):" [ref=e50]
+            - columnheader [ref=e51]
+          - row "Выбрать действие Выбрать действие " [ref=e52]:
+            - cell [ref=e53]:
+              - checkbox [ref=e54]
+            - cell "Выбрать действие Выбрать действие " [ref=e55]:
+              - generic [ref=e56]:
+                - generic [ref=e57]:
+                  - button "Выбрать действие" [ref=e58] [cursor=pointer]:
+                    - generic [ref=e59]: Выбрать действие
+                  - text:   
+                  - combobox "Выбрать действие" [ref=e61]:
+                    - option "Выбрать действие" [selected]
+                    - option "Выбрать действие"
+                    - option "Закрыть"
+                    - option "Удалить"
+                - generic [ref=e63] [cursor=pointer]: 
+            - cell [ref=e64]
+        - rowgroup [ref=e65]:
+          - row "KEPSGDIS29446666630749969 Нет финального мешка 2026-03-19 FRROIA - ROISSY CDG B UX 361 0 0.0" [ref=e66]:
+            - cell [ref=e67]:
+              - checkbox [ref=e68]
+            - cell "KEPSGDIS29446666630749969 Нет финального мешка" [ref=e69]:
+              - link "KEPSGDIS29446666630749969" [ref=e70] [cursor=pointer]:
+                - /url: "#"
+              - text: Нет финального мешка
+            - cell "2026-03-19" [ref=e71]
+            - cell "FRROIA - ROISSY CDG" [ref=e72]:
+              - generic [ref=e73]: FRROIA - ROISSY CDG
+            - cell "B UX 361" [ref=e74]
+            - cell "0" [ref=e75]
+            - cell "0.0" [ref=e76]
+            - cell [ref=e77]
+          - row "KEPSGDIS29446666630749859 Нет финального мешка 2026-03-19 FRROIA - ROISSY CDG B UX 360 0 0.0" [ref=e84]:
+            - cell [ref=e85]:
+              - checkbox [ref=e86]
+            - cell "KEPSGDIS29446666630749859 Нет финального мешка" [ref=e87]:
+              - link "KEPSGDIS29446666630749859" [ref=e88] [cursor=pointer]:
+                - /url: "#"
+              - text: Нет финального мешка
+            - cell "2026-03-19" [ref=e89]
+            - cell "FRROIA - ROISSY CDG" [ref=e90]:
+              - generic [ref=e91]: FRROIA - ROISSY CDG
+            - cell "B UX 360" [ref=e92]
+            - cell "0" [ref=e93]
+            - cell "0.0" [ref=e94]
+            - cell [ref=e95]
+          - row "KEPSGDIS29446666630749797 Нет финального мешка 2026-03-19 FRROIA - ROISSY CDG B UX 357 0 0.0" [ref=e102]:
+            - cell [ref=e103]:
+              - checkbox [ref=e104]
+            - cell "KEPSGDIS29446666630749797 Нет финального мешка" [ref=e105]:
+              - link "KEPSGDIS29446666630749797" [ref=e106] [cursor=pointer]:
+                - /url: "#"
+              - text: Нет финального мешка
+            - cell "2026-03-19" [ref=e107]
+            - cell "FRROIA - ROISSY CDG" [ref=e108]:
+              - generic [ref=e109]: FRROIA - ROISSY CDG
+            - cell "B UX 357" [ref=e110]
+            - cell "0" [ref=e111]
+            - cell "0.0" [ref=e112]
+            - cell [ref=e113]
+          - row "KEPSGDIS29446666630759194 2026-02-25 RUMOWV - MOSKVA PI-30 A UX 1118 1 0.2 " [ref=e120]:
+            - cell [ref=e121]:
+              - checkbox [ref=e122]
+            - cell "KEPSGDIS29446666630759194" [ref=e123]:
+              - link "KEPSGDIS29446666630759194" [ref=e124] [cursor=pointer]:
+                - /url: "#"
+            - cell "2026-02-25" [ref=e125]
+            - cell "RUMOWV - MOSKVA PI-30" [ref=e126]:
+              - generic [ref=e127]: RUMOWV - MOSKVA PI-30
+            - cell "A UX 1118" [ref=e128]
+            - cell "1" [ref=e129]
+            - cell "0.2" [ref=e130]
+            - cell "" [ref=e131]:
+              - button "" [ref=e134] [cursor=pointer]:
+                - generic [ref=e135]: 
+        - rowgroup [ref=e140]:
+          - row "Выбрать действие Выбрать действие " [ref=e141]:
+            - cell [ref=e142]:
+              - checkbox [ref=e143]
+            - cell "Выбрать действие Выбрать действие " [ref=e144]:
+              - generic [ref=e145]:
+                - generic [ref=e146]:
+                  - button "Выбрать действие" [ref=e147] [cursor=pointer]:
+                    - generic [ref=e148]: Выбрать действие
+                  - text:   
+                  - combobox "Выбрать действие" [ref=e150]:
+                    - option "Выбрать действие" [selected]
+                    - option "Выбрать действие"
+                    - option "Закрыть"
+                    - option "Удалить"
+                - generic [ref=e152] [cursor=pointer]: 
+            - cell [ref=e153]
+      - text:                                                                                                          
+    - document [ref=e155]:
+      - generic [ref=e156]:
+        - generic [ref=e157]: Добавление депеши
+        - generic [ref=e160]:
+          - generic [ref=e162]:
+            - heading "Информация о депеше" [level=3] [ref=e163]
+            - generic [ref=e164]:
+              - generic [ref=e165]: "Дата отправки:"
+              - textbox "Указать дату отправки" [ref=e166]: 2026-04-02
+            - generic [ref=e167]:
+              - generic [ref=e168]: "Категория:"
+              - generic [ref=e169]:
+                - button "S.A.L. mail / Non-priority mail" [active] [ref=e170] [cursor=pointer]:
+                  - generic [ref=e171]: S.A.L. mail / Non-priority mail
+                - text:      
+                - combobox [ref=e173]:
+                  - option "-- Не выбрано --"
+                  - option "Airmail or Priority mail"
+                  - option "S.A.L. mail / Non-priority mail" [selected]
+                  - option "Surface mail / Non-priority mail"
+                  - option "Priority mail sent by surface transportation (optional code)"
+                  - option "All win"
+            - generic [ref=e174]:
+              - generic [ref=e175]: "Класс отправления:"
+              - generic [ref=e176]:
+                - button "Letters (LC/AO)" [ref=e177] [cursor=pointer]:
+                  - generic [ref=e178]: Letters (LC/AO)
+                - text:      
+                - combobox "Класс отправления:" [ref=e180]:
+                  - option "- Не выбрано -"
+                  - option "Parcels (CP)"
+                  - option "EMS"
+                  - option "All win"
+                  - option "Empty receptacles"
+                  - option "Letters (LC/AO)" [selected]
+            - generic [ref=e181]:
+              - generic [ref=e182]: "Подкласс отправления:"
+              - generic [ref=e183]:
+                - button "LETTERS - EXPRESS" [ref=e184] [cursor=pointer]:
+                  - generic [ref=e185]: LETTERS - EXPRESS
+                - text:        
+                - combobox "Подкласс отправления:" [ref=e187]:
+                  - option "-- Не выбрано --"
+                  - option "LETTERS - LC/AO"
+                  - option "LETTERS - REGISTERED"
+                  - option "LETTERS - EXPRESS" [selected]
+                  - option "LETTERS - LC"
+                  - option "LETTERS - EMPTY RECEPTACLES"
+                  - option "LETTERS - RESERVED FOR BILATERALLY AGREED USAGE"
+                  - option "LETTERS - RESERVED FOR BILATERALLY AGREED USAGE"
+            - generic [ref=e188]: "Центр отправки:"
+            - generic [ref=e189]: "Авиа-партнер:"
+            - paragraph [ref=e191]: Авиа-рейс не выбран
+            - generic [ref=e192]:
+              - generic [ref=e193]:
+                - generic [ref=e194]: "Вес депеши:"
+                - paragraph [ref=e196]: "0"
+              - generic [ref=e197]:
+                - generic [ref=e198]: "Кол-во мешков:"
+                - paragraph [ref=e200]: "0"
+          - generic [ref=e201]:
+            - heading "Страна и центр направления" [level=3] [ref=e203]
+            - generic [ref=e204]:
+              - generic [ref=e205]: "Страна:"
+              - generic [ref=e207]:
+                - button "France" [ref=e208] [cursor=pointer]:
+                  - generic [ref=e209]: France
+                - text:  
+                - combobox [ref=e211]:
+                  - option "-- Не выбрано --"
+                  - option "Australia"
+                  - option "Brazil"
+                  - option "Canada"
+                  - option "France" [selected]
+                  - option "Germany"
+                  - option "Italy"
+                  - option "New Zealand"
+                  - option "Norway"
+                  - option "Poland"
+                  - option "Russian Federation"
+                  - option "Spain"
+                  - option "Switzerland"
+                  - option "United Kingdom"
+                  - option "USA"
+                  - option "Afghanistan"
+                  - option "Albania"
+                  - option "Algeria"
+                  - option "American Samoa"
+                  - option "Andorra"
+                  - option "Angola"
+                  - option "Anguilla"
+                  - option "Antarctica"
+                  - option "Antigua and Barbuda"
+                  - option "Argentina"
+                  - option "Armenia"
+                  - option "Aruba"
+                  - option "Austria"
+                  - option "Azerbaijan"
+                  - option "Bahamas"
+                  - option "Bahrain"
+                  - option "Bangladesh"
+                  - option "Barbados"
+                  - option "Belarus"
+                  - option "Belgium"
+                  - option "Belize"
+                  - option "Benin"
+                  - option "Bermuda"
+                  - option "Bhutan"
+                  - option "Bolivia"
+                  - option "Bosnia and Herzegowina"
+                  - option "Botswana"
+                  - option "Bouvet Island"
+                  - option "British Indian Ocean Territory"
+                  - option "Brunei Darussalam"
+                  - option "Bulgaria"
+                  - option "Burkina Faso"
+                  - option "Burundi"
+                  - option "Cambodia"
+                  - option "Cameroon"
+                  - option "Cape Verde"
+                  - option "Cayman Islands"
+                  - option "Central African Republic"
+                  - option "Chad"
+                  - option "Chile"
+                  - option "China"
+                  - option "Christmas Island"
+                  - option "Cocos (Keeling) Islands"
+                  - option "Colombia"
+                  - option "Comoros"
+                  - option "Congo"
+                  - option "Cook Islands"
+                  - option "Costa Rica"
+                  - option "Cote D'Ivoire"
+                  - option "Croatia"
+                  - option "Cuba"
+                  - option "Curacao"
+                  - option "Cyprus"
+                  - option "Czech Republic"
+                  - option "Denmark"
+                  - option "Djibouti"
+                  - option "Dominica"
+                  - option "Dominican Republic"
+                  - option "East Timor"
+                  - option "Ecuador"
+                  - option "Egypt"
+                  - option "El Salvador"
+                  - option "Equatorial Guinea"
+                  - option "Eritrea"
+                  - option "Estonia"
+                  - option "Ethiopia"
+                  - option "Falkland Islands (Malvinas)"
+                  - option "Faroe Islands"
+                  - option "Fiji"
+                  - option "Finland"
+                  - option "France, Metropolitan"
+                  - option "French Guiana"
+                  - option "French Polynesia"
+                  - option "French Southern Territories"
+                  - option "Gabon"
+                  - option "Gambia"
+                  - option "Georgia"
+                  - option "Ghana"
+                  - option "Gibraltar"
+                  - option "Greece"
+                  - option "Greenland"
+                  - option "Grenada"
+                  - option "Guadeloupe"
+                  - option "Guam"
+                  - option "Guatemala"
+                  - option "Guernsey"
+                  - option "Guinea"
+                  - option "Guinea-bissau"
+                  - option "Guyana"
+                  - option "Haiti"
+                  - option "Heard and Mc Donald Islands"
+                  - option "Honduras"
+                  - option "Hong Kong"
+                  - option "Hungary"
+                  - option "Iceland"
+                  - option "India"
+                  - option "Indonesia"
+                  - option "Iran (Islamic Republic of)"
+                  - option "Iraq"
+                  - option "Ireland"
+                  - option "Isle of Man"
+                  - option "Israel"
+                  - option "Jamaica"
+                  - option "Japan"
+                  - option "Jersey"
+                  - option "Jordan"
+                  - option "Kazakhstan"
+                  - option "Kenya"
+                  - option "Kiribati"
+                  - option "Korea, Democratic People's Republic of"
+                  - option "Korea, Republic of"
+                  - option "Kosovo"
+                  - option "Kuwait"
+                  - option "Kyrgyzstan"
+                  - option "Lao People's Democratic Republic"
+                  - option "Latvia"
+                  - option "Lebanon"
+                  - option "Lesotho"
+                  - option "Liberia"
+                  - option "Libyan Arab Jamahiriya"
+                  - option "Liechtenstein"
+                  - option "Lithuania"
+                  - option "Luxembourg"
+                  - option "Macau"
+                  - option "Macedonia, The Former Yugoslav Republic of"
+                  - option "Madagascar"
+                  - option "Malawi"
+                  - option "Malaysia"
+                  - option "Maldives"
+                  - option "Mali"
+                  - option "Malta"
+                  - option "Marshall Islands"
+                  - option "Martinique"
+                  - option "Mauritania"
+                  - option "Mauritius"
+                  - option "Mayotte"
+                  - option "Mexico"
+                  - option "Micronesia, Federated States of"
+                  - option "Moldova, Republic of"
+                  - option "Monaco"
+                  - option "Mongolia"
+                  - option "Montenegro"
+                  - option "Montserrat"
+                  - option "Morocco"
+                  - option "Mozambique"
+                  - option "Myanmar"
+                  - option "Namibia"
+                  - option "Nauru"
+                  - option "Nepal"
+                  - option "Netherlands"
+                  - option "Netherlands Antilles"
+                  - option "New Caledonia"
+                  - option "Nicaragua"
+                  - option "Niger"
+                  - option "Nigeria"
+                  - option "Niue"
+                  - option "Norfolk Island"
+                  - option "Northern Mariana Islands"
+                  - option "Oman"
+                  - option "Pakistan"
+                  - option "Palau"
+                  - option "Palestine, State of"
+                  - option "Panama"
+                  - option "Papua New Guinea"
+                  - option "Paraguay"
+                  - option "Peru"
+                  - option "Philippines"
+                  - option "Pitcairn"
+                  - option "Portugal"
+                  - option "Puerto Rico"
+                  - option "Qatar"
+                  - option "Reunion"
+                  - option "Romania"
+                  - option "Rwanda"
+                  - option "Saint Barthelemy"
+                  - option "Saint Helena, Ascension and Tristan da Cunha"
+                  - option "Saint Kitts and Nevis"
+                  - option "Saint Lucia"
+                  - option "Saint Martin"
+                  - option "Saint Vincent and the Grenadines"
+                  - option "Samoa"
+                  - option "San Marino"
+                  - option "Sao Tome and Principe"
+                  - option "Saudi Arabia"
+                  - option "Senegal"
+                  - option "Serbia"
+                  - option "Seychelles"
+                  - option "Sierra Leone"
+                  - option "Singapore"
+                  - option "Sint Maarten"
+                  - option "Slovakia (Slovak Republic)"
+                  - option "Slovenia"
+                  - option "Solomon Islands"
+                  - option "Somalia"
+                  - option "South Africa"
+                  - option "South Georgia and the South Sandwich Islands"
+                  - option "Sri Lanka"
+                  - option "St. Pierre and Miquelon"
+                  - option "Sudan"
+                  - option "Suriname"
+                  - option "Svalbard and Jan Mayen Islands"
+                  - option "Swaziland"
+                  - option "Sweden"
+                  - option "Syrian Arab Republic"
+                  - option "Taiwan, Province of China"
+                  - option "Tajikistan"
+                  - option "Tanzania, United Republic of"
+                  - option "Thailand"
+                  - option "Timor-Leste"
+                  - option "Togo"
+                  - option "Tokelau"
+                  - option "Tonga"
+                  - option "Trinidad and Tobago"
+                  - option "Tunisia"
+                  - option "Turkey"
+                  - option "Turkmenistan"
+                  - option "Turks and Caicos Islands"
+                  - option "Tuvalu"
+                  - option "Uganda"
+                  - option "Ukraine"
+                  - option "United Arab Emirates"
+                  - option "United States Minor Outlying Islands"
+                  - option "Uruguay"
+                  - option "Uzbekistan"
+                  - option "Vanuatu"
+                  - option "Vatican City State (Holy See)"
+                  - option "Venezuela"
+                  - option "Viet Nam"
+                  - option "Virgin Islands (British)"
+                  - option "Virgin Islands (U.S.)"
+                  - option "Wallis and Futuna Islands"
+                  - option "Western Sahara"
+                  - option "Yemen"
+                  - option "Yugoslavia"
+                  - option "Zaire"
+                  - option "Zambia"
+                  - option "Zimbabwe"
+            - generic [ref=e212]:
+              - generic [ref=e213]: "Центр приема:"
+              - generic [ref=e215]:
+                - button "ERSTEIN IMP" [ref=e216] [cursor=pointer]:
+                  - generic [ref=e217]: ERSTEIN IMP
+                - text:        
+                - combobox [ref=e219]:
+                  - option "ERSTEIN IMP" [selected]
+                  - option "MITRY MORY E"
+                  - option "MITRY MORY P"
+                  - option "PANTIN NIA"
+                  - option "PARIS IMX"
+                  - option "ROISSY CDG"
+                  - option "ROISSY CI"
+                  - option "ROISSY PIAC"
+            - generic [ref=e220]:
+              - heading "Информация о транзите" [level=3] [ref=e221]
+              - generic [ref=e222]: "Авиа-рейсы:"
+              - generic [ref=e224]:
+                - button "Nothing selected" [ref=e225] [cursor=pointer]:
+                  - generic [ref=e226]: Nothing selected
+                - combobox [ref=e228]
+          - button "Сохранить" [ref=e230] [cursor=pointer]
+```

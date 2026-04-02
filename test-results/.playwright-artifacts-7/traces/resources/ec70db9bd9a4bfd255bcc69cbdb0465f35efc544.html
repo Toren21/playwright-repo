@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang='ru'>
+<head>
+    <title></title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+        <script>
+      var WEIGHER_HOST = 'https://weighter.kep.kg/service/get_weight'
+    </script>
+    <script>
+      var TRANSLATE = {}
+
+      function setTranslateArray(newTranslateItems) {
+        TRANSLATE = Object.assign({}, TRANSLATE, newTranslateItems)
+      }
+
+            setTranslateArray({"PackAllConfirm":"Уверены что хотите зарегистрировать выбранную корреспонденцию","UnpackAllConfirm":"Уверены что хотите вернуть в очередь выбранную корреспонденцию","DeleteAllConfirm":"Уверены что хотите удалить выбранную корреспонденцию","Quantity":"Количество","AttachmentName":"Название вложения","Weight":"Вес","Fixed":"Фиксированная","Kg":"кг","Gram":"гр.","NotSelected":"Не выбрано","Size":"Размер","ThermalProtection":"Термозащита","Ordered":"Заказное","Priority":"Приоритетное","Expres":"Express","NotificationDelivery":"Уведомление о вручении","Envelope":"Конверт","Box":"Коробка","UR":"Заказное","UX":"Express","DoesNotMatchTheFormat":"Не соответсвует формату","InvalidEmailFormat":"Неверный формат email"})
+          </script>
+
+        
+        <script src="/js-new/jquery.min.js?2.260331"></script>
+        <script src="/js-new/bootstrap.min.js?2.260331"></script>
+
+        <script src="/js-new/bootstrap-datepicker.min.js?2.260331"></script>
+        <script src="/js-new/selectpicker/bootstrap-select.js?2.260331"></script>
+
+        <!--        <script type="text/javascript" src="/js-new/common.js?2.260331"></script>-->
+
+
+            <script type="text/javascript" src="/js-new/correspondence.js?2.260331"></script>
+        <script type="text/javascript" src="/js-new/dynamic_data_load.js?2.260331"></script>
+        <script type="text/javascript" src="/js-new/filter.js?2.260331"></script>
+        <script type="text/javascript" src="/js-new/common.js?2.260331"></script>
+
+    
+
+        <script type="text/javascript" src="/js-new/common.js?2.260331"></script>
+
+    
+    <!--Stylesheets-->
+    <link href="/favicon.ico" type="image/x-icon" rel="icon" /><link href="/favicon.ico" type="image/x-icon" rel="shortcut icon" /><link rel="stylesheet" type="text/css" href="/css/bootstrap/bootstrap.min.css?2.260331" /><link rel="stylesheet" type="text/css" href="/css/bootstrap/bootstrap-grid-3.3.1.min.css?2.260331" /><link rel="stylesheet" type="text/css" href="/css/bootstrap/dataTables.bootstrap.min.css?2.260331" /><link rel="stylesheet" type="text/css" href="/css/selectpicker/bootstrap-select.css?2.260331" /><link rel="stylesheet" type="text/css" href="/css/bootstrap-datepicker3.css?2.260331" /><link rel="stylesheet" type="text/css" href="/css/main.css?2.260331" /><link rel="stylesheet" type="text/css" href="/css/multi-select.css?2.260331" /><link rel="stylesheet" type="text/css" href="/css/main_km.css?2.260331" />    </head>
+<body>
+<div class="col-md-12">&nbsp;</div>
+<div id="container">
+    <div id="header">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <nav>
+    <a href="/">
+	    <div class="code-version">version: 2.260331</div>
+                    <img class="logo" src="/img/common/logo_sort.png" alt="2.260331"/>
+        
+    </a>
+    <ul class="clearfix">
+                    <li class="submenu">
+                <a href="/correspondence/index">Исходящая почта</a>
+
+                                    <ul>
+                                                    <li class="">
+                                <a href="/correspondence/add">Добавить Корреспонденцию</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/readexcel/manifest">Импорт Манифестов</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/readexcel/bags">Импорт Мешков</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/correspondence">Корреспонденция</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/bags">Мешки</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/dispatches">Депеши</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/invoices">Накладные</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/import_entities">Импорт данных</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/parcel">Посылки</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/consignment">Consignments</a>
+                                                            </li>
+                                            </ul>
+                            </li>
+                    <li class="submenu">
+                <a href="/correspondences_history/view">История</a>
+
+                                    <ul>
+                                                    <li class="">
+                                <a href="/correspondences_history	">Корреспонденции</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/bags_history">Мешки</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/dispatches_history">Депеши</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/invoice_history">Накладные</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/search">Поиск</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/bookingmode">Бронирование авиарейсов</a>
+                                                            </li>
+                                                    <li class="submenu">
+                                <a href="/cn25/index">Cn-s</a>
+                                                                    <ul>
+                                                                                    <li>
+                                                <a href="/cn25">CN25</a>
+                                            </li>
+                                                                                    <li>
+                                                <a href="/cn31">CN31</a>
+                                            </li>
+                                                                                    <li>
+                                                <a href="/cn33">CN33</a>
+                                            </li>
+                                                                                    <li>
+                                                <a href="/cn35">CN35</a>
+                                            </li>
+                                                                                    <li>
+                                                <a href="/cn38">CN38</a>
+                                            </li>
+                                                                                    <li>
+                                                <a href="/cn51">CN51</a>
+                                            </li>
+                                                                                    <li>
+                                                <a href="/cn55">CN55</a>
+                                            </li>
+                                                                                    <li>
+                                                <a href="/cn56">CN56</a>
+                                            </li>
+                                                                                    <li>
+                                                <a href="/cn65">CN65</a>
+                                            </li>
+                                                                                    <li>
+                                                <a href="/cn67">CN67</a>
+                                            </li>
+                                                                                    <li>
+                                                <a href="/xcargomanifest">Манифест</a>
+                                            </li>
+                                                                                    <li>
+                                                <a href="/cn31/export">CN31 Export</a>
+                                            </li>
+                                                                                    <li>
+                                                <a href="/ems">EMS</a>
+                                            </li>
+                                                                            </ul>
+                                                            </li>
+                                            </ul>
+                            </li>
+                    <li class="submenu">
+                <a href="/country/view">Страна</a>
+
+                                    <ul>
+                                                    <li class="">
+                                <a href="/country">Страна</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/airports">Аэропорты</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/logistics">Логистики</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/impclist">ММПО</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/barcode_ranges">Диапазоны Баркодов</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/users">Управление пользователями</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/tnved">ТН ВЭД</a>
+                                                            </li>
+                                            </ul>
+                            </li>
+        
+        <li class="fl_right">
+            <a href="/logout">Выход</a>
+        </li>
+        <li class="fl_right user_data submenu">
+            <a href="#" onclick="return false;">
+                <span class="glyphicon glyphicon-user" aria-hidden="true"></span>
+                <b>AUTO-TEST</b>&#8227;auto-test-web            </a>
+            <ul>
+                <li>
+                    <a href="/userprofile">Изменить пароль</a>
+                </li>
+            </ul>
+        </li>
+    </ul>
+</nav>
+
+                </div>
+            </div>
+        </div>
+        <div class="modal" id="correspodence_cancel_popup">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="modal-content">
+                        <div class="red_headl blue_headl_round">
+                            <div class="row">
+                                <div class="col-lg-11 col-md-11">
+                                    ВНИМАНИЕ!
+                                </div>
+                                <div class="col-lg-1 col-lg-1">
+                                    <div id="correspodence_cancel_button" class="close" data-dismiss="modal" aria-hidden="true">&nbsp;</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                        <div class="tab-content" id="popupCorrespondenceCancel">
+                            <ul></ul>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="content">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="clearfix km_pt">
+    <div class="col-md-12">
+        <div class="clearfix heading">
+            <h2>Корреспонденция</h2>
+        </div>
+    </div>
+</div>
+<div class="clearfix brd_wht_cnt km_tbl">
+    <div class="historyFilter">
+        <div class="row dividedRows open-filter">
+            <h3 class="col-md-12">
+                <img id="filter-image"
+                     src="/img/empty-filter.png">Фильтры            </h3>
+        </div>
+        <div class="filters-content dividedRows row">
+            <form id="filter-form" class="form-horizontal" method="post" action="/correspondence/filter">
+                <div class="row margin-bottom-10">
+                    <div class="col-md-2">
+                        <input type="text" class="form-control"
+                               placeholder="Баркод"
+                               value=""
+                               name="barcode"/>
+                    </div>
+                    <div class="col-md-2">
+                        <select id="countriesDestination" name="destination_country_code" class="selectpicker" data-live-search="true" data-size="10">
+                            <option value="">Страна Назначения</option>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <optgroup
+                                    label="Страна Назначения"><option value="AU" data-subtext="AU" >
+						Australia</option><option value="BR" data-subtext="BR" >
+						Brazil</option><option value="CA" data-subtext="CA" >
+						Canada</option><option value="FR" data-subtext="FR" >
+						France</option><option value="DE" data-subtext="DE" >
+						Germany</option><option value="IT" data-subtext="IT" >
+						Italy</option><option value="NZ" data-subtext="NZ" >
+						New Zealand</option><option value="NO" data-subtext="NO" >
+						Norway</option><option value="PL" data-subtext="PL" >
+						Poland</option><option value="RU" data-subtext="RU" >
+						Russian Federation</option><option value="ES" data-subtext="ES" >
+						Spain</option><option value="CH" data-subtext="CH" >
+						Switzerland</option><option value="GB" data-subtext="GB" >
+						United Kingdom</option><option value="US" data-subtext="US" >
+						USA</option></optgroup>
+                            <optgroup label="Остальные"><option value="AF" data-subtext="AF" >
+						Afghanistan</option><option value="AL" data-subtext="AL" >
+						Albania</option><option value="DZ" data-subtext="DZ" >
+						Algeria</option><option value="AS" data-subtext="AS" >
+						American Samoa</option><option value="AD" data-subtext="AD" >
+						Andorra</option><option value="AO" data-subtext="AO" >
+						Angola</option><option value="AI" data-subtext="AI" >
+						Anguilla</option><option value="AQ" data-subtext="AQ" >
+						Antarctica</option><option value="AG" data-subtext="AG" >
+						Antigua and Barbuda</option><option value="AR" data-subtext="AR" >
+						Argentina</option><option value="AM" data-subtext="AM" >
+						Armenia</option><option value="AW" data-subtext="AW" >
+						Aruba</option><option value="AT" data-subtext="AT" >
+						Austria</option><option value="AZ" data-subtext="AZ" >
+						Azerbaijan</option><option value="BS" data-subtext="BS" >
+						Bahamas</option><option value="BH" data-subtext="BH" >
+						Bahrain</option><option value="BD" data-subtext="BD" >
+						Bangladesh</option><option value="BB" data-subtext="BB" >
+						Barbados</option><option value="BY" data-subtext="BY" >
+						Belarus</option><option value="BE" data-subtext="BE" >
+						Belgium</option><option value="BZ" data-subtext="BZ" >
+						Belize</option><option value="BJ" data-subtext="BJ" >
+						Benin</option><option value="BM" data-subtext="BM" >
+						Bermuda</option><option value="BT" data-subtext="BT" >
+						Bhutan</option><option value="BO" data-subtext="BO" >
+						Bolivia</option><option value="BA" data-subtext="BA" >
+						Bosnia and Herzegowina</option><option value="BW" data-subtext="BW" >
+						Botswana</option><option value="BV" data-subtext="BV" >
+						Bouvet Island</option><option value="IO" data-subtext="IO" >
+						British Indian Ocean Territory</option><option value="BN" data-subtext="BN" >
+						Brunei Darussalam</option><option value="BG" data-subtext="BG" >
+						Bulgaria</option><option value="BF" data-subtext="BF" >
+						Burkina Faso</option><option value="BI" data-subtext="BI" >
+						Burundi</option><option value="KH" data-subtext="KH" >
+						Cambodia</option><option value="CM" data-subtext="CM" >
+						Cameroon</option><option value="CV" data-subtext="CV" >
+						Cape Verde</option><option value="KY" data-subtext="KY" >
+						Cayman Islands</option><option value="CF" data-subtext="CF" >
+						Central African Republic</option><option value="TD" data-subtext="TD" >
+						Chad</option><option value="CL" data-subtext="CL" >
+						Chile</option><option value="CN" data-subtext="CN" >
+						China</option><option value="CX" data-subtext="CX" >
+						Christmas Island</option><option value="CC" data-subtext="CC" >
+						Cocos (Keeling) Islands</option><option value="CO" data-subtext="CO" >
+						Colombia</option><option value="KM" data-subtext="KM" >
+						Comoros</option><option value="CG" data-subtext="CG" >
+						Congo</option><option value="CK" data-subtext="CK" >
+						Cook Islands</option><option value="CR" data-subtext="CR" >
+						Costa Rica</option><option value="CI" data-subtext="CI" >
+						Cote D'Ivoire</option><option value="HR" data-subtext="HR" >
+						Croatia</option><option value="CU" data-subtext="CU" >
+						Cuba</option><option value="CY" data-subtext="CY" >
+						Cyprus</option><option value="CZ" data-subtext="CZ" >
+						Czech Republic</option><option value="DK" data-subtext="DK" >
+						Denmark</option><option value="DJ" data-subtext="DJ" >
+						Djibouti</option><option value="DM" data-subtext="DM" >
+						Dominica</option><option value="DO" data-subtext="DO" >
+						Dominican Republic</option><option value="TP" data-subtext="TP" >
+						East Timor</option><option value="EC" data-subtext="EC" >
+						Ecuador</option><option value="EG" data-subtext="EG" >
+						Egypt</option><option value="SV" data-subtext="SV" >
+						El Salvador</option><option value="GQ" data-subtext="GQ" >
+						Equatorial Guinea</option><option value="ER" data-subtext="ER" >
+						Eritrea</option><option value="EE" data-subtext="EE" >
+						Estonia</option><option value="ET" data-subtext="ET" >
+						Ethiopia</option><option value="FK" data-subtext="FK" >
+						Falkland Islands (Malvinas)</option><option value="FO" data-subtext="FO" >
+						Faroe Islands</option><option value="FJ" data-subtext="FJ" >
+						Fiji</option><option value="FI" data-subtext="FI" >
+						Finland</option><option value="FX" data-subtext="FX" >
+						France, Metropolitan</option><option value="GF" data-subtext="GF" >
+						French Guiana</option><option value="PF" data-subtext="PF" >
+						French Polynesia</option><option value="TF" data-subtext="TF" >
+						French Southern Territories</option><option value="GA" data-subtext="GA" >
+						Gabon</option><option value="GM" data-subtext="GM" >
+						Gambia</option><option value="GE" data-subtext="GE" >
+						Georgia</option><option value="GH" data-subtext="GH" >
+						Ghana</option><option value="GI" data-subtext="GI" >
+						Gibraltar</option><option value="GR" data-subtext="GR" >
+						Greece</option><option value="GL" data-subtext="GL" >
+						Greenland</option><option value="GD" data-subtext="GD" >
+						Grenada</option><option value="GP" data-subtext="GP" >
+						Guadeloupe</option><option value="GU" data-subtext="GU" >
+						Guam</option><option value="GT" data-subtext="GT" >
+						Guatemala</option><option value="GN" data-subtext="GN" >
+						Guinea</option><option value="GW" data-subtext="GW" >
+						Guinea-bissau</option><option value="GY" data-subtext="GY" >
+						Guyana</option><option value="HT" data-subtext="HT" >
+						Haiti</option><option value="HM" data-subtext="HM" >
+						Heard and Mc Donald Islands</option><option value="HN" data-subtext="HN" >
+						Honduras</option><option value="HK" data-subtext="HK" >
+						Hong Kong</option><option value="HU" data-subtext="HU" >
+						Hungary</option><option value="IS" data-subtext="IS" >
+						Iceland</option><option value="IN" data-subtext="IN" >
+						India</option><option value="ID" data-subtext="ID" >
+						Indonesia</option><option value="IR" data-subtext="IR" >
+						Iran (Islamic Republic of)</option><option value="IQ" data-subtext="IQ" >
+						Iraq</option><option value="IE" data-subtext="IE" >
+						Ireland</option><option value="IL" data-subtext="IL" >
+						Israel</option><option value="JM" data-subtext="JM" >
+						Jamaica</option><option value="JP" data-subtext="JP" >
+						Japan</option><option value="JO" data-subtext="JO" >
+						Jordan</option><option value="KZ" data-subtext="KZ" >
+						Kazakhstan</option><option value="KE" data-subtext="KE" >
+						Kenya</option><option value="KI" data-subtext="KI" >
+						Kiribati</option><option value="KP" data-subtext="KP" >
+						Korea, Democratic People's Republic of</option><option value="KR" data-subtext="KR" >
+						Korea, Republic of</option><option value="KW" data-subtext="KW" >
+						Kuwait</option><option value="KG" data-subtext="KG" >
+						Kyrgyzstan</option><option value="LA" data-subtext="LA" >
+						Lao People's Democratic Republic</option><option value="LV" data-subtext="LV" >
+						Latvia</option><option value="LB" data-subtext="LB" >
+						Lebanon</option><option value="LS" data-subtext="LS" >
+						Lesotho</option><option value="LR" data-subtext="LR" >
+						Liberia</option><option value="LY" data-subtext="LY" >
+						Libyan Arab Jamahiriya</option><option value="LI" data-subtext="LI" >
+						Liechtenstein</option><option value="LT" data-subtext="LT" >
+						Lithuania</option><option value="LU" data-subtext="LU" >
+						Luxembourg</option><option value="MO" data-subtext="MO" >
+						Macau</option><option value="MK" data-subtext="MK" >
+						Macedonia, The Former Yugoslav Republic of</option><option value="MG" data-subtext="MG" >
+						Madagascar</option><option value="MW" data-subtext="MW" >
+						Malawi</option><option value="MY" data-subtext="MY" >
+						Malaysia</option><option value="MV" data-subtext="MV" >
+						Maldives</option><option value="ML" data-subtext="ML" >
+						Mali</option><option value="MT" data-subtext="MT" >
+						Malta</option><option value="MH" data-subtext="MH" >
+						Marshall Islands</option><option value="MQ" data-subtext="MQ" >
+						Martinique</option><option value="MR" data-subtext="MR" >
+						Mauritania</option><option value="MU" data-subtext="MU" >
+						Mauritius</option><option value="YT" data-subtext="YT" >
+						Mayotte</option><option value="MX" data-subtext="MX" >
+						Mexico</option><option value="FM" data-subtext="FM" >
+						Micronesia, Federated States of</option><option value="MD" data-subtext="MD" >
+						Moldova, Republic of</option><option value="MC" data-subtext="MC" >
+						Monaco</option><option value="MN" data-subtext="MN" >
+						Mongolia</option><option value="MS" data-subtext="MS" >
+						Montserrat</option><option value="MA" data-subtext="MA" >
+						Morocco</option><option value="MZ" data-subtext="MZ" >
+						Mozambique</option><option value="MM" data-subtext="MM" >
+						Myanmar</option><option value="NA" data-subtext="NA" >
+						Namibia</option><option value="NR" data-subtext="NR" >
+						Nauru</option><option value="NP" data-subtext="NP" >
+						Nepal</option><option value="NL" data-subtext="NL" >
+						Netherlands</option><option value="AN" data-subtext="AN" >
+						Netherlands Antilles</option><option value="NC" data-subtext="NC" >
+						New Caledonia</option><option value="NI" data-subtext="NI" >
+						Nicaragua</option><option value="NE" data-subtext="NE" >
+						Niger</option><option value="NG" data-subtext="NG" >
+						Nigeria</option><option value="NU" data-subtext="NU" >
+						Niue</option><option value="NF" data-subtext="NF" >
+						Norfolk Island</option><option value="MP" data-subtext="MP" >
+						Northern Mariana Islands</option><option value="OM" data-subtext="OM" >
+						Oman</option><option value="PK" data-subtext="PK" >
+						Pakistan</option><option value="PW" data-subtext="PW" >
+						Palau</option><option value="PA" data-subtext="PA" >
+						Panama</option><option value="PG" data-subtext="PG" >
+						Papua New Guinea</option><option value="PY" data-subtext="PY" >
+						Paraguay</option><option value="PE" data-subtext="PE" >
+						Peru</option><option value="PH" data-subtext="PH" >
+						Philippines</option><option value="PN" data-subtext="PN" >
+						Pitcairn</option><option value="PT" data-subtext="PT" >
+						Portugal</option><option value="PR" data-subtext="PR" >
+						Puerto Rico</option><option value="QA" data-subtext="QA" >
+						Qatar</option><option value="RE" data-subtext="RE" >
+						Reunion</option><option value="RO" data-subtext="RO" >
+						Romania</option><option value="RW" data-subtext="RW" >
+						Rwanda</option><option value="KN" data-subtext="KN" >
+						Saint Kitts and Nevis</option><option value="LC" data-subtext="LC" >
+						Saint Lucia</option><option value="VC" data-subtext="VC" >
+						Saint Vincent and the Grenadines</option><option value="WS" data-subtext="WS" >
+						Samoa</option><option value="SM" data-subtext="SM" >
+						San Marino</option><option value="ST" data-subtext="ST" >
+						Sao Tome and Principe</option><option value="SA" data-subtext="SA" >
+						Saudi Arabia</option><option value="SN" data-subtext="SN" >
+						Senegal</option><option value="SC" data-subtext="SC" >
+						Seychelles</option><option value="SL" data-subtext="SL" >
+						Sierra Leone</option><option value="SG" data-subtext="SG" >
+						Singapore</option><option value="SK" data-subtext="SK" >
+						Slovakia (Slovak Republic)</option><option value="SI" data-subtext="SI" >
+						Slovenia</option><option value="SB" data-subtext="SB" >
+						Solomon Islands</option><option value="SO" data-subtext="SO" >
+						Somalia</option><option value="ZA" data-subtext="ZA" >
+						South Africa</option><option value="GS" data-subtext="GS" >
+						South Georgia and the South Sandwich Islands</option><option value="LK" data-subtext="LK" >
+						Sri Lanka</option><option value="PM" data-subtext="PM" >
+						St. Pierre and Miquelon</option><option value="SD" data-subtext="SD" >
+						Sudan</option><option value="SR" data-subtext="SR" >
+						Suriname</option><option value="SJ" data-subtext="SJ" >
+						Svalbard and Jan Mayen Islands</option><option value="SZ" data-subtext="SZ" >
+						Swaziland</option><option value="SE" data-subtext="SE" >
+						Sweden</option><option value="SY" data-subtext="SY" >
+						Syrian Arab Republic</option><option value="TW" data-subtext="TW" >
+						Taiwan, Province of China</option><option value="TJ" data-subtext="TJ" >
+						Tajikistan</option><option value="TZ" data-subtext="TZ" >
+						Tanzania, United Republic of</option><option value="TH" data-subtext="TH" >
+						Thailand</option><option value="TG" data-subtext="TG" >
+						Togo</option><option value="TK" data-subtext="TK" >
+						Tokelau</option><option value="TO" data-subtext="TO" >
+						Tonga</option><option value="TT" data-subtext="TT" >
+						Trinidad and Tobago</option><option value="TN" data-subtext="TN" >
+						Tunisia</option><option value="TR" data-subtext="TR" >
+						Turkey</option><option value="TM" data-subtext="TM" >
+						Turkmenistan</option><option value="TC" data-subtext="TC" >
+						Turks and Caicos Islands</option><option value="TV" data-subtext="TV" >
+						Tuvalu</option><option value="UG" data-subtext="UG" >
+						Uganda</option><option value="UA" data-subtext="UA" >
+						Ukraine</option><option value="AE" data-subtext="AE" >
+						United Arab Emirates</option><option value="UM" data-subtext="UM" >
+						United States Minor Outlying Islands</option><option value="UY" data-subtext="UY" >
+						Uruguay</option><option value="UZ" data-subtext="UZ" >
+						Uzbekistan</option><option value="VU" data-subtext="VU" >
+						Vanuatu</option><option value="VA" data-subtext="VA" >
+						Vatican City State (Holy See)</option><option value="VE" data-subtext="VE" >
+						Venezuela</option><option value="VN" data-subtext="VN" >
+						Viet Nam</option><option value="VG" data-subtext="VG" >
+						Virgin Islands (British)</option><option value="VI" data-subtext="VI" >
+						Virgin Islands (U.S.)</option><option value="WF" data-subtext="WF" >
+						Wallis and Futuna Islands</option><option value="EH" data-subtext="EH" >
+						Western Sahara</option><option value="YE" data-subtext="YE" >
+						Yemen</option><option value="YU" data-subtext="YU" >
+						Yugoslavia</option><option value="ZR" data-subtext="ZR" >
+						Zaire</option><option value="ZM" data-subtext="ZM" >
+						Zambia</option><option value="ZW" data-subtext="ZW" >
+						Zimbabwe</option><option value="RS" data-subtext="RS" >
+						Serbia</option><option value="ME" data-subtext="ME" >
+						Montenegro</option><option value="SH" data-subtext="SH" >
+						Saint Helena, Ascension and Tristan da Cunha</option><option value="CW" data-subtext="CW" >
+						Curacao</option><option value="PS" data-subtext="PS" >
+						Palestine, State of</option><option value="XK" data-subtext="XK" >
+						Kosovo</option><option value="MF" data-subtext="MF" >
+						Saint Martin</option><option value="BL" data-subtext="BL" >
+						Saint Barthelemy</option><option value="SX" data-subtext="SX" >
+						Sint Maarten</option><option value="TL" data-subtext="TL" >
+						Timor-Leste</option><option value="IM" data-subtext="IM" >
+						Isle of Man</option><option value="GG" data-subtext="GG" >
+						Guernsey</option><option value="JE" data-subtext="JE" >
+						Jersey</option></optgroup>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="text" class="form-control"
+                               placeholder="Код корресп-ции"
+                               value=""
+                               name="correspondence_code"/>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="input-group input-daterange">
+                            <input id="dateFrom" type="text" class="form-control"
+                                   placeholder="Дата с"
+                                   value=""
+                                   name="reg_date_from"/>
+                            <div class="input-group-addon">&nbsp;&nbsp;&nbsp;&nbsp;</div>
+                            <input id="dateTo" type="text" class="form-control"
+                                   placeholder="Дата по"
+                                   value=""
+                                   name="reg_date_to"/>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2 text-right">
+                        <input id="apply-filters" type="submit" class="btn btn-main btn-info pull-right" value="Поиск"/>
+                        <button id="clear-filters" style="margin-right: 5px;" class="btn btn-main" data-toggle="tooltip" data-placement="bottom" title="Очистить"><span class="glyphicon glyphicon-ban-circle"></span></button>
+                    </div>
+                </div>
+                            </form>
+        </div>
+
+        <table id="correspondenceOutgoingTable" class="table table-hover">
+            <thead>
+            <tr>
+                <!--                <th class="text-center">&nbsp;</th>-->
+                <th>Баркод</th>
+                <th>Пункт назначения</th>
+                <th>Вес</th>
+                <th>Дата регистрации</th>
+                <th>Пользователь</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody id="correspondenceOutgoingTbody">
+                                        <tr>
+            
+            <td style="vertical-align: middle;">
+                LP900082273KG<br>
+                                     <br>
+                            </td>
+            <td style="vertical-align: middle;">
+                France            </td>
+            <td style="vertical-align: middle;">
+                0.200            </td>
+            <td style="vertical-align: middle;">
+                2026-04-02 06:31:12            </td>
+            <td style="vertical-align: middle;">
+                KEPSGUS000081            </td>
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <td style="vertical-align: middle; text-align: right">
+                <button style="margin-right: 10px;" class="btn btn-info btn-sm viewCorrespondence" data-correspondence-code='KEPSGCOR29446666630759250'>Открыть</button>
+                                    <a href="/correspondence/edit/KEPSGCOR29446666630759250" class="edit pull-right" data-code="KEPSGCOR29446666630759250">&nbsp;</a>
+                                                <div onclick="deleteCorrespondence('KEPSGCOR29446666630759250');" class="correspondenceDelete delete pull-right" data-code="KEPSGCOR29446666630759250">&nbsp;</div>            </td>
+        </tr>
+            <tr>
+            
+            <td style="vertical-align: middle;">
+                LP900082185KG<br>
+                                     <br>
+                            </td>
+            <td style="vertical-align: middle;">
+                France            </td>
+            <td style="vertical-align: middle;">
+                0.200            </td>
+            <td style="vertical-align: middle;">
+                2026-04-02 05:43:14            </td>
+            <td style="vertical-align: middle;">
+                KEPSGUS000081            </td>
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <td style="vertical-align: middle; text-align: right">
+                <button style="margin-right: 10px;" class="btn btn-info btn-sm viewCorrespondence" data-correspondence-code='KEPSGCOR29446666630759092'>Открыть</button>
+                                    <a href="/correspondence/edit/KEPSGCOR29446666630759092" class="edit pull-right" data-code="KEPSGCOR29446666630759092">&nbsp;</a>
+                                                <div onclick="deleteCorrespondence('KEPSGCOR29446666630759092');" class="correspondenceDelete delete pull-right" data-code="KEPSGCOR29446666630759092">&nbsp;</div>            </td>
+        </tr>
+            <tr>
+            
+            <td style="vertical-align: middle;">
+                LP900082171KG<br>
+                                     <br>
+                            </td>
+            <td style="vertical-align: middle;">
+                France            </td>
+            <td style="vertical-align: middle;">
+                0.200            </td>
+            <td style="vertical-align: middle;">
+                2026-04-02 05:43:04            </td>
+            <td style="vertical-align: middle;">
+                KEPSGUS000081            </td>
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <td style="vertical-align: middle; text-align: right">
+                <button style="margin-right: 10px;" class="btn btn-info btn-sm viewCorrespondence" data-correspondence-code='KEPSGCOR29446666630759086'>Открыть</button>
+                                    <a href="/correspondence/edit/KEPSGCOR29446666630759086" class="edit pull-right" data-code="KEPSGCOR29446666630759086">&nbsp;</a>
+                                                <div onclick="deleteCorrespondence('KEPSGCOR29446666630759086');" class="correspondenceDelete delete pull-right" data-code="KEPSGCOR29446666630759086">&nbsp;</div>            </td>
+        </tr>
+            <tr>
+            
+            <td style="vertical-align: middle;">
+                LP900082049KG<br>
+                                     <br>
+                            </td>
+            <td style="vertical-align: middle;">
+                France            </td>
+            <td style="vertical-align: middle;">
+                0.200            </td>
+            <td style="vertical-align: middle;">
+                2026-03-26 14:34:53            </td>
+            <td style="vertical-align: middle;">
+                KEPSGUS000081            </td>
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <td style="vertical-align: middle; text-align: right">
+                <button style="margin-right: 10px;" class="btn btn-info btn-sm viewCorrespondence" data-correspondence-code='KEPSGCOR29446666630758820'>Открыть</button>
+                                    <a href="/correspondence/edit/KEPSGCOR29446666630758820" class="edit pull-right" data-code="KEPSGCOR29446666630758820">&nbsp;</a>
+                                                <div onclick="deleteCorrespondence('KEPSGCOR29446666630758820');" class="correspondenceDelete delete pull-right" data-code="KEPSGCOR29446666630758820">&nbsp;</div>            </td>
+        </tr>
+            <tr>
+            
+            <td style="vertical-align: middle;">
+                LP900082035KG<br>
+                                     <br>
+                            </td>
+            <td style="vertical-align: middle;">
+                France            </td>
+            <td style="vertical-align: middle;">
+                0.200            </td>
+            <td style="vertical-align: middle;">
+                2026-03-26 14:34:44            </td>
+            <td style="vertical-align: middle;">
+                KEPSGUS000081            </td>
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <td style="vertical-align: middle; text-align: right">
+                <button style="margin-right: 10px;" class="btn btn-info btn-sm viewCorrespondence" data-correspondence-code='KEPSGCOR29446666630758814'>Открыть</button>
+                                    <a href="/correspondence/edit/KEPSGCOR29446666630758814" class="edit pull-right" data-code="KEPSGCOR29446666630758814">&nbsp;</a>
+                                                <div onclick="deleteCorrespondence('KEPSGCOR29446666630758814');" class="correspondenceDelete delete pull-right" data-code="KEPSGCOR29446666630758814">&nbsp;</div>            </td>
+        </tr>
+            <tr>
+            
+            <td style="vertical-align: middle;">
+                LP900081905KG<br>
+                                     <br>
+                            </td>
+            <td style="vertical-align: middle;">
+                France            </td>
+            <td style="vertical-align: middle;">
+                0.200            </td>
+            <td style="vertical-align: middle;">
+                2026-03-26 14:24:10            </td>
+            <td style="vertical-align: middle;">
+                KEPSGUS000081            </td>
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <td style="vertical-align: middle; text-align: right">
+                <button style="margin-right: 10px;" class="btn btn-info btn-sm viewCorrespondence" data-correspondence-code='KEPSGCOR29446666630758591'>Открыть</button>
+                                    <a href="/correspondence/edit/KEPSGCOR29446666630758591" class="edit pull-right" data-code="KEPSGCOR29446666630758591">&nbsp;</a>
+                                                <div onclick="deleteCorrespondence('KEPSGCOR29446666630758591');" class="correspondenceDelete delete pull-right" data-code="KEPSGCOR29446666630758591">&nbsp;</div>            </td>
+        </tr>
+            <tr>
+            
+            <td style="vertical-align: middle;">
+                LP900081896KG<br>
+                                     <br>
+                            </td>
+            <td style="vertical-align: middle;">
+                France            </td>
+            <td style="vertical-align: middle;">
+                0.200            </td>
+            <td style="vertical-align: middle;">
+                2026-03-26 14:24:01            </td>
+            <td style="vertical-align: middle;">
+                KEPSGUS000081            </td>
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <td style="vertical-align: middle; text-align: right">
+                <button style="margin-right: 10px;" class="btn btn-info btn-sm viewCorrespondence" data-correspondence-code='KEPSGCOR29446666630758585'>Открыть</button>
+                                    <a href="/correspondence/edit/KEPSGCOR29446666630758585" class="edit pull-right" data-code="KEPSGCOR29446666630758585">&nbsp;</a>
+                                                <div onclick="deleteCorrespondence('KEPSGCOR29446666630758585');" class="correspondenceDelete delete pull-right" data-code="KEPSGCOR29446666630758585">&nbsp;</div>            </td>
+        </tr>
+            <tr>
+            
+            <td style="vertical-align: middle;">
+                LP900081763KG<br>
+                                     <br>
+                            </td>
+            <td style="vertical-align: middle;">
+                France            </td>
+            <td style="vertical-align: middle;">
+                0.200            </td>
+            <td style="vertical-align: middle;">
+                2026-03-26 14:18:33            </td>
+            <td style="vertical-align: middle;">
+                KEPSGUS000081            </td>
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <td style="vertical-align: middle; text-align: right">
+                <button style="margin-right: 10px;" class="btn btn-info btn-sm viewCorrespondence" data-correspondence-code='KEPSGCOR29446666630758362'>Открыть</button>
+                                    <a href="/correspondence/edit/KEPSGCOR29446666630758362" class="edit pull-right" data-code="KEPSGCOR29446666630758362">&nbsp;</a>
+                                                <div onclick="deleteCorrespondence('KEPSGCOR29446666630758362');" class="correspondenceDelete delete pull-right" data-code="KEPSGCOR29446666630758362">&nbsp;</div>            </td>
+        </tr>
+            <tr>
+            
+            <td style="vertical-align: middle;">
+                LP900081750KG<br>
+                                     <br>
+                            </td>
+            <td style="vertical-align: middle;">
+                France            </td>
+            <td style="vertical-align: middle;">
+                0.200            </td>
+            <td style="vertical-align: middle;">
+                2026-03-26 14:18:24            </td>
+            <td style="vertical-align: middle;">
+                KEPSGUS000081            </td>
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <td style="vertical-align: middle; text-align: right">
+                <button style="margin-right: 10px;" class="btn btn-info btn-sm viewCorrespondence" data-correspondence-code='KEPSGCOR29446666630758356'>Открыть</button>
+                                    <a href="/correspondence/edit/KEPSGCOR29446666630758356" class="edit pull-right" data-code="KEPSGCOR29446666630758356">&nbsp;</a>
+                                                <div onclick="deleteCorrespondence('KEPSGCOR29446666630758356');" class="correspondenceDelete delete pull-right" data-code="KEPSGCOR29446666630758356">&nbsp;</div>            </td>
+        </tr>
+            <tr>
+            
+            <td style="vertical-align: middle;">
+                LP900081627KG<br>
+                                     <br>
+                            </td>
+            <td style="vertical-align: middle;">
+                France            </td>
+            <td style="vertical-align: middle;">
+                0.200            </td>
+            <td style="vertical-align: middle;">
+                2026-03-26 13:28:00            </td>
+            <td style="vertical-align: middle;">
+                KEPSGUS000081            </td>
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <td style="vertical-align: middle; text-align: right">
+                <button style="margin-right: 10px;" class="btn btn-info btn-sm viewCorrespondence" data-correspondence-code='KEPSGCOR29446666630758133'>Открыть</button>
+                                    <a href="/correspondence/edit/KEPSGCOR29446666630758133" class="edit pull-right" data-code="KEPSGCOR29446666630758133">&nbsp;</a>
+                                                <div onclick="deleteCorrespondence('KEPSGCOR29446666630758133');" class="correspondenceDelete delete pull-right" data-code="KEPSGCOR29446666630758133">&nbsp;</div>            </td>
+        </tr>
+            <tr>
+            
+            <td style="vertical-align: middle;">
+                LP900081613KG<br>
+                                     <br>
+                            </td>
+            <td style="vertical-align: middle;">
+                France            </td>
+            <td style="vertical-align: middle;">
+                0.200            </td>
+            <td style="vertical-align: middle;">
+                2026-03-26 13:27:51            </td>
+            <td style="vertical-align: middle;">
+                KEPSGUS000081            </td>
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <td style="vertical-align: middle; text-align: right">
+                <button style="margin-right: 10px;" class="btn btn-info btn-sm viewCorrespondence" data-correspondence-code='KEPSGCOR29446666630758127'>Открыть</button>
+                                    <a href="/correspondence/edit/KEPSGCOR29446666630758127" class="edit pull-right" data-code="KEPSGCOR29446666630758127">&nbsp;</a>
+                                                <div onclick="deleteCorrespondence('KEPSGCOR29446666630758127');" class="correspondenceDelete delete pull-right" data-code="KEPSGCOR29446666630758127">&nbsp;</div>            </td>
+        </tr>
+            <tr>
+            
+            <td style="vertical-align: middle;">
+                LP900081485KG<br>
+                                     <br>
+                            </td>
+            <td style="vertical-align: middle;">
+                France            </td>
+            <td style="vertical-align: middle;">
+                0.200            </td>
+            <td style="vertical-align: middle;">
+                2026-03-26 13:22:31            </td>
+            <td style="vertical-align: middle;">
+                KEPSGUS000081            </td>
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <td style="vertical-align: middle; text-align: right">
+                <button style="margin-right: 10px;" class="btn btn-info btn-sm viewCorrespondence" data-correspondence-code='KEPSGCOR29446666630757904'>Открыть</button>
+                                    <a href="/correspondence/edit/KEPSGCOR29446666630757904" class="edit pull-right" data-code="KEPSGCOR29446666630757904">&nbsp;</a>
+                                                <div onclick="deleteCorrespondence('KEPSGCOR29446666630757904');" class="correspondenceDelete delete pull-right" data-code="KEPSGCOR29446666630757904">&nbsp;</div>            </td>
+        </tr>
+            <tr>
+            
+            <td style="vertical-align: middle;">
+                LP900081471KG<br>
+                                     <br>
+                            </td>
+            <td style="vertical-align: middle;">
+                France            </td>
+            <td style="vertical-align: middle;">
+                0.200            </td>
+            <td style="vertical-align: middle;">
+                2026-03-26 13:22:23            </td>
+            <td style="vertical-align: middle;">
+                KEPSGUS000081            </td>
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <td style="vertical-align: middle; text-align: right">
+                <button style="margin-right: 10px;" class="btn btn-info btn-sm viewCorrespondence" data-correspondence-code='KEPSGCOR29446666630757898'>Открыть</button>
+                                    <a href="/correspondence/edit/KEPSGCOR29446666630757898" class="edit pull-right" data-code="KEPSGCOR29446666630757898">&nbsp;</a>
+                                                <div onclick="deleteCorrespondence('KEPSGCOR29446666630757898');" class="correspondenceDelete delete pull-right" data-code="KEPSGCOR29446666630757898">&nbsp;</div>            </td>
+        </tr>
+            <tr>
+            
+            <td style="vertical-align: middle;">
+                LP900081349KG<br>
+                                     <br>
+                            </td>
+            <td style="vertical-align: middle;">
+                France            </td>
+            <td style="vertical-align: middle;">
+                0.200            </td>
+            <td style="vertical-align: middle;">
+                2026-03-26 13:17:40            </td>
+            <td style="vertical-align: middle;">
+                KEPSGUS000081            </td>
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <td style="vertical-align: middle; text-align: right">
+                <button style="margin-right: 10px;" class="btn btn-info btn-sm viewCorrespondence" data-correspondence-code='KEPSGCOR29446666630757672'>Открыть</button>
+                                    <a href="/correspondence/edit/KEPSGCOR29446666630757672" class="edit pull-right" data-code="KEPSGCOR29446666630757672">&nbsp;</a>
+                                                <div onclick="deleteCorrespondence('KEPSGCOR29446666630757672');" class="correspondenceDelete delete pull-right" data-code="KEPSGCOR29446666630757672">&nbsp;</div>            </td>
+        </tr>
+            <tr>
+            
+            <td style="vertical-align: middle;">
+                LP900081335KG<br>
+                                     <br>
+                            </td>
+            <td style="vertical-align: middle;">
+                France            </td>
+            <td style="vertical-align: middle;">
+                0.200            </td>
+            <td style="vertical-align: middle;">
+                2026-03-26 13:17:31            </td>
+            <td style="vertical-align: middle;">
+                KEPSGUS000081            </td>
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <td style="vertical-align: middle; text-align: right">
+                <button style="margin-right: 10px;" class="btn btn-info btn-sm viewCorrespondence" data-correspondence-code='KEPSGCOR29446666630757666'>Открыть</button>
+                                    <a href="/correspondence/edit/KEPSGCOR29446666630757666" class="edit pull-right" data-code="KEPSGCOR29446666630757666">&nbsp;</a>
+                                                <div onclick="deleteCorrespondence('KEPSGCOR29446666630757666');" class="correspondenceDelete delete pull-right" data-code="KEPSGCOR29446666630757666">&nbsp;</div>            </td>
+        </tr>
+            <tr>
+            
+            <td style="vertical-align: middle;">
+                LP900081202KG<br>
+                                     <br>
+                            </td>
+            <td style="vertical-align: middle;">
+                France            </td>
+            <td style="vertical-align: middle;">
+                0.200            </td>
+            <td style="vertical-align: middle;">
+                2026-03-26 12:30:44            </td>
+            <td style="vertical-align: middle;">
+                KEPSGUS000081            </td>
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <td style="vertical-align: middle; text-align: right">
+                <button style="margin-right: 10px;" class="btn btn-info btn-sm viewCorrespondence" data-correspondence-code='KEPSGCOR29446666630757440'>Открыть</button>
+                                    <a href="/correspondence/edit/KEPSGCOR29446666630757440" class="edit pull-right" data-code="KEPSGCOR29446666630757440">&nbsp;</a>
+                                                <div onclick="deleteCorrespondence('KEPSGCOR29446666630757440');" class="correspondenceDelete delete pull-right" data-code="KEPSGCOR29446666630757440">&nbsp;</div>            </td>
+        </tr>
+            <tr>
+            
+            <td style="vertical-align: middle;">
+                LP900081193KG<br>
+                                     <br>
+                            </td>
+            <td style="vertical-align: middle;">
+                France            </td>
+            <td style="vertical-align: middle;">
+                0.200            </td>
+            <td style="vertical-align: middle;">
+                2026-03-26 12:30:34            </td>
+            <td style="vertical-align: middle;">
+                KEPSGUS000081            </td>
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <td style="vertical-align: middle; text-align: right">
+                <button style="margin-right: 10px;" class="btn btn-info btn-sm viewCorrespondence" data-correspondence-code='KEPSGCOR29446666630757434'>Открыть</button>
+                                    <a href="/correspondence/edit/KEPSGCOR29446666630757434" class="edit pull-right" data-code="KEPSGCOR29446666630757434">&nbsp;</a>
+                                                <div onclick="deleteCorrespondence('KEPSGCOR29446666630757434');" class="correspondenceDelete delete pull-right" data-code="KEPSGCOR29446666630757434">&nbsp;</div>            </td>
+        </tr>
+            <tr>
+            
+            <td style="vertical-align: middle;">
+                LP900081065KG<br>
+                                     <br>
+                            </td>
+            <td style="vertical-align: middle;">
+                France            </td>
+            <td style="vertical-align: middle;">
+                0.200            </td>
+            <td style="vertical-align: middle;">
+                2026-03-26 12:00:43            </td>
+            <td style="vertical-align: middle;">
+                KEPSGUS000081            </td>
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <td style="vertical-align: middle; text-align: right">
+                <button style="margin-right: 10px;" class="btn btn-info btn-sm viewCorrespondence" data-correspondence-code='KEPSGCOR29446666630757211'>Открыть</button>
+                                    <a href="/correspondence/edit/KEPSGCOR29446666630757211" class="edit pull-right" data-code="KEPSGCOR29446666630757211">&nbsp;</a>
+                                                <div onclick="deleteCorrespondence('KEPSGCOR29446666630757211');" class="correspondenceDelete delete pull-right" data-code="KEPSGCOR29446666630757211">&nbsp;</div>            </td>
+        </tr>
+            <tr>
+            
+            <td style="vertical-align: middle;">
+                LP900081057KG<br>
+                                     <br>
+                            </td>
+            <td style="vertical-align: middle;">
+                France            </td>
+            <td style="vertical-align: middle;">
+                0.200            </td>
+            <td style="vertical-align: middle;">
+                2026-03-26 12:00:35            </td>
+            <td style="vertical-align: middle;">
+                KEPSGUS000081            </td>
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <td style="vertical-align: middle; text-align: right">
+                <button style="margin-right: 10px;" class="btn btn-info btn-sm viewCorrespondence" data-correspondence-code='KEPSGCOR29446666630757205'>Открыть</button>
+                                    <a href="/correspondence/edit/KEPSGCOR29446666630757205" class="edit pull-right" data-code="KEPSGCOR29446666630757205">&nbsp;</a>
+                                                <div onclick="deleteCorrespondence('KEPSGCOR29446666630757205');" class="correspondenceDelete delete pull-right" data-code="KEPSGCOR29446666630757205">&nbsp;</div>            </td>
+        </tr>
+            <tr>
+            
+            <td style="vertical-align: middle;">
+                LP900080927KG<br>
+                                     <br>
+                            </td>
+            <td style="vertical-align: middle;">
+                France            </td>
+            <td style="vertical-align: middle;">
+                0.200            </td>
+            <td style="vertical-align: middle;">
+                2026-03-26 11:50:20            </td>
+            <td style="vertical-align: middle;">
+                KEPSGUS000081            </td>
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <td style="vertical-align: middle; text-align: right">
+                <button style="margin-right: 10px;" class="btn btn-info btn-sm viewCorrespondence" data-correspondence-code='KEPSGCOR29446666630756982'>Открыть</button>
+                                    <a href="/correspondence/edit/KEPSGCOR29446666630756982" class="edit pull-right" data-code="KEPSGCOR29446666630756982">&nbsp;</a>
+                                                <div onclick="deleteCorrespondence('KEPSGCOR29446666630756982');" class="correspondenceDelete delete pull-right" data-code="KEPSGCOR29446666630756982">&nbsp;</div>            </td>
+        </tr>
+            <tr>
+            
+            <td style="vertical-align: middle;">
+                LP900080913KG<br>
+                                     <br>
+                            </td>
+            <td style="vertical-align: middle;">
+                France            </td>
+            <td style="vertical-align: middle;">
+                0.200            </td>
+            <td style="vertical-align: middle;">
+                2026-03-26 11:50:11            </td>
+            <td style="vertical-align: middle;">
+                KEPSGUS000081            </td>
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <td style="vertical-align: middle; text-align: right">
+                <button style="margin-right: 10px;" class="btn btn-info btn-sm viewCorrespondence" data-correspondence-code='KEPSGCOR29446666630756976'>Открыть</button>
+                                    <a href="/correspondence/edit/KEPSGCOR29446666630756976" class="edit pull-right" data-code="KEPSGCOR29446666630756976">&nbsp;</a>
+                                                <div onclick="deleteCorrespondence('KEPSGCOR29446666630756976');" class="correspondenceDelete delete pull-right" data-code="KEPSGCOR29446666630756976">&nbsp;</div>            </td>
+        </tr>
+            <tr>
+            
+            <td style="vertical-align: middle;">
+                LP900080785KG<br>
+                                     <br>
+                            </td>
+            <td style="vertical-align: middle;">
+                France            </td>
+            <td style="vertical-align: middle;">
+                0.200            </td>
+            <td style="vertical-align: middle;">
+                2026-03-26 07:12:21            </td>
+            <td style="vertical-align: middle;">
+                KEPSGUS000081            </td>
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <td style="vertical-align: middle; text-align: right">
+                <button style="margin-right: 10px;" class="btn btn-info btn-sm viewCorrespondence" data-correspondence-code='KEPSGCOR29446666630756227'>Открыть</button>
+                                    <a href="/correspondence/edit/KEPSGCOR29446666630756227" class="edit pull-right" data-code="KEPSGCOR29446666630756227">&nbsp;</a>
+                                                <div onclick="deleteCorrespondence('KEPSGCOR29446666630756227');" class="correspondenceDelete delete pull-right" data-code="KEPSGCOR29446666630756227">&nbsp;</div>            </td>
+        </tr>
+            <tr>
+            
+            <td style="vertical-align: middle;">
+                LP900080771KG<br>
+                                     <br>
+                            </td>
+            <td style="vertical-align: middle;">
+                France            </td>
+            <td style="vertical-align: middle;">
+                0.200            </td>
+            <td style="vertical-align: middle;">
+                2026-03-26 07:12:12            </td>
+            <td style="vertical-align: middle;">
+                KEPSGUS000081            </td>
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <td style="vertical-align: middle; text-align: right">
+                <button style="margin-right: 10px;" class="btn btn-info btn-sm viewCorrespondence" data-correspondence-code='KEPSGCOR29446666630756221'>Открыть</button>
+                                    <a href="/correspondence/edit/KEPSGCOR29446666630756221" class="edit pull-right" data-code="KEPSGCOR29446666630756221">&nbsp;</a>
+                                                <div onclick="deleteCorrespondence('KEPSGCOR29446666630756221');" class="correspondenceDelete delete pull-right" data-code="KEPSGCOR29446666630756221">&nbsp;</div>            </td>
+        </tr>
+            <tr>
+            
+            <td style="vertical-align: middle;">
+                LP900080635KG<br>
+                                     <br>
+                            </td>
+            <td style="vertical-align: middle;">
+                France            </td>
+            <td style="vertical-align: middle;">
+                0.200            </td>
+            <td style="vertical-align: middle;">
+                2026-03-24 15:36:22            </td>
+            <td style="vertical-align: middle;">
+                KEPSGUS000081            </td>
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <td style="vertical-align: middle; text-align: right">
+                <button style="margin-right: 10px;" class="btn btn-info btn-sm viewCorrespondence" data-correspondence-code='KEPSGCOR29446666630755942'>Открыть</button>
+                                    <a href="/correspondence/edit/KEPSGCOR29446666630755942" class="edit pull-right" data-code="KEPSGCOR29446666630755942">&nbsp;</a>
+                                                <div onclick="deleteCorrespondence('KEPSGCOR29446666630755942');" class="correspondenceDelete delete pull-right" data-code="KEPSGCOR29446666630755942">&nbsp;</div>            </td>
+        </tr>
+            <tr>
+            
+            <td style="vertical-align: middle;">
+                LP900080502KG<br>
+                                     <br>
+                            </td>
+            <td style="vertical-align: middle;">
+                France            </td>
+            <td style="vertical-align: middle;">
+                0.200            </td>
+            <td style="vertical-align: middle;">
+                2026-03-24 15:20:07            </td>
+            <td style="vertical-align: middle;">
+                KEPSGUS000081            </td>
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <!--			<td>-->
+            <!--				-->            <!--			</td>-->
+            <td style="vertical-align: middle; text-align: right">
+                <button style="margin-right: 10px;" class="btn btn-info btn-sm viewCorrespondence" data-correspondence-code='KEPSGCOR29446666630755719'>Открыть</button>
+                                    <a href="/correspondence/edit/KEPSGCOR29446666630755719" class="edit pull-right" data-code="KEPSGCOR29446666630755719">&nbsp;</a>
+                                                <div onclick="deleteCorrespondence('KEPSGCOR29446666630755719');" class="correspondenceDelete delete pull-right" data-code="KEPSGCOR29446666630755719">&nbsp;</div>            </td>
+        </tr>
+                    <tr>
+                    <td colspan="8">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <form action="" method="post">            <form action="/correspondence" method="post"><div class="row" style="color: #5e5e5e !important; font-size: 12px;"><div class="col-md-3 va-middle" style="line-height: 30px;">Отображать&nbsp;</div><div class="col-md-2" style="padding:0px;">        <select name="data[recordlimit]" onchange="this.form.submit();" class="selectpicker" id="recordlimit">
+                        <option selected value="25">25</option>            <option  value="50">50</option>            <option  value="100">100</option>
+        </select></div><div class="col-md-5" style="line-height: 30px;">записей на странице</div></div></form>                            </div>
+                            <div class="col-md-6 text-right">
+                                <ul class="pagination pagination-sm" style="margin:0;"><li class="disabled"><a href="#">&lsaquo;</a></li><li class="active"><a href="#">1</a></li><li><a href="http://sg.staging.kep.kg/correspondence?page=2">2</a></li><li><a href="http://sg.staging.kep.kg/correspondence?page=3">3</a></li><li><a href="http://sg.staging.kep.kg/correspondence?page=4">4</a></li><li><a href="http://sg.staging.kep.kg/correspondence?page=5">5</a></li><li ><a href="http://sg.staging.kep.kg/correspondence?page=2">&rsaquo;</a></li><li><a href="http://sg.staging.kep.kg/correspondence?page=66">&raquo;</a></li></ul>                            </div>
+                        </div>
+                    </td>
+                </tr>
+                        </tbody>
+                    </table>
+    </div>
+</div>
+
+
+<script>
+  setTranslateArray({"PackAllConfirm":"Уверены что хотите зарегистрировать выбранную корреспонденцию","UnpackAllConfirm":"Уверены что хотите вернуть в очередь выбранную корреспонденцию","DeleteAllConfirm":"Уверены что хотите удалить выбранную корреспонденцию","Quantity":"Количество","AttachmentName":"Название вложения","Weight":"Вес","Fixed":"Фиксированная","Kg":"кг","Gram":"гр.","NotSelected":"Не выбрано","Size":"Размер","ThermalProtection":"Термозащита","Ordered":"Заказное","Priority":"Приоритетное","Expres":"Express","NotificationDelivery":"Уведомление о вручении","Envelope":"Конверт","Box":"Коробка","UR":"Заказное","UX":"Express","DoesNotMatchTheFormat":"Не соответсвует формату","InvalidEmailFormat":"Неверный формат email"})
+</script>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div id="footer">
+
+    </div>
+</div>
+<!--REGISTER-->
+<!--	--><!--LISTS-->
+
+
+<div id="confirmPopup" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="blue_headl blue_headl_round"><span>Подтвержение</span>
+                <div class="close btn-close" data-dismiss="modal" aria-label="Close">&nbsp;</div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <p class="confirm-content" style="font-size: 17px;"></p>
+                    <p class="confirm-content text-info small"></p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 text-right">
+                    <input id="btnCancel" class="mainButton btn-close" type="button" data-dismiss="modal" aria-label="Close" value="Отменить"/>
+                    <input id="btnConfirm" class="mainButton green_btn" type="button" value="Продолжить"/>
+                </div>
+            </div>
+            <div class="row">&nbsp;</div>
+        </div>
+    </div><!-- /.modal-content -->
+</div><!-- /.modal --><div id="promptPopup" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <form action="">
+                <div class="blue_headl blue_headl_round"><span>Подтвержение</span>
+                    <div class="close btn-close" data-dismiss="modal" aria-label="Close">&nbsp;</div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <p class="confirm-content" style="font-size: 17px;"></p>
+                        <p class="confirm-content text-info small"></p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <textarea placeholder="Введите сообщение" required="" name="confirm_message" id="confirm_message" cols="30" rows="10"></textarea>
+                        <div class="err-message"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3 col-md-offset-5 text-right">
+                        <input id="btnPromptCancel" class="mainButton btn-close" type="button" data-dismiss="modal" aria-label="Close" value="Отменить"/>
+                    </div>
+                    <div class="col-md-3 text-right">
+                        <input id="btnPromptConfirm" class="mainButton green_btn" type="button" value="Продолжить"/>
+                    </div>
+                </div>
+                <div class="row">&nbsp;</div>
+            </form>
+        </div>
+    </div><!-- /.modal-content -->
+</div><!-- /.modal -->
+        <script src="/js-new/checkAuth.js?2.260331"></script>
+
+
+<script src="/js-new/jqFormValidator.js"></script>
+<!--Helpers-->
+<div class="message-container">
+        <div class="errorMessage hiddenArea">
+        <div class="toast-item-close"></div>
+        <p></p>
+    </div>
+    <div class="warningMessage hiddenArea">
+        <div class="toast-item-close"></div>
+        <p></p>
+    </div>
+    <div class="successMessage hiddenArea">
+        <div class="toast-item-close"></div>
+        <p></p>
+    </div>
+    <div class="infoMessage hiddenArea">
+        <div class="toast-item-close"></div>
+        <p></p>
+    </div>
+</div>
+<!--loader-->
+<div class="loader_background">
+    <em></em>
+    <div>&nbsp;</div>
+    <span>Загрузка...</span>
+</div>
+</body>
+</html>

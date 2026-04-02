@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang='ru'>
+<head>
+    <title></title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+        <script>
+      var WEIGHER_HOST = 'https://weighter.kep.kg/service/get_weight'
+    </script>
+    <script>
+      var TRANSLATE = {}
+
+      function setTranslateArray(newTranslateItems) {
+        TRANSLATE = Object.assign({}, TRANSLATE, newTranslateItems)
+      }
+
+          </script>
+
+                <script src="/js-new/jquery.min.js?2.260331"></script>
+        <script src="/js-new/bootstrap.min.js?2.260331"></script>
+        <!--<script type="text/javascript" src="/js/jquery.js?2.260331"></script>
+
+		<script type="text/javascript" src="/js/jquery.hotkeys.js?2.260331"></script>-->
+
+    
+    
+        
+    
+        
+    
+        
+        <script type="text/javascript" src="/js-new/common.js?2.260331"></script>
+
+    
+    <!--Stylesheets-->
+    <link href="/favicon.ico" type="image/x-icon" rel="icon" /><link href="/favicon.ico" type="image/x-icon" rel="shortcut icon" /><link rel="stylesheet" type="text/css" href="/css/bootstrap/bootstrap.min.css?2.260331" /><link rel="stylesheet" type="text/css" href="/css/bootstrap/bootstrap-grid-3.3.1.min.css?2.260331" /><link rel="stylesheet" type="text/css" href="/css/bootstrap/dataTables.bootstrap.min.css?2.260331" /><link rel="stylesheet" type="text/css" href="/css/selectpicker/bootstrap-select.css?2.260331" /><link rel="stylesheet" type="text/css" href="/css/bootstrap-datepicker3.css?2.260331" /><link rel="stylesheet" type="text/css" href="/css/main.css?2.260331" /><link rel="stylesheet" type="text/css" href="/css/multi-select.css?2.260331" /><link rel="stylesheet" type="text/css" href="/css/main_km.css?2.260331" /><link rel="stylesheet" type="text/css" href="/css/dashboard.css"\>
+<link rel="stylesheet" type="text/css" href="/css/flag-icon/flag-icon.min.css"\>    </head>
+<body>
+<div class="col-md-12">&nbsp;</div>
+<div id="container">
+    <div id="header">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <nav>
+    <a href="/">
+	    <div class="code-version">version: 2.260331</div>
+                    <img class="logo" src="/img/common/logo_sort.png" alt="2.260331"/>
+        
+    </a>
+    <ul class="clearfix">
+                    <li class="submenu">
+                <a href="/correspondence/index">Исходящая почта</a>
+
+                                    <ul>
+                                                    <li class="">
+                                <a href="/correspondence/add">Добавить Корреспонденцию</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/readexcel/manifest">Импорт Манифестов</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/readexcel/bags">Импорт Мешков</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/correspondence">Корреспонденция</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/bags">Мешки</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/dispatches">Депеши</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/invoices">Накладные</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/import_entities">Импорт данных</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/parcel">Посылки</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/consignment">Consignments</a>
+                                                            </li>
+                                            </ul>
+                            </li>
+                    <li class="submenu">
+                <a href="/correspondences_history/view">История</a>
+
+                                    <ul>
+                                                    <li class="">
+                                <a href="/correspondences_history	">Корреспонденции</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/bags_history">Мешки</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/dispatches_history">Депеши</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/invoice_history">Накладные</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/search">Поиск</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/bookingmode">Бронирование авиарейсов</a>
+                                                            </li>
+                                                    <li class="submenu">
+                                <a href="/cn25/index">Cn-s</a>
+                                                                    <ul>
+                                                                                    <li>
+                                                <a href="/cn25">CN25</a>
+                                            </li>
+                                                                                    <li>
+                                                <a href="/cn31">CN31</a>
+                                            </li>
+                                                                                    <li>
+                                                <a href="/cn33">CN33</a>
+                                            </li>
+                                                                                    <li>
+                                                <a href="/cn35">CN35</a>
+                                            </li>
+                                                                                    <li>
+                                                <a href="/cn38">CN38</a>
+                                            </li>
+                                                                                    <li>
+                                                <a href="/cn51">CN51</a>
+                                            </li>
+                                                                                    <li>
+                                                <a href="/cn55">CN55</a>
+                                            </li>
+                                                                                    <li>
+                                                <a href="/cn56">CN56</a>
+                                            </li>
+                                                                                    <li>
+                                                <a href="/cn65">CN65</a>
+                                            </li>
+                                                                                    <li>
+                                                <a href="/cn67">CN67</a>
+                                            </li>
+                                                                                    <li>
+                                                <a href="/xcargomanifest">Манифест</a>
+                                            </li>
+                                                                                    <li>
+                                                <a href="/cn31/export">CN31 Export</a>
+                                            </li>
+                                                                                    <li>
+                                                <a href="/ems">EMS</a>
+                                            </li>
+                                                                            </ul>
+                                                            </li>
+                                            </ul>
+                            </li>
+                    <li class="submenu">
+                <a href="/country/view">Страна</a>
+
+                                    <ul>
+                                                    <li class="">
+                                <a href="/country">Страна</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/airports">Аэропорты</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/logistics">Логистики</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/impclist">ММПО</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/barcode_ranges">Диапазоны Баркодов</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/users">Управление пользователями</a>
+                                                            </li>
+                                                    <li class="">
+                                <a href="/tnved">ТН ВЭД</a>
+                                                            </li>
+                                            </ul>
+                            </li>
+        
+        <li class="fl_right">
+            <a href="/logout">Выход</a>
+        </li>
+        <li class="fl_right user_data submenu">
+            <a href="#" onclick="return false;">
+                <span class="glyphicon glyphicon-user" aria-hidden="true"></span>
+                <b>AUTO-TEST</b>&#8227;auto-test-web            </a>
+            <ul>
+                <li>
+                    <a href="/userprofile">Изменить пароль</a>
+                </li>
+            </ul>
+        </li>
+    </ul>
+</nav>
+
+                </div>
+            </div>
+        </div>
+        <div class="modal" id="correspodence_cancel_popup">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="modal-content">
+                        <div class="red_headl blue_headl_round">
+                            <div class="row">
+                                <div class="col-lg-11 col-md-11">
+                                    ВНИМАНИЕ!
+                                </div>
+                                <div class="col-lg-1 col-lg-1">
+                                    <div id="correspodence_cancel_button" class="close" data-dismiss="modal" aria-hidden="true">&nbsp;</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                        <div class="tab-content" id="popupCorrespondenceCancel">
+                            <ul></ul>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="content">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <br>
+<br>
+
+<div class="row container-fluid clearfix km_tbl" id="dashboard">
+    <div id="correspondecne-d">
+        <div class="row">
+            <div class="col-sm-12">
+                <h2>Корреспонденция</h2>
+            </div>
+        </div>
+        <div class="row masonry-container">
+                            <!-- Agent -->
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="text-value">АГЕНТ: KEPBKAGT000091</div>
+                            <hr>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="callout callout-success">
+                                        <small class="text-muted">Свежая корреспонденция</small>
+                                        <br>
+                                        <strong class="h4">39</strong>
+                                        <div class="chart-wrapper">
+                                            <canvas id="sparkline-chart-1" width="100" height="30"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="callout callout-danger">
+                                        <small class="text-muted">Просроченная корреспонденция</small>
+                                        <br>
+                                        <strong class="h4">1588</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr class="mt-0">
+                            <div>
+                                                                    <div class="progress-group col-md-6 mod-sm-12">
+                                        <a target="_blank" class="progress-group-header align-items-end" href="/correspondence/filter/?destination_country_code=FR&agent_code=KEPBKAGT000091" title="Всего 274">
+                                            <i class="flag-icon flag-icon-fr" id="fr" title="FR"></i>
+                                            <div class="country_name">
+                                                France                                            </div>
+                                            <div class="ml-auto font-weight-bold mr-2">235</div>
+                                            <div class="text-muted small">(9-27 дней)</div>
+                                        </a>
+                                    </div>
+                                                                    <div class="progress-group col-md-6 mod-sm-12">
+                                        <a target="_blank" class="progress-group-header align-items-end" href="/correspondence/filter/?destination_country_code=JP&agent_code=KEPBKAGT000091" title="Всего 18">
+                                            <i class="flag-icon flag-icon-jp" id="jp" title="JP"></i>
+                                            <div class="country_name">
+                                                Japan                                            </div>
+                                            <div class="ml-auto font-weight-bold mr-2">18</div>
+                                            <div class="text-muted small">(16 дней)</div>
+                                        </a>
+                                    </div>
+                                                                    <div class="progress-group col-md-6 mod-sm-12">
+                                        <a target="_blank" class="progress-group-header align-items-end" href="/correspondence/filter/?destination_country_code=RU&agent_code=KEPBKAGT000091" title="Всего 1335">
+                                            <i class="flag-icon flag-icon-ru" id="ru" title="RU"></i>
+                                            <div class="country_name">
+                                                Russian Federation                                            </div>
+                                            <div class="ml-auto font-weight-bold mr-2">1335</div>
+                                            <div class="text-muted small">(9-48 дней)</div>
+                                        </a>
+                                    </div>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- /Agent -->
+                    </div>
+    </div>
+
+    <div class="row general-d">
+        <div id="load-bags-stat">
+            <div class="row">
+                <div class="col-sm-12">
+                    <h2>Просроченные Мешки</h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="loader"></div>
+                </div>
+            </div>
+        </div>
+
+            </div>
+
+    <div id="load-barcodes-stat" class="barcodes-d">
+        <div class="row">
+            <div class="col-sm-12">
+                <h2>Использование баркодов</h2>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-body">
+                <div class="loader"></div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<script>
+  var backgroundColors = ['rgb(75, 192, 192)', 'rgb(255, 99, 132)']
+  var barcodeLabels = ['Баркодов свободно', 'Баркодов использовано']
+
+  $(document).ready(function () {
+    if ($('.masonry-container > .col-md-6').length) {
+      $('.masonry-container').masonry({
+        itemSelector: '.masonry-container > .col-md-6', isResizable: true,
+      })
+    }
+  })
+
+</script>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div id="footer">
+
+    </div>
+</div>
+<!--REGISTER-->
+<!--	--><!--LISTS-->
+
+
+<div id="confirmPopup" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="blue_headl blue_headl_round"><span>Подтвержение</span>
+                <div class="close btn-close" data-dismiss="modal" aria-label="Close">&nbsp;</div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <p class="confirm-content" style="font-size: 17px;"></p>
+                    <p class="confirm-content text-info small"></p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 text-right">
+                    <input id="btnCancel" class="mainButton btn-close" type="button" data-dismiss="modal" aria-label="Close" value="Отменить"/>
+                    <input id="btnConfirm" class="mainButton green_btn" type="button" value="Продолжить"/>
+                </div>
+            </div>
+            <div class="row">&nbsp;</div>
+        </div>
+    </div><!-- /.modal-content -->
+</div><!-- /.modal --><div id="promptPopup" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <form action="">
+                <div class="blue_headl blue_headl_round"><span>Подтвержение</span>
+                    <div class="close btn-close" data-dismiss="modal" aria-label="Close">&nbsp;</div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <p class="confirm-content" style="font-size: 17px;"></p>
+                        <p class="confirm-content text-info small"></p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <textarea placeholder="Введите сообщение" required="" name="confirm_message" id="confirm_message" cols="30" rows="10"></textarea>
+                        <div class="err-message"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3 col-md-offset-5 text-right">
+                        <input id="btnPromptCancel" class="mainButton btn-close" type="button" data-dismiss="modal" aria-label="Close" value="Отменить"/>
+                    </div>
+                    <div class="col-md-3 text-right">
+                        <input id="btnPromptConfirm" class="mainButton green_btn" type="button" value="Продолжить"/>
+                    </div>
+                </div>
+                <div class="row">&nbsp;</div>
+            </form>
+        </div>
+    </div><!-- /.modal-content -->
+</div><!-- /.modal -->
+    <script type="text/javascript" src="/js/jquery.validate.min.js?2.260331"></script>
+    <script type="text/javascript" src="/js/timepicker/jquery-ui-1.7.2-custom.min.js?2.260331"></script>
+    <script src="/js-new/jquery.multi-select.js?2.260331" type="text/javascript"></script>
+    <script src="/js/selectpicker/bootstrap-select.js?2.260331"></script>
+<script src="/js-new/checkAuth.js?2.260331"></script>
+
+
+<script src="/js-new/masonry.pkgd.min.js"></script>
+<script src="/js-new/chartjs/Chart.bundle.js"></script>
+<script src="/js-new/chartjs/utils.js"></script>
+<script src="/js-new/dashboard.js"></script>
+<!--Helpers-->
+<div class="message-container">
+    <div id="flashMessage" class="successMessage ">
+    <div class="toast-item-close"></div>
+    <p>Успешая авторизация </p>
+</div>
+    <div class="errorMessage hiddenArea">
+        <div class="toast-item-close"></div>
+        <p></p>
+    </div>
+    <div class="warningMessage hiddenArea">
+        <div class="toast-item-close"></div>
+        <p></p>
+    </div>
+    <div class="successMessage hiddenArea">
+        <div class="toast-item-close"></div>
+        <p></p>
+    </div>
+    <div class="infoMessage hiddenArea">
+        <div class="toast-item-close"></div>
+        <p></p>
+    </div>
+</div>
+<!--loader-->
+<div class="loader_background">
+    <em></em>
+    <div>&nbsp;</div>
+    <span>Загрузка...</span>
+</div>
+</body>
+</html>
