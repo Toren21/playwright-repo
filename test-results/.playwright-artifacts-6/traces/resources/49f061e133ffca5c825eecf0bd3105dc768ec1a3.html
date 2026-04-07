@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/nova/img/icons/logo.svg">
+    <link rel="stylesheet" type="text/css" href="/nova/css/style.css">
+    <link rel="stylesheet" type="text/css" href="/nova/css/field-constructor.css">
+    <link rel="stylesheet" type="text/css" href="/nova/css/card.css">
+    <link rel="stylesheet" type="text/css" href="/nova/css/toastify.css">
+    <meta name="description" content="A payment form for secure transactions.">
+    <meta name="keywords" content="payments, checkout, security, PCI DSS">
+    <title>Payment Form</title>
+    <script src="/nova/js/toastify.js?v=20260317_2"></script>
+    <script src="/nova/js/theme.js?v=20260317_2"></script>
+    <script src="/nova/js/card.js?v=20260317_2"></script>
+    <script src="/nova/js/field-constructor.js?v=20260317_2"></script>
+    <script src="/nova/js/credentials.js?v=20260317_2"></script>
+    <script src="/nova/js/timer.js?v=20260317_2"></script>
+    <script src="/nova/js/api.js?v=20260317_2" defer></script>
+</head>
+<body class="theme-light">
+
+<script>const formJsonConfig = `{"success":true,"mobileBehavior":{"type":"bankList"},"fields":{"expiryDate":{"required":true,"allowExpiredCards":true},"cardCode":{"required":true,"format":3,"name":"CVV"},"additionalFields":[{"name":"card_holder","required":true,"regexp":"^(?! )(?!.* $)(?!.* {2,})[A-Za-z ]{2,48}$","id":"card-holder-field","labelText":"Cardholder name","placeholder":"In Latin letters"}]},"tooltip_title":"Oops…","tooltip_text":"This field is filled in incorrectly","created_at":1775562755,"valid_for_seconds":1800}`</script>
+<div id="app">
+    <main>
+        <div id="mainWrapper" class="main-wrapper">
+            <header class="header">
+                <nav>
+                    <a id="backLinkHeader" class="back-link_header" href="">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-linecap="round"
+                                  stroke-linejoin="round"></path>
+                        </svg>
+                        Go back
+                    </a>
+                </nav>
+            </header>
+            <div id="formWrapper" class="form-wrapper">
+                <img class="ellipse-up" src="/nova/img/icons/ellipse-up-edited.png" alt="Payment">
+                <form id="paymentFormCard" class="payment-form">
+                    <header class="form-header">
+                        <div class="form-header_content">
+                            <div class="form-header_left">
+                                <label><span id="payer" class="form-header_payer"></span></label>
+                                <label>
+    <span id="amount" class="form-header_amount">50.00</span>
+    <span id="currency" class="form-header_currency">₽</span>
+</label>
+                            </div>
+                            <div class="form-header_right">
+                                <img id="logo" class="logo" src="/nova/img/icons/logo.svg" alt="Logo">
+                            </div>
+                        </div>
+                        <label><span id="description"
+                                     class="form-header_description"></span></label>
+                    </header>
+                    <section id="cardWrapper" class="form-card-input_wrapper">
+                        <label class="form-input-card_label" for="formInputCard">Card number</label>
+                        <div class="form-input_container">
+                            <input placeholder="Number" type="text" name="card_number" class="form-input-card"
+                                   id="formInputCard" inputmode="numeric" autocomplete="cc-number">
+                            <div class="tooltip-card-wrapper">
+                                <div class="tooltip-content">
+                                    <h3 class="tooltip-title">Oops…</h3>
+                                    <p class="tooltip-text">This field is filled in incorrectly</p>
+                                </div>
+                            </div>
+                            <picture>
+                                <source type="image/webp" srcset="">
+                                <img class="card-icon" id="card-icon" src="" alt="Card Icon">
+                            </picture>
+                        </div>
+                    </section>
+                    <section class="form-credentials_wrapper">
+                        <div class="form-credentials_wrapper-left-side" id="dateWrapper">
+                            <label id="formDateLabel" class="form-input-date_label"
+                                   for="formInputMonth">Valid thru:</label>
+                            <div class="form-input-date_container">
+                                <input placeholder="MM" type="number" inputmode="numeric" name="expMonth" class="form-input-date" id="formInputMonth">
+                                <div class="tooltip-wrapper tooltip-date-wrapper">
+                                    <div class="tooltip-content">
+                                        <h3 class="tooltip-title">Oops…</h3>
+                                        <p class="tooltip-text">This field is filled in incorrectly</p>
+                                    </div>
+                                </div>
+                                <span class="credentials-separator">/</span>
+                                <input placeholder="YY" type="number" inputmode="numeric" name="expYear" class="form-input-date" id="formInputYear">
+                            </div>
+                        </div>
+                        <div class="form-credentials_wrapper-right-side" id="cardCodeWrapper">
+                            <label id="formCardCodeLabel" class="form-input-card-code_label" for="formInputCardCode">Digits on the back of the card</label>
+                            <div class="form-input-card-code_container">
+                                <input placeholder="CVV" type="password" name="cvc" class="form-input-card-code" id="formInputCardCode">
+                                <div class="tooltip-wrapper tooltip-card-code-wrapper">
+                                    <div class="tooltip-content">
+                                        <h3 class="tooltip-title">Oops…</h3>
+                                        <p class="tooltip-text">This field is filled in incorrectly</p>
+                                    </div>
+                                </div>
+                                <button tabindex="-1" id="cardCodeTooltipButton" type="button" class="card-code-button" aria-label="Показать информацию о CVV">
+                                    <div class="tooltip-card-code-info-wrapper">
+                                        <div class="tooltip-content">
+                                            <div class="tooltip-header">
+                                                <img class="card-code-tooltip-icon" src="/nova/img/icons/webp/cvv.webp"
+                                                     alt="CVV">
+                                                <h3 id="cardCodeTooltipTitle" class="tooltip-title">
+                                                    CVV code</h3>
+                                            </div>
+                                            <p id="cardCodeTooltipText" class="tooltip-text">
+                                                These three digits are on the back of your card</p>
+                                        </div>
+                                    </div>
+                                    <img class="card-code-icon" src="/nova/img/icons/webp/question-mark.webp"
+                                         alt="card_code_alt">
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                    <section id="buttonWrapper" class="form-button_wrapper">
+                        <button name="doPayment" id="formButton" type="button" class="form-button inactive"
+                                aria-label="Pay">
+                            Pay
+                            <span id="loader" class="loader"></span>
+                        </button>
+                        <p class="form-button_notification"></p>
+                    </section>
+                    <footer class="form-footer form-footer-desktop">
+                        <div class="form-footer_content">
+                            <div class="form-footer_content-left-side">
+                                <img src="/nova/img/icons/webp/lock.webp" class="pci-icon" alt="PCI DSS">
+                                <p class="pci-text">Your data is protected by PCI DSS</p>
+                            </div>
+                            <div class="form-footer_content-right-side"><span class="form-footer_content-timer-text">Time left </span><span id="timer" class="form-footer_content-timer"></span></div>
+                        </div>
+                    </footer>
+                </form>
+                <img class="ellipse-down" src="/nova/img/icons/ellipse-down-edited.png" alt="Payment">
+                <div id="globalLoader" class="global-loader-wrapper">
+                    <div class="global-loader-content">
+                        <span class="global-loader"></span>
+                    </div>
+                </div>
+            </div>
+            <footer class="form-footer_mobile" id="formFooterMobile">
+                <div class="form-footer_content_mobile">
+                    <div class="form-footer_content-timer-wrapper_mobile"><span class="form-footer_content-timer-text">Time left </span><span class="form-footer_content-timer-text"> to complete payment</span></div>
+                    <div class="form-footer_content-pci_mobile">
+                        <img src="/nova/img/icons/webp/lock.webp" class="pci-icon" alt="PCI DSS">
+                        <p class="pci-text_mobile">Your data is protected by PCI DSS</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </main>
+</div>
+</body>
+</html>

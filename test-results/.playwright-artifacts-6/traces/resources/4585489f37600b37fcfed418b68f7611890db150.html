@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<!-- This site was created in Webflow. http://www.webflow.com-->
+<!-- Last Published: Fri Apr 08 2016 01:46:11 GMT+0000 (UTC) -->
+<html data-wf-site="57021cb4cc9cea590abc0d5b" data-wf-page="570352a8a959739f43135784">
+<head>
+		<base href="https://www.coinpayments.net/">
+		<title>Transaction Status</title>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+				<META NAME="ROBOTS" CONTENT="NOINDEX, NOFOLLOW">
+				<META HTTP-EQUIV="CONTENT-LANGUAGE" CONTENT="en-US">
+		<META NAME="CONTENT-LANGUAGE" CONTENT="en-US">
+		<META NAME="OWNER" CONTENT="webmaster@coinpayments.net">
+		<META NAME="AUTHOR" CONTENT="CoinPayments.net">
+		<META NAME="KEYWORDS" CONTENT="bitcoin payments, litecoin payments, bitcoin payment gateway, litecoin payment gateway, accept litecoin, altcoin payments, dogecoin payments, peercoin, peercoin payments, accept altcoins, accept bitcoin, feathercoin, quarkcoin, ppcoin, starcoin, dogecoin, earthcoin, infinitecoin, novacoin, BottleCaps, Namecoin, FTC, STR, IFC, NVC, ethereum, ether, accept ethereum, accept ether, ethere payments, convert coins, convert bitcoin, convert altcoins, cointopay, coin pay, cointopay.com, coin pay co, coinpay">
+		<meta name="description" content="Payment gateway providing buy now buttons, shopping carts, and more to accept Bitcoin, Litecoin, and other cryptocurrencies/altcoins on your website/online store.">
+		<meta name="msvalidate.01" content="AC805661A0A593FA6424E3C595625131" />
+		<meta property="og:image" content="https://www.coinpayments.net/images/oglogo.png" />
+		<meta property="og:image:url" content="https://www.coinpayments.net/images/oglogo.png" />
+		<meta property="twitter:image" content="https://www.coinpayments.net/images/oglogo.png" />
+				<script type="text/javascript">
+			if (top != self) { top.location.replace(self.location.href); }
+		</script>
+		
+		<!-- font-awesome css -->
+		<link href="deps/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+
+		<!-- bootstrap css -->
+		<link rel="stylesheet" href="deps/bootstrap/css/bootstrap.min.css?v=3">
+		
+		<!-- webflow css -->
+		<!--<link rel="stylesheet" type="text/css" href="css/normalize.css">-->
+		<link rel="stylesheet" type="text/css" href="css/webflow.css?v=3">
+		<link rel="stylesheet" type="text/css" href="css/cpmain.webflow.css?v=3">
+		
+		
+		<!-- font css -->
+		<link href='deps/fonts/css/fonts.css?v=3' rel='stylesheet' type='text/css'>
+		
+		<!-- cps custom css -->
+		<link rel="stylesheet" href="css/style.main.css?v=3">
+		<link rel="stylesheet" href="deps/bootstrap-slider/css/bootstrap-slider.min.css?v=3">
+
+<!-- Matomo Tag Manager -->
+<script type="text/javascript">
+var _mtm = _mtm || [];
+_mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start'});
+var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+g.type='text/javascript'; g.async=true; g.defer=true; g.src='https://stats.coinpayments.net/piwik/js/container_OVYt28Cu.js'; s.parentNode.insertBefore(g,s);
+</script>
+<!-- End Matomo Tag Manager -->
+
+		<script type="text/javascript" src="js/modernizr.js"></script>
+    </head>
+
+     
+<body class="body">
+	<div class="page-row">
+  <div class="w-section section default">
+    <div data-collapse="medium" data-animation="default" data-duration="400" class="w-nav navbar">
+      <a href="/" class="w-nav-brand brand"><img width="170" src="images/new2/white-legacy-logo.png" class="logo"></a> <!--images/new2/logo.png-->
+      <nav role="navigation" class="w-nav-menu nav-menu">
+				        <a href="login" class="w-nav-link nav-link visible-xs">Log In</a>
+        <a href="signup" class="w-nav-link nav-link nav-button visible-xs">Sign Up</a>
+				
+				
+				<!-- display this part when logged in -->
+		      	<a href="acct-giftcards?mode=cc" class="w-nav-link nav-link">Purchase Credit Cards</a>
+      	<a href="acct-giftcards?mode=all" class="w-nav-link nav-link">Purchase Gift Cards</a>
+					      	<a href="supported-coins" class="w-nav-link nav-link">Supported Coins</a>
+      	<a href="merchant-tools" class="w-nav-link nav-link">Merchant Tools</a>
+      	<a class="w-nav-link nav-link" href="store-directory">Store Directory</a>
+<!--
+        <div data-delay="0" class="w-dropdown dropdown">
+          <div class="w-dropdown-toggle nav-link">
+            <div>Contact</div>
+            <div class="w-icon-dropdown-toggle dropdown-icon"></div>
+          </div>
+          <nav class="w-dropdown-list dropdown-list">
+          	<a href="help" class="w-dropdown-link dropdown-link">Help Topics / FAQ</a>
+          	<a href="https://www.coinpayments.net/help-support" class="w-dropdown-link dropdown-link">Support/Contact</a>
+          </nav>
+        </div>
+-->
+
+				        <div data-delay="0" class="w-dropdown dropdown">
+          <div class="w-dropdown-toggle nav-link">
+            <div>&#x1f310; Language</div>
+            <div class="w-icon-dropdown-toggle dropdown-icon"></div>
+          </div>
+          <nav class="w-dropdown-list dropdown-list">
+<a href="set_lang?lang=de" class="w-dropdown-link dropdown-link"><img src="images/locale/de.png" style="height: 16px;"> Deutsche</a><a href="set_lang?lang=en" class="w-dropdown-link dropdown-link"><img src="images/locale/en.png" style="height: 16px;"> English</a><a href="set_lang?lang=es" class="w-dropdown-link dropdown-link"><img src="images/locale/es.png" style="height: 16px;"> Español</a><a href="set_lang?lang=fr" class="w-dropdown-link dropdown-link"><img src="images/locale/fr.png" style="height: 16px;"> Français</a><a href="set_lang?lang=it" class="w-dropdown-link dropdown-link"><img src="images/locale/it.png" style="height: 16px;"> Italiano</a><a href="set_lang?lang=hu" class="w-dropdown-link dropdown-link"><img src="images/locale/hu.png" style="height: 16px;"> Magyar</a><a href="set_lang?lang=pt" class="w-dropdown-link dropdown-link"><img src="images/locale/pt.png" style="height: 16px;"> Português</a><a href="set_lang?lang=ru" class="w-dropdown-link dropdown-link"><img src="images/locale/ru.png" style="height: 16px;"> русский</a><a href="set_lang?lang=fa" class="w-dropdown-link dropdown-link"><img src="images/locale/fa.png" style="height: 16px;"> فارسی</a><a href="set_lang?lang=hi" class="w-dropdown-link dropdown-link"><img src="images/locale/hi.png" style="height: 16px;"> हिन्दी</a><a href="set_lang?lang=zh" class="w-dropdown-link dropdown-link"><img src="images/locale/zh.png" style="height: 16px;"> 中文</a><a href="set_lang?lang=jp" class="w-dropdown-link dropdown-link"><img src="images/locale/jp.png" style="height: 16px;"> 日本語</a><a href="set_lang?lang=ko" class="w-dropdown-link dropdown-link"><img src="images/locale/ko.png" style="height: 16px;"> 한국어</a>          </nav>
+        </div>
+
+				        <a href="login" class="w-nav-link nav-link">Log In</a>
+        <a href="signup" class="w-nav-link nav-link nav-button">Sign Up</a>
+				      </nav>
+      <div class="w-nav-button mnb">
+        <div class="w-icon-nav-menu"></div>
+      </div>
+    </div>
+    <h1 class="heading hero-small-heading">Transaction Status</h1>  </div>
+</div>
+<div class="page-row" style="height: 25px;"></div>	<div class="page-row page-row-expanded">
+<script type="text/javascript">
+	setInterval("location.reload(true);" , 60000);
+</script>
+<div class="container"><table class="table table-bordered table-condensed" align="center"><thead><tr><th colspan=2>Payment Information</th></tr></thead><tbody><tr><td align="right">Status:</td><td>Waiting for your funds...</td></tr><tr><td align="right">Total Amount To Send:</td><td>0.00015000 BTC (total confirms needed: 2)</td></tr><tr><td align="right">Received So Far:</td><td>0.00000000 BTC (unconfirmed)</td></tr><tr><td align="right">Balance Remaining:</td><td><a href="bitcoin:3JSSRdmZ8s5mb7YCtvG9QDBZm7kK33XwGP?amount=0.00015000">0.00015 BTC</a><br /><img src="qrgen.php?id=CPKD0XA1UZHNIRMGM1YWB1X6KM&key=c05cacc20be102cc933f5158b74d9782" border=0></td></tr><tr><td align="right">Send To Address:</td><td>3JSSRdmZ8s5mb7YCtvG9QDBZm7kK33XwGP</td></tr><tr><td align="right">Time Left For Us to Confirm Funds:</td><td><b><span class="status-countdown">3 hours</span></b></td></tr>		<script type="text/javascript">
+			var left = 10800;
+			function duration2(secs) {
+				if (secs <= 0) {
+					return 'Too Late';
+				}
+				var vDay = Math.floor(secs / 86400);
+				secs -= (vDay * 86400);
+				var vHour = Math.floor(secs / 3600);
+				secs -= (vHour * 3600);
+				var vMin = Math.floor(secs / 60);
+				secs -= (vMin * 60);
+			
+				var sout = '';
+				if (vDay > 0) { sout = sout+vDay+'d '; }
+				if (vHour > 0) { sout = sout+vHour+'h '; }
+				if (vMin > 0) { sout = sout+vMin+'m '; }
+				if (secs > 0) { sout = sout+secs+'s'; }
+				return sout.trim();
+			}
+			
+			function updCountdown() {
+				var el = document.getElementsByClassName('status-countdown');
+				var i = 0;
+				for (i=0; i < el.length; i++) {
+					el[i].innerHTML = duration2(left);
+				}
+				left--;
+			}
+			setInterval(updCountdown, 1000);
+		</script>
+		<tr><td align="right">Seller:</td><td>Planet FreeVPN (<a href="feedback-971181c259445d9f6caafd6ee3ad995e" target="_blank">100%</a>)</td></tr><tr><td align="right">Seller Email:</td><td><a href="mailto:support@freevpnplanet.com">support@freevpnplanet.com</a><br /><strong>DO NOT Send Funds to this Email Address!</strong></td></tr><tr><td align="right">Leave Feedback:</td><td>You will be able to leave feedback once this transaction is completed.</td></tr><tr><td align="right">Payment ID:</td><td>CPKD0XA1UZHNIRMGM1YWB1X6KM<br />(have this handy if you need any support related to this transaction)</td></tr></tbody></table></div>
+</div>
+<link rel="stylesheet" href="/css/new_header/new_footer.css?v=3" />
+<link rel="stylesheet" href="/css/home/typography.css?v=3" />
+<link rel="stylesheet" href="/css/home/buttons.css?v=3" />
+
+<div class="page-row">
+    <div class="footer coinpayments-footer">
+        <div class="coinpayments-footer-container">
+            <div class="coinpayments-footer-grid">
+                <div class="coinpayments-footer-grid-coinpayments">
+                    <div class="gl fotsp">Coinpayments</div>
+                    <div class="gd footer-text"><a class="fl" href="help-fees">Fees/Pricing</a>
+                    </div>
+                    <div class="gd footer-text"><a class="fl"
+                                                   href="supported-coins">Supported Coins</a>
+                    </div>
+                </div>
+                <div class="coinpayments-footer-grid-resources">
+                    <div class="gl fotsp">Resources</div>
+                    <div class="gd footer-text"><a class="fl"
+                                                   href="merchant-tools">Merchant Tools</a>
+                    </div>
+                    <div class="gd footer-text"><a class="fl"
+                                                   href="resources/integration-guides"
+                        >
+                            Integration Guide                        </a></div>
+                    <!-- <div class="gd footer-text"><a class="fl"
+                                                   href="store-directory">Store Directory</a> -->
+                    <div class="gd footer-text"><a class="fl"
+                                                   href="resources/store-directory">Store Directory</a>
+                    </div>
+			                    <div class="gd footer-text"><a class="fl"
+                                                   href="help-affil">Affiliate Information</a>
+                    </div>
+			                    <!-- <div class="gd footer-text"><a class="fl" href="help-faq">FAQ</a> -->
+                    <div class="gd footer-text"><a class="fl" href="resources/faq">FAQ</a>
+                    </div>
+                    <!-- <div class="gd footer-text"><a class="fl"
+                                                   target="_blank" rel="nofollow noopener noreferrer"
+                                                   href="https://blog.coinpayments.net/">Blog</a></div> -->
+                                    </div>
+                <div class="coinpayments-footer-grid-contact">
+                    <div class="gl fotsp">Contact</div>
+                    <div class="gd footer-text"><a class="fl" href="help-support">Support</a></div>
+                    <div class="gd footer-text"><a class="fl" href="sales">Sales</a></div>
+                </div>
+                <div class="coinpayments-footer-grid-legal">
+                    <div class="gl fotsp">Legal</div>
+                    <!-- <div class="gd footer-text"><a class="fl"
+                                                   href="help-restricted">Restricted Jurisdictions</a>
+                    </div> -->
+                    <div class="gd footer-text"><a class="fl"
+                                                   href="/legal#restricted">Restricted Jurisdictions</a>
+                    </div>
+                    <div class="gd footer-text"><a class="fl" href="/legal#terms">User Agreement</a>
+                    </div>
+                    <div class="gd footer-text"><a class="fl"
+                                                   href="/legal#privacy">Privacy Policy</a>
+                    </div>
+                </div>
+                <div class="coinpayments-footer-grid-newsletter">
+                    <div class="gl fotsp">Newsletter</div>
+                    <form id="footer-subscribe-form" method="post" name="footer-subscriber-form_001">
+                        <label class="gd footer-text" for="footer-email-input">
+                            Stay up to date with the latest news:
+                        </label>
+                        <input id="footer-email-input" type="email" name="email" required="required"/>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="coinpayments-footer-apps">
+                <a class="coinpayments-footer-apps-pill" href="apps">
+                    <img
+                            class="footer-app-image"
+                            src="/images/home4/Logos/App Store.svg"
+                            alt="Download CoinPayments App"
+                    />
+                </a>
+                <a class="coinpayments-footer-apps-pill" href="apps">
+                    <img
+                            class="footer-app-image"
+                            src="/images/home4/Logos/Google Play.svg"
+                            alt="Download CoinPayments App"/>
+                </a>
+            </div>
+            <div class="coinpayments-footer-logo">
+                <a href="/"> <!--href="/"-->
+                    <img width="211" src="/2024.03/img/cps-legacy-logo-white-text.svg" alt="CoinPayments"/>
+                </a>
+            </div>
+            <div class="footer-copyright-notice text-center">
+		&copy; 2013-2025 CoinPayments Inc. All Rights Reserved.
+		Custodial wallet services and other virtual asset services provided by Neutron Ventures Sp. z.o.o, PaidInSatoshi Inc. or their partners. Neutron Ventures, Powstańców Śląskich 103/1, 01-355 Warsaw, Poland, <a href="mailto:contact@nebulaventures.io">contact@nebulaventures.io</a> PaidInSatoshi Inc., Bloc Office Hub, Fifth Floor, Santa Maria Business District, Panama City, the Republic of Panama. <a href="mailto:contact@paidinsatoshi.com">contact@paidinsatoshi.com</a>            </div>
+            <div class="coinpayments-footer-socials">
+                <a href="https://x.com/CoinPaymentsNET" target="_blank" rel="nofollow noopener noreferrer">
+                    <img src="/images/twitter-white-sm.png" alt="X (Formerly Twitter)"/>
+                </a>
+                <a href="https://www.instagram.com/coinpayments/" target="_blank" rel="nofollow noopener noreferrer">
+                    <img src="/images/home4/Logos/social/instagram.svg" alt="instagram"/>
+                </a>
+                <a href="https://www.facebook.com/CoinPayments" target="_blank" rel="nofollow noopener noreferrer">
+                    <img src="/images/home4/Logos/social/facebook.svg" alt="facebook"/>
+                </a>
+                <a href="https://t.me/coinpaymentsinc" target="_blank" rel="nofollow noopener noreferrer">
+                    <img src="/images/home4/Logos/social/telegram.svg" alt="telegram"/>
+                </a>
+                <a href="https://www.linkedin.com/company/coinpayments-inc/" target="_blank"
+                   rel="nofollow noopener noreferrer">
+                    <img src="/images/home4/Logos/social/linkedin.svg" alt="linkedin"/>
+                </a>
+                <a href="https://www.youtube.com/CoinPayments" target="_blank" rel="nofollow noopener noreferrer">
+                    <img src="/images/home4/Logos/social/youtube.svg" alt="youtube"/>
+                </a>
+                <a href="https://www.pinterest.com/coinpaymentsinc/_created/" target="_blank"
+                   rel="nofollow noopener noreferrer">
+                    <img src="/images/home4/Logos/social/pinterest.svg" alt="pinterest"/>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript" src="deps/jquery/jquery.min.js"></script>
+<script type="text/javascript" src="js/webflow.js"></script>
+<script src="deps/bootstrap/js/bootstrap.min.js"></script>
+<script type="text/javascript" src="deps/js/stacktable.min.js"></script>
+<!--[if lte IE 9]>
+<script src="deps/js/placeholders.min.js"></script><![endif]-->
+<script type="text/javascript" src="deps/bootstrap-slider/bootstrap-slider.min.js"></script>
+<script type="text/javascript">
+    $(function () {
+        $('body').popover({
+            selector: '[data-toggle="popover"]'
+        });
+
+        $('body').tooltip({
+            selector: 'a[rel="tooltip"], [data-toggle="tooltip"]'
+        });
+
+        $('#bstable').stacktable();
+        $('#cstable').cardtable();
+    });
+</script>
+<script type="text/javascript" src="js/sres.js"></script>
+<script type="text/javascript" src="js/warning.js"></script>
+</body>
+</html>

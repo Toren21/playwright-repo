@@ -202,7 +202,7 @@
         };
         let fileHandle = null;
         let clipboard = null;
-        let draggedStepInfo = null; // Для хранения индекса перетаскиваемого шага
+        let draggedStepInfo = null; 
 
         const isClipboardNode = () => clipboard && (clipboard.type === 'suite' || clipboard.type === 'test');
         const isClipboardStep = () => clipboard && clipboard.action !== undefined;

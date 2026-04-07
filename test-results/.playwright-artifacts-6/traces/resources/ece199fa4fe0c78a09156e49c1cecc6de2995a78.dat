@@ -1,0 +1,1 @@
+import{c9 as a}from"./C_zm21r6.js";var c=(s=>(s.SUCCESS="success",s.ERROR="error",s))(c||{});const i=()=>({showToast:({type:t="success",title:r,message:e,life:o=5e3})=>{a.emit("add",{severity:t,summary:r,detail:e,life:o})}});export{c as T,i as u};

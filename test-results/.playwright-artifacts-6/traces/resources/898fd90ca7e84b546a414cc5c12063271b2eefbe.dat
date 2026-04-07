@@ -1,0 +1,1 @@
+import{c2 as a}from"./C_zm21r6.js";const c=()=>({legacy:!1,lazy:!0,fallbackLocale:a.ENGLISH});export{c as default};

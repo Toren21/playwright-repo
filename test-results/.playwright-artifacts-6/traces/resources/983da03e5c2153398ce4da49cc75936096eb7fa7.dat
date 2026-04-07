@@ -1,0 +1,1 @@
+import{bW as s,bM as o,bP as r,bQ as a}from"./C_zm21r6.js";const c={},t={class:"loader"};function d(n,e){return o(),r("div",t,[...e[0]||(e[0]=[a("div",{class:"loader__ring"},null,-1)])])}const l=s(c,[["render",d],["__scopeId","data-v-dfc2171d"]]);export{l as L};

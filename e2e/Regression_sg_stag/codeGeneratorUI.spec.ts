@@ -1,10 +1,10 @@
-import { expect, test, Page, Locator } from '@playwright/test';
+import { expect, test, Page, Locator, chromium } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import * as allure from "allure-js-commons";
 
 import { assertStatus, assertHasFields, assertFieldValues } from '../Services/Asserts';
-import { bagsPack, createBag, createDispatch, dispatchesPack, login } from '../Services/service';
-import { loginWithPage } from '../Services/service';
+import { } from '../Services/service';
+
 import testData from './tests.json';
 import { apiActions } from '../Services/ApiActions';
 import { executeUiStep } from '../Services/uiActions';
@@ -81,38 +81,38 @@ const buildHybridTests = (nodes: any[], parentPath: string = "", inheritBot: boo
         const currentPath = parentPath ? `${parentPath} / ${node.name}` : node.name;
 
         if (node.type === 'suite') {
-            const hasDirectTests = node.children?.some((child: any) => child.type === 'test');
 
-            if (hasDirectTests) {
-                test(`${node.name}`, async ({ request, browser }, testInfo) => {
-                    const context = await browser.newContext();
+            test.describe(node.name, () => {
+                buildHybridTests(node.children || [], currentPath, isBotActive);
+            });
+        } else if (node.type === 'test') {
 
-                    await context.addCookies([{ name: "selenium", value: "1", url: testData.authData.ui.baseUrl }]);
-                    const page = await context.newPage();
+            test(`${node.name}`, async ({ request }, testInfo) => {
 
-                    test.setTimeout(node.children.length * 60000 * (node.iterations || 1));
-
-
-                    const hasUiSteps = node.children.some((child: { testCategory: string; }) => child.testCategory === 'UI');
-                    if (hasUiSteps) {
-                        await test.step('Initial UI Login', async () => {
-                            await loginWithPage(page, testData.authData.ui.baseUrl, testData.authData.ui.login, testData.authData.ui.password);
-                        });
-                    }
-
-                    try {
-
-                        await executeAsSteps(node.children || [], { request, page, currentPath, isBotActive, testInfo });
-                    } finally {
-                        await context.close();
-                    }
+                const browser = await chromium.launch({
+                    args: [
+                        '--disable-blink-features=AutomationControlled', // Скрывает факт управления роботом
+                        '--no-sandbox',
+                        '--disable-setuid-sandbox'
+                    ]
                 });
-            } else {
-                test.describe(node.name, () => {
-                    buildHybridTests(node.children || [], currentPath, isBotActive);
-                });
-            }
-            continue;
+
+                const context = await browser.newContext(
+                    { userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36', }
+                );
+                await context.addCookies([{ name: "selenium", value: "1", url: testData.authData.ui.baseUrl }]);
+                const page = await context.newPage();
+
+                // Таймаут можно считать на основе количества шагов внутри теста
+                test.setTimeout(60000 );
+
+                try {
+
+                    await executeAsSteps([node], { request, page, currentPath, isBotActive, testInfo });
+                } finally {
+                    await context.close();
+                }
+            });
         }
     }
 };
@@ -144,7 +144,7 @@ async function executeAsSteps(nodes: any[], context: any) {
                 } else {
 
                     const apiConfig = testData.authData.api;
-                    const isLoadAction = node.action?.includes('LOAD_CORRESPONDENCE') || node.action?.includes('GENERATE');
+                    const isLoadAction = node.action?.includes('LOAD_') || node.action?.includes('GENERATE');
 
                     for (let i = 0; i < (node.iterations || 1); i++) {
                         const repeatCount = node.params?.count ? parseInt(node.params.count) : 1;
@@ -234,15 +234,7 @@ const clean = (url: string) => url.replace(/^https?:\/\/|\/$/g, '');
 test.describe(`🚀 API[ ${clean(testData.authData.api.baseUrl)} ] | UI[ ${clean(testData.authData.ui.baseUrl)} ]`, () => {
     test.beforeAll(async ({ request }) => {
 
-        await sendTaggedTestsToHistory(testData.testTree);
-        const apiConfig = testData.authData.api;
-        if (apiConfig.login && apiConfig.password) {
-            const token = await login(request, apiConfig, apiConfig.endpoint);
-            process.env.AUTH_TOKEN = token;
-            console.log("✅ API Authentication successful");
-        } else {
-            console.warn("⚠️ API credentials missing");
-        }
+
     });
 
     buildHybridTests(testData.testTree);

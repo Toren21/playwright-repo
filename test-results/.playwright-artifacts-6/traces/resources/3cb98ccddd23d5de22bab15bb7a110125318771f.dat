@@ -1,0 +1,1 @@
+import{bW as n,bM as t,bP as o,b_ as s}from"./C_zm21r6.js";const r={},c={class:"container"};function a(e,_){return t(),o("div",c,[s(e.$slots,"default",{},void 0,!0)])}const i=n(r,[["render",a],["__scopeId","data-v-9bd32733"]]);export{i as C};

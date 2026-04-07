@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="227" viewBox="0 0 380 227" fill="none">
+  <g clip-path="url(#clip0_217_41380)">
+    <rect width="380" height="227" rx="10" fill="#F0F3FA"></rect>
+    <rect x="226" y="77.2239" width="122" height="65.5522" rx="15.4776" fill="white"></rect>
+    <rect x="236.015" y="94.5224" width="63.7313" height="12.7463" rx="6.37313" fill="white"></rect>
+    <rect x="236.015" y="118.194" width="63.7313" height="7.28358" rx="3.64179" fill="white"></rect>
+    <circle cx="333.433" cy="110" r="6.37313" fill="white"></circle>
+    <rect x="50" y="77.2239" width="122" height="65.5522" rx="15.4776" fill="white"></rect>
+    <rect x="60.0149" y="94.5224" width="63.7313" height="12.7463" rx="6.37313" fill="white"></rect>
+    <rect x="60.0149" y="118.194" width="63.7313" height="7.28358" rx="3.64179" fill="white"></rect>
+    <circle cx="157.433" cy="110" r="6.37313" fill="white"></circle>
+    <path opacity="0.1" d="M30.7758 227V166.131L36.1136 171.656H16.9163V161.448H42.9497V227H30.7758Z" fill="#233654"></path>
+    <rect x="111" y="67.5522" width="158" height="84.8955" rx="20.0448" fill="#9BC256"></rect>
+    <rect x="124" y="115" width="97" height="13" rx="6.5" fill="white"></rect>
+    <rect x="124" y="90" width="97" height="9" rx="4.5" fill="white"></rect>
+    <circle cx="250.134" cy="110" r="8.25373" fill="white"></circle>
+  </g>
+  <defs>
+    <clipPath id="clip0_217_41380">
+      <rect width="380" height="227" rx="10" fill="white"></rect>
+    </clipPath>
+  </defs>
+</svg>

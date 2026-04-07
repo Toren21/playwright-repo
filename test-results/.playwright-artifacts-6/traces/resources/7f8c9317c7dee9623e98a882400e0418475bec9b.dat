@@ -1,0 +1,1 @@
+var P=(O=>(O.COOKIES_POPUP_CLOSE="cookies-popup-close",O.COOKIES_POPUP_POLICY="cookies-popup-policy",O.COOKIES_POPUP_ACCEPT="cookies-popup-accept",O.SERVICE_POPUP_CLOSE="service-popup-close-cross",O.SERVICE_POPUP_ACTION_BUTTON="service-popup-action-button",O.SERVICE_POPUP_BUTTON="service-popup-button",O))(P||{});export{P};

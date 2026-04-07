@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/nova/img/icons/logo.svg">
+    <link rel="stylesheet" type="text/css" href="/nova/css/style.css">
+    <link rel="stylesheet" type="text/css" href="/nova/css/field-constructor.css">
+    <link rel="stylesheet" type="text/css" href="/nova/css/sberpay.css">
+    <link rel="stylesheet" type="text/css" href="/nova/css/toastify.css">
+    <meta name="description" content="A payment form for secure transactions.">
+    <meta name="keywords" content="payments, checkout, security, PCI DSS">
+    <title>Payment Form</title>
+    <script src="/nova/js/toastify.js?v=20260317_2"></script>
+    <script src="/nova/js/theme.js?v=20260317_2"></script>
+    <script src="/nova/js/sberpay.js?v=20260317_2"></script>
+    <script src="/nova/js/timer.js?v=20260317_2"></script>
+    <script src="/nova/js/qr-code.js?v=20260317_2"></script>
+    <script src="/nova/js/api.js?v=20260317_2" defer></script>
+</head>
+<body class="theme-light">
+
+<script>const formJsonConfig = `{"success":true,"mobileBehavior":{"type":"bankList"},"fields":{"expiryDate":{"required":true,"allowExpiredCards":true},"cardCode":{"required":true,"format":3,"name":"CVV"},"additionalFields":[{"name":"card_holder","required":true,"regexp":"^(?! )(?!.* $)(?!.* {2,})[A-Za-z ]{2,48}$","id":"card-holder-field","labelText":"Cardholder name","placeholder":"In Latin letters"}]},"tooltip_title":"Oops…","tooltip_text":"This field is filled in incorrectly","created_at":1775562781,"valid_for_seconds":1800,"sberpayMobileBehavior":{"type":"redirect"}}`</script>
+<div id="app">
+    <main>
+        <div id="mainWrapper" class="main-wrapper">
+            <header class="header">
+                <nav>
+                    <a id="backLinkHeader" class="back-link_header" href="">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                        Go back
+                    </a>
+                </nav>
+            </header>
+            <div id="formWrapper" class="form-wrapper">
+                <img class="ellipse-up" src="/nova/img/icons/ellipse-up-edited.png" alt="1Payment">
+                <form id="paymentFormSberpay" class="payment-form" sendOnLoad>
+                    <header class="form-header">
+                        <div class="form-header_content">
+                            <div class="form-header_left active" id="formHeaderSberpayQr">
+                                <label><span id="amount" class="form-header_amount">50.00</span>
+                                    <span id="currency" class="form-header_currency">₽</span></label>
+                                <label><span id="payer" class="form-header_payer"></span></label>
+                            </div>
+                            <div id="formHeaderSberpayPhone" class="form-header_sberpay-phone">
+                                <h3 class="form-header_title">
+                                    Введите номер телефона
+                                </h3>
+                                <p class="form-header_text">
+                                    К этому номеру должен быть привязан Сбербанк для получения пуша
+                                </p>
+                            </div>
+                            <div class="form-header_right" id="headerLogo">
+                                <img id="logo" class="logo" src="/nova/img/icons/logo.svg" alt="1Payment Logo">
+                            </div>
+                        </div>
+                        <label><span id="description" class="form-header_description"></span></label>
+                    </header>
+                    <section id="formQRCodeSberpayWrapper" class="form-qrcode_wrapper">
+                        <h3 class="form-qrcode_title">Отсканируйте QR из приложения Сбербанк Онлайн</h3>
+                        <!--<section id="buttonWrapper" class="form-button_wrapper sberpay">
+                            <button id="toggleToPhone" type="button" class="btn-toggle" aria-label="Получить SMS на телефон">
+                                Переключиться на ввод телефона
+                            </button>
+                        </section>-->
+                    </section>
+                    <section id="phoneWrapper" class="form-sberpay-phone-input_wrapper">
+                        <label class="form-input-card_label" for="formInputSberpayPhone">Номер телефона</label>
+                        <div class="form-input_container">
+                            <div class="sberpay-phone_container">
+                                <input type="tel" placeholder="+7 (900) 000 00-00" name="form-input-sberpay-phone" class="form-input-sberpay-phone" id="formInputSberpayPhone">
+                                <input id="formInputSberpayPhoneReal" type="hidden" name="phone_real">
+                                <button type="button" id="toggleToQr" class="toggle-btn-qr">
+                                    <img alt="Переключить на QR-код" src="/nova/img/icons/qr-code-icon.svg">
+                                </button>
+                            </div>
+                            <div class="tooltip-card-wrapper">
+                                <div class="tooltip-content">
+                                    <h3 class="tooltip-title">Упс...</h3>
+                                    <p class="tooltip-text">Поле неверно заполнено</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" id="sberpushBtn" class="form-button sberpush-btn inactive">
+                            Получить сообщение на телефон
+                            <img src="/nova/img/icons/sberpay.svg">
+                            <span id="loader" class="loader"></span>
+                        </button>
+                        <button id="sberpushModalBtn" class="sberpush-modal-btn" type="button">
+                            Не пришел пуш?
+                        </button>
+                        <div id="sberpushModal" class="sberpush-modal">
+                            <div class="sberpush-modal-content">
+                                <div class="sberpush-modal_header">
+                                    <h2 class="sberpush-modal_title">
+                                        Не приходит пуш
+                                    </h2>
+                                    <button type="button" id="sberpushModalCloseBtn" class="sberpush-modal_close">
+                                        <img alt="Закрыть" src="/nova/img/icons/sberpush-close.svg">
+                                    </button>
+                                </div>
+                                <div class="sberpush-modal_info">
+                                    <ul class="sberpush-modal_list">
+                                        <li class="sberpush-modal_item">
+                                            <div class="sberpay-modal_item_header">
+                                                <img src="/nova/img/icons/bell-modal.svg">
+                                                <h3 class="sberpush-modal_item_title">
+                                                    Проверьте, подключены ли у вас пуши от приложения СберБанк Онлайн
+                                                </h3>
+                                            </div>
+                                            <p class="sberpush-modal_item_text">
+                                                Перейдите в приложение СберБанк Онлайн → «Профиль» → «Настройки» → «Способ получения уведомлений» или «Уведомления от банка». Затем проверьте в настройках вашего устройства.
+                                            </p>
+                                            <p class="sberpush-modal_item_text">
+                                                Выберите номер телефона вашим Сбер ID
+                                            </p>
+                                        </li>
+                                        <li class="sberpush-modal_item">
+                                            <div class="sberpay-modal_item_header">
+                                                <img src="/nova/img/icons/sberbank-modal.svg">
+                                                <h3 class="sberpush-modal_item_title">
+                                                    Выберите номер телефона вашим Сбер ID
+                                                </h3>
+                                            </div>
+                                            <p class="sberpush-modal_item_text">
+                                                Для версий приложения от 12.16 на Android-устройствах и от 13.0 на iOS-устройствах это получится сделать в приложении СберБанк Онлайн: «Профиль» → «Данные и Сбер ID» → «Контакты» → «Телефоны» → «Сделать моим Сбер ID».             </p>
+                                            <p class="sberpush-modal_item_text">
+                                                Также это можно сделать и в веб-версии СберБанк Онлайн
+                                            </p>
+                                        </li>
+                                        <li class="sberpush-modal_item">
+                                            <div class="sberpay-modal_item_header">
+                                                <img src="/nova/img/icons/icon-modal.svg">
+                                                <h3 class="sberpush-modal_item_title">
+                                                    Откройте уведомление в приложении
+                                                </h3>
+                                            </div>
+                                            <p class="sberpush-modal_item_text">
+                                                Перейдите в СберБанк Онлайн, нажмите на иконку с колокольчиком — откройте уведомление от Сбер ID
+                                            </p>
+                                        </li>
+                                        <li class="sberpush-modal_item">
+                                            <div class="sberpay-modal_item_header">
+                                                <img src="/nova/img/icons/sms-modal.svg">
+                                                <h3 class="sberpush-modal_item_title">
+                                                    Перейдите по ссылке из СМС
+                                                </h3>
+                                            </div>
+                                            <p class="sberpush-modal_item_text">
+                                                Отправили на ваш номер телефона на всякий случай
+                                            </p>
+                                        </li>
+                                    </ul>
+                                    <button type="button" id="modalCloseBtn" class="form-button modal-close">Понятно</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <section id="buttonWrapper" class="form-button_wrapper">
+                        <button name="doPayment" id="formButton" type="button" class="form-button sberpay" aria-label="Оплатить">
+                            Оплатить с помощью
+                            <img src="/nova/img/icons/sberpay.svg">
+                            <span id="loader" class="loader"></span>
+                        </button>
+                        <p class="form-button_notification"></p>
+                    </section>
+                    <footer class="form-footer form-footer-desktop">
+                        <div class="form-footer_content">
+                            <div class="form-footer_content-left-side">
+                                <img src="/nova/img/icons/webp/lock.webp" class="pci-icon" alt="PCI DSS">
+                                <p class="pci-text">Your data is protected by PCI DSS</p>
+                            </div>
+                            <div class="form-footer_content-right-side"><span class="form-footer_content-timer-text">Time left </span><span id="timer" class="form-footer_content-timer"></span></div>
+                        </div>
+                    </footer>
+                </form>
+                <img class="ellipse-down" src="/nova/img/icons/ellipse-down-edited.png" alt="Payment">
+                <div id="globalLoader" class="global-loader-wrapper">
+                    <div class="global-loader-content">
+                        <span class="global-loader"></span>
+                    </div>
+                    <h3 class="sberpay-loader-title">Обрабатываем платеж</h3>
+                </div>
+            </div>
+            <footer class="form-footer_mobile" id="formFooterMobile">
+                <div class="form-footer_content_mobile">
+                    <div class="form-footer_content-timer-wrapper_mobile"><span class="form-footer_content-timer-text">Time left </span><span class="form-footer_content-timer-text"> to complete payment</span></div>
+                    <div class="form-footer_content-pci_mobile">
+                        <img src="/nova/img/icons/webp/lock.webp" class="pci-icon" alt="PCI DSS">
+                        <p class="pci-text_mobile">Your data is protected by PCI DSS</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </main>
+</div>
+</body>
+</html>

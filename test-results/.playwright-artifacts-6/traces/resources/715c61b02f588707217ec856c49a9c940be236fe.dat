@@ -1,0 +1,1 @@
+const n=t=>{var r;return Array.isArray(t)?String((r=t[0])!=null?r:""):String(t!=null?t:"")};export{n as g};

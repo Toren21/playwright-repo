@@ -1,0 +1,31 @@
+<svg width="1920" height="770" viewBox="0 0 1920 770" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_869_2529)">
+<rect width="1920" height="770" fill="url(#bg_gr)"/>
+<path d="M155.5 415L157.144 420.856L163 422.5L157.144 424.144L155.5 430L153.856 424.144L148 422.5L153.856 420.856L155.5 415Z" fill="white" fill-opacity="0.74"/>
+<path d="M1748.5 166L1750.14 171.856L1756 173.5L1750.14 175.144L1748.5 181L1746.86 175.144L1741 173.5L1746.86 171.856L1748.5 166Z" fill="white" fill-opacity="0.74"/>
+<path d="M1799.5 440L1801.14 445.856L1807 447.5L1801.14 449.144L1799.5 455L1797.86 449.144L1792 447.5L1797.86 445.856L1799.5 440Z" fill="white" fill-opacity="0.74"/>
+<path d="M1265.5 133L1267.14 138.856L1273 140.5L1267.14 142.144L1265.5 148L1263.86 142.144L1258 140.5L1263.86 138.856L1265.5 133Z" fill="white" fill-opacity="0.74"/>
+<path d="M555.5 248L557.144 253.856L563 255.5L557.144 257.144L555.5 263L553.856 257.144L548 255.5L553.856 253.856L555.5 248Z" fill="white" fill-opacity="0.74"/>
+<circle cx="100.5" cy="250.5" r="2.5" fill="white" fill-opacity="0.28"/>
+<circle cx="818.5" cy="183.5" r="2.5" fill="white" fill-opacity="0.28"/>
+<circle cx="221.5" cy="714.5" r="2.5" fill="white" fill-opacity="0.28"/>
+<circle cx="1473.5" cy="679.5" r="2.5" fill="white" fill-opacity="0.28"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(1 0 0 -1 260 270)" fill="white" fill-opacity="0.74"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(1 0 0 -1 1069 235)" fill="white" fill-opacity="0.74"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(1 0 0 -1 381 734)" fill="white" fill-opacity="0.74"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(1 0 0 -1 1633 699)" fill="white" fill-opacity="0.74"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(1 0 0 -1 326 136)" fill="white" fill-opacity="0.74"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(1 0 0 -1 1135 101)" fill="white" fill-opacity="0.74"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(1 0 0 -1 447 600)" fill="white" fill-opacity="0.74"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(1 0 0 -1 1699 565)" fill="white" fill-opacity="0.74"/>
+</g>
+<defs>
+<clipPath id="clip0_869_2529">
+<rect width="1920" height="770" fill="white"/>
+</clipPath>
+<linearGradient id="bg_gr" x1="0%" y1="0%" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#020616" />
+<stop offset="100%" stop-color="#172F5A" />
+</linearGradient>
+</defs>
+</svg>

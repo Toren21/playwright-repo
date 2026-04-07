@@ -1,0 +1,1 @@
+const o=e=>e?new Date(e).toLocaleString("ru-RU",{year:"numeric",month:"numeric",day:"numeric"}):void 0,a=e=>{const t=Date.now(),n=new Date(e).getTime()-t;return{remainingHours:Math.floor(n/36e5)||0,remainingDays:Math.floor(n/864e5)||0}};export{a,o as g};

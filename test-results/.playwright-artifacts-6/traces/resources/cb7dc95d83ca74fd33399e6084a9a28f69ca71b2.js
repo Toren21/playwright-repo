@@ -1,0 +1,1 @@
+const m=(o="",r="GET",d=[])=>{const e=document.createElement("form");e.rel="noreferrer noopener",e.method=r,e.action=o,d.forEach(n=>{const t=document.createElement("input");t.setAttribute("type","hidden"),t.setAttribute("name",n.name),t.value=n.value,e.appendChild(t)}),document.body.appendChild(e),e.submit()};export{m as f};

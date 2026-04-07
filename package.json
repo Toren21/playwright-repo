@@ -22,7 +22,7 @@
     "luxon": "^3.4.4",
     "node-fetch": "^3.3.2",
     "pdf-parse": "^2.4.5",
-    "playwright": "^1.57.0",
+    "playwright": "^1.59.1",
     "tesseract.js": "^7.0.0"
   }
 }

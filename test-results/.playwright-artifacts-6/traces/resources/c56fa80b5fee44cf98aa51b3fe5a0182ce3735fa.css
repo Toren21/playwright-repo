@@ -1,0 +1,733 @@
+.loader {
+    display: none;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    background: conic-gradient(
+            from 90deg at 50% 50%,
+            #22EB61 0deg,
+            rgba(34, 235, 97, 0.67) 193.12deg,
+            rgba(34, 235, 97, 0) 360deg
+    );
+    -webkit-mask: radial-gradient(farthest-side, transparent 70%, black 71%);
+    mask: radial-gradient(farthest-side, transparent 70%, black 71%);
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.form-button_wrapper {
+    margin: 32px 0 24px 0;
+    text-align: center;
+}
+
+.form-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 16px;
+    padding: 14px 24px;
+    text-align: center;
+    background-color: var(--standard-button-color);
+    color: var(--standard-button-text-color);
+    font-weight: 700;
+    font-size: 14px;
+    line-height: normal;
+    letter-spacing: 0;
+}
+
+.form-button.loading {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.form-button.inactive {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.form-button.active {
+    opacity: 1;
+    cursor: pointer;
+}
+
+.form-button.loading .loader {
+    display: inline-block;
+}
+
+.form-button.active:hover {
+    background-color: var(--hover-button-color);
+}
+
+.form-button_notification {
+    margin-top: 8px;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: normal;
+    letter-spacing: 0;
+    color: var(--text-regular-color);
+}
+
+
+
+
+.form-header_content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.form-header_left {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-header_payer {
+    font-size: 14px;
+    color: var(--payer-color);
+}
+
+.form-header_amount {
+    color: var(--text-medium-color);
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.form-header_currency {
+    color: var(--text-medium-color);
+    margin-left: 6px;
+    font-family: "Lato", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    font-weight: 500;
+    font-size: 22px;
+    line-height: normal;
+}
+
+.form-header_description {
+    display: inline-block;
+    font-size: 14px;
+    color: var(--text-regular-color);
+    margin-top: 12px;
+}
+
+.logo {
+    width: 29.01px;
+    height: 27px;
+}
+
+
+.ellipse-up, .ellipse-down {
+    position: absolute;
+    z-index: 1;
+}
+
+.ellipse-down {
+    bottom: 0;
+    left: 0;
+    width: 234px;
+    height: 234px;
+}
+
+.ellipse-up {
+    top: 0;
+    right: 0;
+    width: 234px;
+    height: 234px;
+}
+.payment-form {
+    display: none;
+    z-index: 10;
+    position: relative;
+}
+
+.form-wrapper {
+    padding: 24px;
+    position: relative;
+    width: 100%;
+    max-width: 465px;
+    min-width: 280px;
+    border-radius: 16px;
+    border: 1px solid transparent;
+    background: linear-gradient(var(--standard-background-color), var(--standard-background-color)) padding-box,
+    var(--border-green) border-box;
+    box-shadow: 0 0 23px 1px rgba(0, 0, 0, 0.1);
+    background-repeat: no-repeat,
+    no-repeat,
+    no-repeat,
+    no-repeat;
+    background-size: auto,
+    auto,
+    800px 800px,
+    800px 800px;
+    margin-top: 14px;
+    z-index: 10;
+    /*
+    overflow: hidden;
+    */
+}
+
+
+
+
+
+@media (hover: hover) and (pointer: fine) {
+    .card-code-button:hover .tooltip-card-code-info-wrapper {
+        display: block;
+    }
+}
+.form-input-date_label{
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-regular-color);
+}
+.form-input-card-code_label{
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-regular-color);
+}
+.form-input-date_label.wrong{
+    color: var(--wrong-color);
+}
+.form-input-card-code_label.wrong{
+    color: var(--wrong-color);
+}
+.form-input-date.wrong{
+    border: 1px solid var(--wrong-color);
+    outline: none;
+}
+.form-input-card-code.wrong{
+    border: 1px solid var(--wrong-color);
+    outline: none;
+}
+.form-credentials_wrapper {
+    position: relative;
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+}
+.form-input-date_container{
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin-top: 8px;
+}
+.form-input-date_container > input{
+    font-weight: 500;
+}
+.form-input-date_container > input::placeholder{
+    font-weight: 500;
+}
+.form-input-card-code_container{
+    position: relative;
+    width: 100%;
+    margin-top: 8px;
+}
+.form-input-date {
+    font-size: 16px;
+    width: 100%;
+    max-width: 78.25px;
+    gap: 10px;
+    opacity: 1;
+    border-radius: 8px;
+    padding: 16px;
+    color: var(--state-title);
+    text-align: center;
+    border: 1px solid var(--input-border);
+    background-color: var(--input-bg);
+}
+.form-input-date:focus,
+.form-input-date:focus:valid,
+.form-input-date:valid {
+    outline: none !important;
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+}
+.form-input-date::placeholder{
+    color: var(--placeholder-color);
+}
+.form-input-card-code::placeholder{
+    color: var(--placeholder-color);
+    font-weight: 500;
+}
+.form-input-card-code{
+    width: 100%;
+    max-width: 192.5px;
+    justify-content: space-between;
+    opacity: 1;
+    border-radius: 8px;
+    padding: 16px;
+    color: var(--state-title);
+    font-size: 16px;
+    border: 1px solid var(--input-border);
+    background-color: var(--input-bg);
+}
+.form-input-card-code:focus,
+.form-input-card-code:focus:valid,
+.form-input-card-code:valid {
+    outline: none !important;
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+}
+
+.form-input-field:focus,
+.form-input-field:focus:valid,
+.form-input-field:valid {
+    outline: none !important;
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+}
+.credentials-separator{
+    font-size: 16px;
+    line-height: normal;
+    text-align: center;
+    color: var(--text-light-color);
+}
+.card-code-button{
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    cursor: pointer;
+    outline: none;
+    border: none;
+    z-index: 99;
+}
+.card-code-button:focus-visible {
+    outline: 1px solid var(--hover-button-color);
+    border-radius: 4px;
+}
+.card-code-button:focus {
+    outline: none;
+    box-shadow: none;
+}
+.card-code-icon{
+    width: 19px;
+    height: 19px;
+}
+.card-code-tooltip-icon{
+    width: 30px;
+    height: 17px;
+}
+.tooltip-header{
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.tooltip-card-code-info-wrapper{
+    position: absolute;
+    left: -27px;
+    top: -95px;
+    z-index: 99;
+    padding: 8px 12px;
+    background: white;
+    width: 230px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 12px 0px rgba(37, 33, 41, 0.2);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+}
+.tooltip-card-code-wrapper{
+    position: absolute;
+    left: 250px;
+    top: 0;
+    z-index: 30;
+    padding: 8px 12px;
+    background: white;
+    width: 200px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 12px 0px rgba(37, 33, 41, 0.2);
+    flex-direction: column;
+    justify-content: center;
+    display: none;
+}
+.tooltip-date-wrapper{
+    position: absolute;
+    left: 470px;
+    top: 200px;
+    z-index: 30;
+    padding: 8px 12px;
+    background: white;
+    width: 200px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 12px 0px rgba(37, 33, 41, 0.2);
+    flex-direction: column;
+    justify-content: center;
+    display: none;
+}
+.tooltip-date-wrapper.active{
+    display: block;
+}
+.tooltip-card-code-wrapper.active{
+    display: block;
+}
+.tooltip-card-code-info-wrapper.active{
+    display: flex;
+}
+.tooltip-content{
+    position: relative;
+}
+.tooltip-title{
+    color: #222222FF;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.12px;
+    margin: 0;
+}
+.tooltip-text{
+    text-align: start;
+    color: #757575FF;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: -0.08px;
+
+}
+.tooltip-content::after {
+    content: "";
+    position: absolute;
+    border-style: solid;
+    transition: all 0.3s;
+    width: 0;
+    height: 0;
+}
+.tooltip-content.arrow-left::after {
+    bottom: -18px;
+    left: 15px;
+    border-width: 10px 10px 0 10px;
+    border-color: white transparent transparent transparent;
+}
+.tooltip-content.arrow-center::after {
+    top: 50%;
+    left: -22px;
+    transform: translateY(-50%);
+    border-width: 10px 10px 10px 0;
+    border-color: transparent white transparent transparent;
+}
+.tooltip-content.arrow-right::after {
+    bottom: -18px;
+    right: 10px;
+    border-width: 10px 10px 0 10px;
+    border-color: white transparent transparent transparent;
+}
+
+.form-footer_content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.form-footer_content-left-side {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.pci-icon {
+    width: 25.5px;
+    height: 25.5px;
+}
+
+.pci-text {
+    font-weight: 500;
+    font-size: 12px;
+    line-height: normal;
+    letter-spacing: 0;
+    color: var(--text-regular-color);
+}
+
+
+
+.form-footer_content-timer-text {
+    margin-top: 8px;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: normal;
+    letter-spacing: 0;
+    color: var(--text-regular-color);
+}
+
+
+
+
+.tooltip-card-wrapper {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 30;
+    padding: 8px 12px;
+    background: white;
+    width: 200px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 12px 0px rgba(37, 33, 41, 0.2);
+    flex-direction: column;
+    justify-content: center;
+    display: none;
+}
+
+.tooltip-header {
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tooltip-content {
+    position: relative;
+}
+
+.tooltip-title {
+    color: #222222FF;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.12px;
+    margin: 0;
+}
+
+.tooltip-text {
+    text-align: start;
+    color: #757575FF;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: -0.08px;
+}
+
+.tooltip-content::after {
+    content: "";
+    position: absolute;
+    border-style: solid;
+    transition: all 0.3s;
+}
+
+.tooltip-content.arrow-left::after {
+    bottom: -18px;
+    left: 15px;
+    border-width: 10px 10px 0 10px;
+    border-color: white transparent transparent transparent;
+}
+
+.tooltip-content.arrow-center::after {
+    top: 50%;
+    left: -22px;
+    transform: translateY(-50%);
+    border-width: 10px 10px 10px 0;
+    border-color: transparent white transparent transparent;
+}
+
+.tooltip-content.arrow-right::after {
+    bottom: -18px;
+    right: 10px;
+    border-width: 10px 10px 0 10px;
+    border-color: white transparent transparent transparent;
+}
+
+.form-card-input_wrapper {
+    margin: 32px 0 18px 0;
+    position: relative;
+}
+
+.form-input_container {
+    /*position: relative;*/
+    margin-top: 8px;
+}
+
+.form-input_container picture {
+    display: none;
+}
+
+.form-input_container picture.active {
+    display: flex;
+}
+
+.form-input-card {
+    padding: 12px 16px;
+    width: 100%;
+    height: 46px;
+    justify-content: space-between;
+    border: 1px solid var(--input-border);
+    background-color: var(--input-bg);
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: normal;
+    letter-spacing: 0;
+    color: var(--state-title);
+}
+.form-input-card:focus,
+.form-input-card:focus:valid,
+.form-input-card:valid {
+    outline: none !important;
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+}
+
+.form-input-card.wrong {
+    border: 1px solid var(--wrong-color);
+    outline: none;
+}
+
+.form-input-card_label.wrong {
+    color: var(--wrong-color);
+}
+
+.form-input-card::placeholder {
+    color: var(--placeholder-color);
+}
+
+
+.form-input-card_label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-regular-color);
+}
+
+.card-icon {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 18.45px;
+    max-width: 30px;
+    max-height: 14px;
+}
+
+
+.form-footer_content-timer-wrapper_mobile {
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--form-footer-mobile-separator-color);
+}
+
+.form-footer_mobile {
+    margin: auto 0 13px 0;
+    width: 100%;
+    min-width: 280px;
+    gap: 14px;
+    background-color: var(--form-footer-mobile);
+    opacity: 1;
+    border-radius: 16px;
+    padding: 24px;
+    display: none;
+}
+
+.form-footer_content_mobile {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.form-footer_content-pci_mobile {
+    margin-top: 14px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.pci-icon_mobile {
+    width: 25.5px;
+    height: 25.5px;
+}
+
+.pci-text_mobile {
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0;
+    color: var(--form-footer-text-color);
+}
+
+.form-footer_content-timer-text_mobile {
+    margin-top: 8px;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: normal;
+    letter-spacing: 0;
+    color: var(--form-footer-text-color);
+}
+.form-footer-mobile{
+    display: none;
+}
+.payment-error-banner{
+    background-color: #fff;
+    padding: 32px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+@media (max-width: 1024px) {
+    .tooltip-card-code-info-wrapper{
+        left: -190px;
+        top: -95px;
+    }
+}
+@media (max-width: 515px) {
+    .form-credentials_wrapper{
+        flex-direction: column;
+    }
+    .form-input-card-code{
+        width: 100%;
+        max-width: 100%;
+    }
+    .form-input-date_container{
+        justify-content: center;
+        gap: 24px;
+        margin-bottom: 18px;
+    }
+    .form-input-date {
+        text-align: center;
+        max-width: 100%;
+        flex: 1;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    input{
+        font-weight: 500;
+    }
+    input::placeholder{
+        font-weight: 500;
+    }
+}
+
+@media (max-width: 768px) {
+    .form-wrapper{
+        padding: 24px;
+    }
+    .form-footer-desktop {
+        display: none;
+    }
+
+}
+@media (max-width: 768px) {
+    .form-footer-desktop {
+        display: none;
+    }
+
+}
+
+@media (max-width: 768px) {
+    .form-button_wrapper {
+        margin: 32px 0 0 0;
+    }
+}

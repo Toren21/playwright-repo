@@ -1,0 +1,1 @@
+import{V as a,y as s,bM as t,bP as r,b_ as o,bW as p}from"./C_zm21r6.js";const n={class:"auth-wrapper"},i=a({__name:"AuthWrapper",setup(_){return s({link:[{rel:"preload",as:"image",href:"/images/login/planet-bg.svg",type:"image/svg+xml",fetchpriority:"high"}]}),(e,c)=>(t(),r("div",n,[o(e.$slots,"default",{},void 0,!0)]))}}),d=p(i,[["__scopeId","data-v-11f4d003"]]);export{d as A};

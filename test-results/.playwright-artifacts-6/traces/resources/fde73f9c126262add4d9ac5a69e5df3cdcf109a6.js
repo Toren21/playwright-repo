@@ -1,0 +1,1 @@
+function e(){return/Mobi|Android|iPhone|Opera Mini|IEMobile|WPDesktop/i.test(navigator.userAgent)}const o=()=>localStorage.getItem("pageReloaded")?(localStorage.removeItem("pageReloaded"),!1):(localStorage.setItem("pageReloaded","true"),location.reload(),!0);export{e as i,o as r};

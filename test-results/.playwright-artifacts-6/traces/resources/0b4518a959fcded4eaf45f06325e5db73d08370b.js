@@ -1,0 +1,1 @@
+class n{static async getGeoLocation(){return await fetch("https://spacecom.cc/ip",{signal:AbortSignal.timeout(1e4)}).then(t=>t.ok?t.json():Promise.reject(t)).then(t=>{if(t)return t}).catch(()=>{throw new Error("Can`t get geo location")})}}export{n as H};

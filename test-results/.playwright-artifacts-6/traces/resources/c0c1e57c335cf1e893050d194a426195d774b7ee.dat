@@ -1,0 +1,1 @@
+import{V as s,aZ as n,bg as r,at as c,al as a,bL as o,bM as u,bN as i}from"./C_zm21r6.js";import{L as l}from"./BmsjoWQa.js";const f=s({__name:"index",setup(m){const t=n(),e=r();return c(()=>{t.isLoggedIn?a(e(o.PROFILE)):a(e(o.LOGIN))}),(p,_)=>(u(),i(l))}});export{f as default};
